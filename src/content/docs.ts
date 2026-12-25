@@ -19,9 +19,9 @@ export const docsIntro = {
   title: { 'zh-TW': '操作文件與快速上手', ja: '操作ドキュメントとクイックスタート', en: 'Manual and quickstart' },
   lead: {
     'zh-TW':
-      '本文件依現場操作流程整理，涵蓋首次上手精靈、角色權限、工廠驗收、Fail-Safe 停線、全系統備份與批號成績書。內容提供繁中、日文與英文。',
-    ja: '現場手順に沿って整理し、初回オンボーディング、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書まで扱います。繁体中文・日本語・英語に対応します。',
-    en: 'This guide follows the operator workflow and now covers the first-run wizard, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, and lot certificates. Content is available in Traditional Chinese, Japanese, and English.',
+      '本文件依現場操作流程整理，涵蓋首次上手精靈、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書，以及 PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯。內容提供繁中、日文與英文。',
+    ja: '現場手順に沿って整理し、初回オンボーディング、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書に加え、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡まで扱います。繁体中文・日本語・英語に対応します。',
+    en: 'This guide follows the operator workflow and now covers the first-run wizard, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, plus PLC / Modbus TCP, OPC-UA, MES store-and-forward, and barcode / serial traceability. Content is available in Traditional Chinese, Japanese, and English.',
   },
 }
 
@@ -86,14 +86,14 @@ export const docSections: DocSection[] = [
     id: 'inspect',
     title: { 'zh-TW': '分頁一：開始檢查', ja: 'タブ1：検査実行', en: 'Tab 1: Inspect' },
     summary: {
-      'zh-TW': '單次／連續檢查、OK/NG、熱力圖、條碼批號。',
-      ja: '単発／連続検査、OK/NG、ヒートマップ、ロット。',
-      en: 'Single/continuous inspect, OK/NG, heatmap, lot codes.',
+      'zh-TW': '單次／連續檢查、OK/NG、熱力圖、USB HID 條碼與序號。',
+      ja: '単発／連続検査、OK/NG、ヒートマップ、USB HID バーコードとシリアル。',
+      en: 'Single/continuous inspect, OK/NG, heatmap, USB HID barcode and serial.',
     },
     tags: {
-      'zh-TW': ['檢查', 'OK', 'NG', '熱力圖'],
-      ja: ['検査', 'OK', 'NG', 'ヒートマップ'],
-      en: ['inspect', 'OK', 'NG', 'heatmap'],
+      'zh-TW': ['檢查', 'OK', 'NG', '熱力圖', '條碼', '序號'],
+      ja: ['検査', 'OK', 'NG', 'ヒートマップ', 'バーコード', 'シリアル'],
+      en: ['inspect', 'OK', 'NG', 'heatmap', 'barcode', 'serial'],
     },
     blocks: [
       {
@@ -104,21 +104,21 @@ export const docSections: DocSection[] = [
             '連續檢查：按「開始連續檢查」，系統持續判定並播放 OK / NG 提示音。',
             '綠色大字 OK 代表良品；紅色大字 NG 代表不良。紅色熱力圖標示刮傷、缺件、燒焦或髒污位置。',
             '若授權包含自動對位，工件歪斜約 ±15° 或位置偏移時，系統會先轉正再檢查。',
-            '在批號／工單欄以條碼槍掃描或輸入後按 Enter，可記錄批號；具對應授權時亦可切換品種。',
+            '檢查頁可接收 USB HID 條碼槍。掃描或輸入批號、序號或工單後按 Enter 即可記錄；可選擇「掃描後自動檢查」。具對應授權時亦可依工單條碼切換品種。',
           ],
           ja: [
             '単発検査：緑の「検査実行」、またはキーボードの Space。',
             '連続検査：「連続検査開始」で自動判定し、OK / NG 音を出力します。',
             '緑の大きな OK は良品、赤の大きな NG は不良です。赤色ヒートマップがキズ、欠品、焼け、汚れの位置を示します。',
             '自動位置補正がライセンスに含まれる場合、約 ±15° の傾きや位置ずれを補正してから検査します。',
-            'ロット／作業欄にバーコードを読み取るか入力して Enter するとロットを記録します。対応ライセンスでは品種切替も可能です。',
+            '検査画面は USB HID バーコードスキャナに対応します。ロット、シリアル、作業指示を読み取るか入力して Enter すると記録します。「スキャン後に自動検査」も選べます。対応ライセンスでは作業バーコードで品種切替もできます。',
           ],
           en: [
             'Single shot: press the green Inspect button or the Space bar.',
             'Continuous: Start continuous inspection to judge repeatedly and play OK / NG tones.',
             'Large green OK means accept; large red NG means reject. The red heatmap marks scratches, missing parts, burns, or dirt.',
             'When alignment is licensed, parts skewed about ±15° or shifted in position are rectified before inspection.',
-            'Scan or type a lot / work order and press Enter to record it; licensed editions can also switch recipes.',
+            'The Inspect page accepts a USB HID barcode scanner. Scan or type a lot, serial, or work order and press Enter to record it; optional Scan & Auto-Inspect is available. Licensed editions can also switch recipes from a work-order barcode.',
           ],
         },
       },
@@ -225,36 +225,36 @@ export const docSections: DocSection[] = [
       en: 'Tab 3: History and reports',
     },
     summary: {
-      'zh-TW': '篩選、一鍵補學、CSV、PDF 成績書。',
-      ja: '絞り込み、ワンクリック補習、CSV、PDF 成績書。',
-      en: 'Filters, one-click re-learn, CSV, PDF reports.',
+      'zh-TW': '依批號／序號／工單篩選、一鍵補學、CSV、PDF 成績書。',
+      ja: 'ロット／シリアル／作業指示での絞り込み、ワンクリック補習、CSV、PDF 成績書。',
+      en: 'Lot / serial / work-order filters, one-click re-learn, CSV, PDF reports.',
     },
     tags: {
-      'zh-TW': ['紀錄', '補學', 'CSV', 'PDF'],
-      ja: ['履歴', '補習', 'CSV', 'PDF'],
-      en: ['history', 'relearn', 'CSV', 'PDF'],
+      'zh-TW': ['紀錄', '補學', 'CSV', 'PDF', '序號', '工單'],
+      ja: ['履歴', '補習', 'CSV', 'PDF', 'シリアル', '作業指示'],
+      en: ['history', 'relearn', 'CSV', 'PDF', 'serial', 'work order'],
     },
     blocks: [
       {
         type: 'ul',
         items: {
           'zh-TW': [
-            '可用品種、只看 NG、批號快速篩選。',
+            '可用品種、只看 NG、批號、序號或工單快速篩選。',
             '誤判修正：點選該筆紀錄，選擇正確標籤（例如將誤判 NG 的良品改為 OK），再按「加入這張照片並立刻重新學習」。',
-            '匯出 CSV 內建 UTF-8 BOM，以中文或日文 Excel 開啟不易亂碼。',
-            '出貨檢驗成績書可產生含 NG 實拍照與「檢驗／覆核／承認」蓋章欄的 A4 報告，以瀏覽器列印成 PDF。',
+            '匯出 CSV 內建 UTF-8 BOM，並帶出批號、序號與工單欄，以中文或日文 Excel 開啟不易亂碼。',
+            '出貨檢驗成績書可產生含 NG 實拍照、條碼／序號與「檢驗／覆核／承認」蓋章欄的 A4 報告，以瀏覽器列印成 PDF。',
           ],
           ja: [
-            '品種、NG のみ、ロットで絞り込めます。',
+            '品種、NG のみ、ロット、シリアル、作業指示で絞り込めます。',
             '誤判定の修正：該当行を開き、正しいラベル（誤って NG になった良品なら OK）を選び、「この画像を再学習に追加して更新」を押します。',
-            'CSV は UTF-8 BOM 付きで、中国語／日本語 Excel でも文字化けしにくい形式です。',
-            '出荷検査成績書は NG 実写と検印欄（検査／照査／承認）付き A4 帳票を生成し、ブラウザ印刷で PDF 化できます。',
+            'CSV は UTF-8 BOM 付きで、ロット、シリアル、作業指示の列を含み、中国語／日本語 Excel でも文字化けしにくい形式です。',
+            '出荷検査成績書は NG 実写、バーコード／シリアル、検印欄（検査／照査／承認）付き A4 帳票を生成し、ブラウザ印刷で PDF 化できます。',
           ],
           en: [
-            'Filter by recipe, NG only, or lot.',
+            'Filter by recipe, NG only, lot, serial, or work order.',
             'To correct a miss: open the record, choose the true label (for example OK for a false NG), then add the image and re-learn immediately.',
-            'CSV export includes a UTF-8 BOM so Chinese and Japanese Excel open it cleanly.',
-            'The shipping inspection report builds an A4 sheet with NG photos and inspection / review / approval stamp fields; print to PDF from the browser.',
+            'CSV export includes a UTF-8 BOM plus lot, serial, and work-order columns so Chinese and Japanese Excel open it cleanly.',
+            'The shipping inspection report builds an A4 sheet with NG photos, barcode / serial values, and inspection / review / approval stamp fields; print to PDF from the browser.',
           ],
         },
       },
@@ -281,19 +281,19 @@ export const docSections: DocSection[] = [
             '設定 USB / 工業相機來源、解析度與觸發方式。',
             '產品方案（KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro）以授權金鑰解鎖，請在授權欄位輸入有效金鑰後啟用對應功能。',
             '可執行系統自我檢測，在不寫入正式檢查紀錄的前提下驗證示範流程、校正、備份與成績書。',
-            '設定 LINE WORKS 等通知通道，以及產線輸出對應。',
+            '設定 LINE WORKS 等通知通道，以及產線輸出對應。KensaEye Pro 的 PLC / Modbus TCP、OPC-UA 與 MES 寫入設定僅限管理員；工程師可執行連線測試。',
           ],
           ja: [
             'USB / 産業カメラの入力、解像度、トリガ方式を設定します。',
             '製品グレード（KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro）はライセンスキーで解除します。有効なキーを入力して機能を有効化してください。',
             'システムセルフテストは、正式な検査履歴を汚さずにデモ、校正、バックアップ、成績書を確認できます。',
-            'LINE WORKS などの通知と、ライン出力の対応を設定します。',
+            'LINE WORKS などの通知と、ライン出力の対応を設定します。KensaEye Pro の PLC / Modbus TCP、OPC-UA、MES の書き込み設定は管理者のみで、エンジニアは接続試験を実行できます。',
           ],
           en: [
             'Configure USB / industrial camera source, resolution, and trigger mode.',
             'Editions (KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro) unlock with a license key. Enter a valid key to enable the purchased features.',
             'Run the system self-test to exercise demo flows, calibration, backup, and reports without writing production history.',
-            'Configure LINE WORKS or other notifications and line outputs.',
+            'Configure LINE WORKS or other notifications and line outputs. On KensaEye Pro, PLC / Modbus TCP, OPC-UA, and MES write settings are Admin-only; Engineers can run connection tests.',
           ],
         },
       },
@@ -381,28 +381,28 @@ export const docSections: DocSection[] = [
   {
     id: 'plc',
     title: {
-      'zh-TW': 'PLC 與 HTTP API 整合',
-      ja: 'PLC と HTTP API 連携',
-      en: 'PLC and HTTP API integration',
+      'zh-TW': 'PLC、Modbus TCP 與 HTTP API 整合',
+      ja: 'PLC、Modbus TCP、HTTP API 連携',
+      en: 'PLC, Modbus TCP, and HTTP API integration',
     },
     summary: {
-      'zh-TW': '驗證觸發、SLMP / FINS / Modbus、離線部署。',
-      ja: '認証付きトリガ、SLMP / FINS / Modbus、オフライン導入。',
-      en: 'Authenticated trigger, SLMP / FINS / Modbus, offline deploy.',
+      'zh-TW': '驗證觸發、SLMP / FINS、Modbus TCP 雙模式暫存器、連線測試與模擬觸發。',
+      ja: '認証付きトリガ、SLMP / FINS、Modbus TCP デュアルモード、接続試験と模擬トリガ。',
+      en: 'Authenticated trigger, SLMP / FINS, Modbus TCP dual-mode registers, live test, and simulate trigger.',
     },
     tags: {
-      'zh-TW': ['PLC', 'API', '觸發', '權杖'],
-      ja: ['PLC', 'API', 'トリガ', 'トークン'],
-      en: ['PLC', 'API', 'trigger', 'token'],
+      'zh-TW': ['PLC', 'Modbus TCP', 'MBAP', '觸發', '權杖'],
+      ja: ['PLC', 'Modbus TCP', 'MBAP', 'トリガ', 'トークン'],
+      en: ['PLC', 'Modbus TCP', 'MBAP', 'trigger', 'token'],
     },
     blocks: [
       {
         type: 'p',
         text: {
           'zh-TW':
-            '外部光電感測器、腳踏開關或上位系統可透過本機 HTTP API 觸發目前啟用的品種。此端點需要已驗證的操作員或 API 權杖，不可匿名呼叫。',
-          ja: '光電センサ、フットスイッチ、上位システムは、ローカル HTTP API で現在有効な品種の検査を起動できます。このエンドポイントは認証済みオペレータまたは API トークンが必要で、匿名呼び出しはできません。',
-          en: 'Photoelectric sensors, foot switches, or host systems can trigger the active recipe through the local HTTP API. The endpoint requires an authenticated operator or API token and cannot be called anonymously.',
+            '外部光電感測器、腳踏開關或上位系統可透過本機 HTTP API 觸發目前啟用的品種。此端點需要已驗證的操作員或 API 權杖，不可匿名呼叫。KensaEye Pro 另提供純 Go 的 Modbus TCP Client 與 Server 雙模式 MBAP。',
+          ja: '光電センサ、フットスイッチ、上位システムは、ローカル HTTP API で現在有効な品種の検査を起動できます。このエンドポイントは認証済みオペレータまたは API トークンが必要で、匿名呼び出しはできません。KensaEye Pro は純 Go の Modbus TCP Client / Server デュアルモード MBAP も提供します。',
+          en: 'Photoelectric sensors, foot switches, or host systems can trigger the active recipe through the local HTTP API. The endpoint requires an authenticated operator or API token and cannot be called anonymously. KensaEye Pro also provides pure-Go Modbus TCP Client and Server dual-mode MBAP.',
         },
       },
       {
@@ -415,21 +415,36 @@ export const docSections: DocSection[] = [
           'zh-TW': [
             '請在設備設定建立或複製 API 權杖，並只存放於 PLC 閘道或產線 PC 的受保護設定中。',
             'KensaEye Pro 可將 OK/NG 結果送往三菱 SLMP、Omron FINS、Modbus TCP，以及 LINE WORKS 通知。',
-            'NG 時可聯動剔除、燈塔與蜂鳴器；請由電控人員依現場安全回路設計乾接點。',
-            '系統可在無網際網路的工廠內網離線運行；檢查紀錄保存在本機。',
+            'Modbus TCP 支援 FC01、FC02、FC03、FC04、FC05、FC06、FC15、FC16。Client 模式由 KensaEye 連向 PLC；Server 模式由 PLC 或閘道連入 KensaEye。',
+            '可設定暫存器對應：Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連續 NG 停線位元、Heartbeat。',
+            '工程師可執行即時連線測試；無 PLC 硬體時可用模擬觸發驗證握手，再交電控上線。',
+            'NG 與 Fail-Safe NG 都應剔除。請由電控人員依現場安全回路設計乾接點。系統可在無網際網路的工廠內網離線運行。',
           ],
           ja: [
             '機器設定で API トークンを発行／複製し、PLC ゲートウェイやライン PC の保護された設定にのみ保存します。',
             'KensaEye Pro は OK/NG を三菱 SLMP、オムロン FINS、Modbus TCP、LINE WORKS へ送れます。',
-            'NG 時は排出、タワー灯、ブザーと連携できます。ドライ接点は現場の安全回路に合わせて設計してください。',
-            'インターネットのない工場 LAN でもオフライン稼働でき、検査記録はローカルに保存されます。',
+            'Modbus TCP は FC01、FC02、FC03、FC04、FC05、FC06、FC15、FC16 に対応します。Client モードでは KensaEye が PLC へ接続し、Server モードでは PLC やゲートウェイが KensaEye へ接続します。',
+            'レジスタ対応は Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連続 NG 停止ビット、Heartbeat を設定できます。',
+            'エンジニアはライブ接続試験を実行できます。PLC ハードがない場合は模擬トリガでハンドシェイクを確認してから電装へ渡します。',
+            'NG と Fail-Safe NG はどちらも排出します。ドライ接点は現場の安全回路に合わせて設計してください。インターネットのない工場 LAN でもオフライン稼働できます。',
           ],
           en: [
             'Create or copy an API token in Device Settings and store it only in protected PLC-gateway or line-PC configuration.',
             'KensaEye Pro can send OK/NG results to Mitsubishi SLMP, Omron FINS, Modbus TCP, and LINE WORKS.',
-            'NG can drive reject, tower lights, and buzzers; have controls staff design dry contacts to the site safety circuit.',
-            'The system can run offline on a factory LAN; inspection history stays on the local machine.',
+            'Modbus TCP supports FC01, FC02, FC03, FC04, FC05, FC06, FC15, and FC16. In Client mode KensaEye connects to the PLC; in Server mode the PLC or gateway connects to KensaEye.',
+            'The configurable register map covers Trigger, Ready, Busy, OK/NG, Result Code, Fail-Safe (result_code=3), the consecutive-NG stop-line bit, and Heartbeat.',
+            'An Engineer can run a live connection test. When no PLC hardware is present, use the simulate trigger to prove the handshake before controls go live.',
+            'Treat both NG and Fail-Safe NG as reject. Have controls staff design dry contacts to the site safety circuit. The system can run offline on a factory LAN.',
           ],
+        },
+      },
+      {
+        type: 'note',
+        text: {
+          'zh-TW':
+            'Modbus TCP 寫入設定僅限管理員。工程師可測試連線與模擬觸發，但不可變更正式暫存器對應。Fail-Safe 時 Result Code 為 3，PLC 不可把它當成 OK。',
+          ja: 'Modbus TCP の書き込み設定は管理者のみです。エンジニアは接続試験と模擬トリガを実行できますが、本番レジスタ対応は変更できません。Fail-Safe 時の Result Code は 3 であり、PLC はこれを OK として扱ってはいけません。',
+          en: 'Modbus TCP write settings are Admin-only. An Engineer can test the connection and simulate a trigger, but cannot change the production register map. Fail-Safe sets Result Code to 3; the PLC must not treat that value as OK.',
         },
       },
     ],
@@ -518,21 +533,21 @@ export const docSections: DocSection[] = [
         items: {
           'zh-TW': [
             '操作員：執行檢查、查看當班結果與必要的批號輸入。不可變更品種模型、授權或系統備份。',
-            '工程師：建立與調整品種、嚴格度、驗收測試、相機與產線參數。',
-            '管理員：帳號與角色、授權、全系統備份還原、稽核匯出與支援包。',
-            'ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV，記錄誰在何時變更設定、品種、授權或執行關鍵操作。',
+            '工程師：建立與調整品種、嚴格度、驗收測試、相機與產線參數。可執行 PLC / OPC-UA / MES 連線測試與模擬觸發，但不可寫入這些整合設定。',
+            '管理員：帳號與角色、授權、全系統備份還原、稽核匯出、支援包，以及 PLC / OPC-UA / MES 寫入設定。',
+            'ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV，記錄誰在何時變更設定、品種、授權、工廠整合參數或執行關鍵操作。',
           ],
           ja: [
             'オペレータ：検査実行、当番結果の確認、必要なロット入力。品種モデル、ライセンス、システムバックアップは変更できません。',
-            'エンジニア：品種作成と調整、厳格度、受入試験、カメラとラインパラメータ。',
-            '管理者：アカウントと役割、ライセンス、システム全体のバックアップ／復元、監査書き出し、サポートバンドル。',
-            'ISO 9001 / IATF 16949 運用では監査証跡 CSV を書き出し、誰がいつ設定・品種・ライセンスを変更したか、重要操作を実行したかを残せます。',
+            'エンジニア：品種作成と調整、厳格度、受入試験、カメラとラインパラメータ。PLC / OPC-UA / MES の接続試験と模擬トリガは実行できますが、書き込み設定はできません。',
+            '管理者：アカウントと役割、ライセンス、システム全体のバックアップ／復元、監査書き出し、サポートバンドル、および PLC / OPC-UA / MES の書き込み設定。',
+            'ISO 9001 / IATF 16949 運用では監査証跡 CSV を書き出し、誰がいつ設定・品種・ライセンス・工場連携パラメータを変更したか、重要操作を実行したかを残せます。',
           ],
           en: [
             'Operator: run inspections, review the shift result, and enter required lot codes. Operators cannot change recipe models, licenses, or system backups.',
-            'Engineer: create and tune recipes, strictness, acceptance tests, camera, and line parameters.',
-            'Admin: accounts and roles, licensing, full-system backup and restore, audit export, and the support bundle.',
-            'ISO 9001 / IATF 16949 operations can export an audit-trail CSV showing who changed settings, recipes, or licenses, and when key actions ran.',
+            'Engineer: create and tune recipes, strictness, acceptance tests, camera, and line parameters. Engineers can run PLC / OPC-UA / MES connection tests and simulate triggers, but cannot write those integration settings.',
+            'Admin: accounts and roles, licensing, full-system backup and restore, audit export, the support bundle, and PLC / OPC-UA / MES write settings.',
+            'ISO 9001 / IATF 16949 operations can export an audit-trail CSV showing who changed settings, recipes, licenses, or factory-integration parameters, and when key actions ran.',
           ],
         },
       },
@@ -697,22 +712,215 @@ export const docSections: DocSection[] = [
         type: 'ul',
         items: {
           'zh-TW': [
-            '在檢查紀錄依批號篩選後，產生 A4 批號檢驗成績書。報告含 NG 縮圖，以及擔當／確認／承認簽核蓋章欄。',
-            '每日或每批可匯出品保 CSV，查看良率與 Top-NG 不良類型，供班會與客戶追溯。',
+            '在檢查紀錄依批號、序號或工單篩選後，產生 A4 批號檢驗成績書。報告含 NG 縮圖、條碼／序號，以及擔當／確認／承認簽核蓋章欄。',
+            '每日或每批可匯出品保 CSV，查看良率與 Top-NG 不良類型，並帶出批號、序號與工單，供班會與客戶追溯。',
             'CSV 維持 UTF-8 BOM，方便繁中或日文 Excel 開啟。',
             '成績書與 CSV 屬品質紀錄，請依文件管制流程歸檔，不要只留在操作電腦桌面。',
           ],
           ja: [
-            '検査履歴をロットで絞り込み、A4 ロット検査成績書を作成します。NG サムネイルと担当／確認／承認の押印欄があります。',
-            '日次またはロット単位で品質 CSV を書き出し、歩留まりと Top-NG 不良種別を朝会や顧客トレーサビリティに使います。',
+            '検査履歴をロット、シリアル、作業指示で絞り込み、A4 ロット検査成績書を作成します。NG サムネイル、バーコード／シリアル、担当／確認／承認の押印欄があります。',
+            '日次またはロット単位で品質 CSV を書き出し、歩留まりと Top-NG 不良種別、ロット、シリアル、作業指示を朝会や顧客トレーサビリティに使います。',
             'CSV は UTF-8 BOM 付きで、繁体中文／日本語 Excel でも開きやすい形式です。',
             '成績書と CSV は品質記録です。文書管理手順で保管し、操作 PC のデスクトップだけに残さないでください。',
           ],
           en: [
-            'Filter History by lot, then generate the A4 lot certificate of inspection. The sheet includes NG thumbnails and 擔當／確認／承認 sign-off stamp fields.',
-            'Export a daily or lot QA CSV for yield and Top-NG defect types, for shift meetings and customer traceability.',
+            'Filter History by lot, serial, or work order, then generate the A4 lot certificate of inspection. The sheet includes NG thumbnails, barcode / serial values, and 擔當／確認／承認 sign-off stamp fields.',
+            'Export a daily or lot QA CSV for yield and Top-NG defect types, including lot, serial, and work-order columns, for shift meetings and customer traceability.',
             'CSV files keep a UTF-8 BOM so Traditional Chinese and Japanese Excel open them cleanly.',
             'Certificates and CSV files are quality records. File them under document control instead of leaving them only on the operator desktop.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'opcua',
+    title: {
+      'zh-TW': 'OPC-UA 工業遙測',
+      ja: 'OPC-UA 産業テレメトリ',
+      en: 'OPC-UA industrial telemetry',
+    },
+    summary: {
+      'zh-TW': '可設定端點、15 個即時工業節點，以及內建即時節點檢視器。',
+      ja: '設定可能なエンドポイント、15 個のリアルタイム産業ノード、内蔵ライブノードビューア。',
+      en: 'Configurable endpoint, 15 real-time industrial nodes, and a built-in live node viewer.',
+    },
+    tags: {
+      'zh-TW': ['OPC-UA', '遙測', '節點', 'Heartbeat'],
+      ja: ['OPC-UA', 'テレメトリ', 'ノード', 'Heartbeat'],
+      en: ['OPC-UA', 'telemetry', 'nodes', 'Heartbeat'],
+    },
+    blocks: [
+      {
+        type: 'p',
+        text: {
+          'zh-TW':
+            'KensaEye Pro 可設定 OPC-UA 端點，讓 SCADA、MES 或電控閘道讀取檢查站即時狀態。公開節點維持產品層級，不含內部演算法細節。',
+          ja: 'KensaEye Pro は OPC-UA エンドポイントを設定でき、SCADA、MES、電装ゲートウェイが検査ステーションのリアルタイム状態を読めます。公開ノードは製品レベルに留め、内部アルゴリズムの詳細は含みません。',
+          en: 'KensaEye Pro can publish a configurable OPC-UA endpoint so SCADA, MES, or a controls gateway can read live station status. The public nodes stay at the product level and omit internal algorithm detail.',
+        },
+      },
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '15 個即時工業節點涵蓋：系統 Ready、Busy、Heartbeat、相機狀態；目前品種、批號、序號；最近結果與分數；檢查計數與良率；停線與連續 NG。',
+            '內建即時節點檢視器可在設備設定中對點，確認 Ready／Busy 與 Heartbeat 是否隨檢查更新。',
+            'OPC-UA 寫入設定僅限管理員；工程師可開啟檢視器與連線測試。',
+            '請把 OPC-UA 端點放在工廠內網，不要對網際網路開放。通訊中斷時，產線仍應依 Fail-Safe 與 PLC 剔除邏輯處理。',
+          ],
+          ja: [
+            '15 個のリアルタイム産業ノードは、システム Ready、Busy、Heartbeat、カメラ状態、現行品種、ロット、シリアル、直近結果とスコア、検査カウントと歩留まり、停止と連続 NG をカバーします。',
+            '内蔵ライブノードビューアで機器設定から照合し、Ready／Busy と Heartbeat が検査に合わせて更新されるか確認します。',
+            'OPC-UA の書き込み設定は管理者のみ。エンジニアはビューアと接続試験を使えます。',
+            'OPC-UA エンドポイントは工場 LAN に置き、インターネットへ公開しないでください。通信断でもラインは Fail-Safe と PLC 排出論理で処理します。',
+          ],
+          en: [
+            'The 15 real-time industrial nodes cover System Ready, Busy, Heartbeat, and Camera status; Active Recipe, Lot, and Serial; Last Result and Score; inspection Counts and Yield; plus Stop-Line and Consecutive NG.',
+            'The built-in live node viewer lets you check out the endpoint in Device Settings and confirm that Ready/Busy and Heartbeat update with each inspection.',
+            'OPC-UA write settings are Admin-only; Engineers can open the viewer and run a connection test.',
+            'Keep the OPC-UA endpoint on the factory LAN and do not expose it to the internet. If communications drop, the line should still follow Fail-Safe and PLC reject logic.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'mes',
+    title: {
+      'zh-TW': 'MES 回報與離線暫存轉送',
+      ja: 'MES 報告とオフライン蓄積転送',
+      en: 'MES reporting and offline store-and-forward',
+    },
+    summary: {
+      'zh-TW': 'REST JSON、Watch-Folder 原子投放，以及 SQLite 待送佇列的指數退避重送。',
+      ja: 'REST JSON、Watch-Folder の原子的投下、SQLite 送信待ちキューの指数バックオフ再送。',
+      en: 'REST JSON, atomic Watch-Folder drop, and SQLite outbox replay with exponential backoff.',
+    },
+    tags: {
+      'zh-TW': ['MES', 'REST', 'Watch-Folder', '暫存轉送', 'SQLite'],
+      ja: ['MES', 'REST', 'Watch-Folder', '蓄積転送', 'SQLite'],
+      en: ['MES', 'REST', 'Watch-Folder', 'store-and-forward', 'SQLite'],
+    },
+    blocks: [
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            'KensaEye Pro 可以 REST JSON 把檢查結果推送到工廠內網 MES。此路徑適合工廠 LAN，並阻擋雲端中繼資料外送。',
+            '氣隙 ERP／MES 可改用 Watch-Folder：系統以原子寫入投放 CSV 或 JSON 檔，避免對方讀到半寫入檔案。',
+            '每筆待送紀錄先寫入本機 SQLite 待送佇列。網路中斷時自動以指數退避重送，恢復連線後補送，檢查紀錄不因短暫斷線而遺失。',
+            'MES 寫入設定僅限管理員。讀取設定畫面時，MES 權杖會自動遮蔽；請勿把權杖寫進公開文件或截圖。',
+          ],
+          ja: [
+            'KensaEye Pro は REST JSON で検査結果を工場 LAN の MES へプッシュできます。工場 LAN 向けで、クラウドのメタデータ送信は遮断します。',
+            'エアギャップの ERP／MES では Watch-Folder を使います。CSV または JSON を原子的に書き出し、相手が書き込み途中のファイルを読まないようにします。',
+            '未送信記録はまずローカルの SQLite 送信待ちキューへ入ります。ネットワーク切断時は指数バックオフで自動再送し、復旧後に追いつくため、短い切断でも検査記録を失いません。',
+            'MES の書き込み設定は管理者のみです。設定画面の読み取りでは MES トークンが自動秘匿されます。トークンを公開文書やスクリーンショットへ書かないでください。',
+          ],
+          en: [
+            'KensaEye Pro can push inspection results as REST JSON to a factory-LAN MES. The path is intended for the plant LAN and blocks cloud metadata egress.',
+            'Air-gapped ERP/MES can use a Watch-Folder instead: the system drops CSV or JSON files with an atomic write so the consumer never reads a half-written file.',
+            'Each pending record is written first to a local SQLite outbox. During a network outage the queue retries with automatic exponential backoff and catches up after restore, so inspection records are not lost to a short disconnect.',
+            'MES write settings are Admin-only. Settings reads automatically redact the MES token; do not paste the token into public documents or screenshots.',
+          ],
+        },
+      },
+      {
+        type: 'note',
+        text: {
+          'zh-TW':
+            '上線前請用模擬檢查確認：成功推送、斷線暫存、恢復後補送，以及 Watch-Folder 檔案可被 MES 完整讀取。',
+          ja: '本番前に模擬検査で、送信成功、切断時の蓄積、復旧後の再送、Watch-Folder ファイルを MES が完全に読めることを確認してください。',
+          en: 'Before go-live, use trial inspections to confirm a successful push, offline queueing, replay after restore, and that the MES can read a complete Watch-Folder file.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'barcode-trace',
+    title: {
+      'zh-TW': '條碼、序號與工單追溯',
+      ja: 'バーコード、シリアル、作業指示の追跡',
+      en: 'Barcode, serial, and work-order traceability',
+    },
+    summary: {
+      'zh-TW': 'USB HID 掃描、可選掃描後自動檢查，並帶入紀錄、CSV 與 A4 成績書。',
+      ja: 'USB HID スキャン、任意のスキャン後自動検査、履歴・CSV・A4 成績書への引き継ぎ。',
+      en: 'USB HID scanning, optional Scan & Auto-Inspect, carried into history, CSV, and the A4 certificate.',
+    },
+    tags: {
+      'zh-TW': ['條碼', '序號', '工單', 'HID', '追溯'],
+      ja: ['バーコード', 'シリアル', '作業指示', 'HID', '追跡'],
+      en: ['barcode', 'serial', 'work order', 'HID', 'traceability'],
+    },
+    blocks: [
+      {
+        type: 'ol',
+        items: {
+          'zh-TW': [
+            '將 USB HID 條碼槍接到檢查站。多數掃描槍會模擬鍵盤輸入，掃描後自動送出 Enter。',
+            '在檢查頁的批號／序號／工單欄掃描。需要時開啟「掃描後自動檢查」，讓掃描完成後立即執行單次檢查。',
+            '檢查紀錄可依批號、序號或工單篩選；CSV 匯出會帶出這些欄位。',
+            '產出 A4 批號檢驗成績書時，條碼與序號會一併列入，方便對帳與客訴追溯。',
+            '具 KensaEye Pro 授權時，工單條碼亦可切換對應品種。切換後請先用一件實物確認品種與光學條件。',
+          ],
+          ja: [
+            'USB HID バーコードスキャナを検査ステーションへ接続します。多くのスキャナはキーボード入力を模擬し、読取後に Enter を送ります。',
+            '検査画面のロット／シリアル／作業指示欄で読み取ります。必要なら「スキャン後に自動検査」を有効にし、読取完了後すぐ単発検査します。',
+            '検査履歴はロット、シリアル、作業指示で絞り込めます。CSV 書き出しにもこれらの列が含まれます。',
+            'A4 ロット検査成績書にもバーコードとシリアルが載り、照合とクレーム追跡に使えます。',
+            'KensaEye Pro ライセンスでは、作業バーコードで対応品種へ切り替えられます。切替後は実物 1 個で品種と光学条件を確認してください。',
+          ],
+          en: [
+            'Connect a USB HID barcode scanner to the inspection station. Most scanners emulate keyboard input and send Enter after a scan.',
+            'Scan into the lot / serial / work-order field on the Inspect page. Enable Scan & Auto-Inspect when a completed scan should immediately run a single inspection.',
+            'History can filter by lot, serial, or work order, and CSV export includes those columns.',
+            'The A4 lot certificate of inspection also lists barcode and serial values for reconciliation and complaint tracing.',
+            'With a KensaEye Pro license, a work-order barcode can also switch the matching recipe. After a switch, confirm recipe and optics with one real part.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'integration-security',
+    title: {
+      'zh-TW': '工廠整合的安全、權限與密鑰遮蔽',
+      ja: '工場連携の安全、権限、秘密情報の秘匿',
+      en: 'Factory-integration security, roles, and secret redaction',
+    },
+    summary: {
+      'zh-TW': '管理員寫入、工程師測試、ISO 稽核，以及 MES 權杖自動遮蔽。',
+      ja: '管理者の書き込み、エンジニアの試験、ISO 監査、MES トークンの自動秘匿。',
+      en: 'Admin-only writes, Engineer tests, ISO audit logging, and automatic MES token redaction.',
+    },
+    tags: {
+      'zh-TW': ['RBAC', 'MES 權杖', '稽核', '支援包'],
+      ja: ['RBAC', 'MES トークン', '監査', 'サポート'],
+      en: ['RBAC', 'MES token', 'audit', 'support bundle'],
+    },
+    blocks: [
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            'PLC / Modbus TCP、OPC-UA 與 MES 的寫入設定僅限管理員。工程師可執行連線測試、模擬觸發與節點檢視，操作員只執行檢查與掃描。',
+            'ISO 9001 / IATF 16949 作業會把工廠整合設定變更寫入稽核軌跡，便於追查誰改過暫存器對應、OPC-UA 端點或 MES 目的地。',
+            '讀取設備設定時，MES 權杖會自動遮蔽，畫面與 API 讀取都不回傳完整密鑰。',
+            '一鍵匯出的 kensaeye-support.zip 同樣會遮蔽 MES 權杖，並持續排除密碼、授權金鑰、API 權杖與客戶產品影像。',
+          ],
+          ja: [
+            'PLC / Modbus TCP、OPC-UA、MES の書き込み設定は管理者のみです。エンジニアは接続試験、模擬トリガ、ノード表示を実行でき、オペレータは検査とスキャンだけを行います。',
+            'ISO 9001 / IATF 16949 運用では工場連携設定の変更を監査証跡へ残し、誰がレジスタ対応、OPC-UA エンドポイント、MES 宛先を変えたかを追跡できます。',
+            '機器設定の読み取りでは MES トークンが自動秘匿され、画面も API 読み取りも完全な秘密値を返しません。',
+            'ワンクリックの kensaeye-support.zip も MES トークンを秘匿し、パスワード、ライセンスキー、API トークン、顧客製品画像を引き続き除外します。',
+          ],
+          en: [
+            'PLC / Modbus TCP, OPC-UA, and MES write settings are Admin-only. Engineers can run connection tests, simulate triggers, and open the node viewer; Operators only inspect and scan.',
+            'ISO 9001 / IATF 16949 operations write factory-integration setting changes to the audit trail so you can see who changed the register map, OPC-UA endpoint, or MES destination.',
+            'Device Settings reads automatically redact the MES token; neither the screen nor a settings read returns the full secret.',
+            'The one-click kensaeye-support.zip export also redacts MES tokens and continues to exclude passwords, license keys, API tokens, and customer product images.',
           ],
         },
       },

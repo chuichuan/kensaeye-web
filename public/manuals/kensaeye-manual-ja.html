@@ -49,9 +49,10 @@
 
     <h2>4. 履歴、補習、成績書</h2>
     <ul>
-      <li>品種、NG、ロットで絞り込めます。</li>
+      <li>品種、NG、ロット、シリアル、作業指示で絞り込めます。</li>
       <li>誤判定時は正しいラベルを選び、画像を追加してすぐ再学習します。</li>
-      <li>CSV は UTF-8 BOM 付き。出荷検査成績書には NG 画像と検印欄（検査／照査／承認）があります。</li>
+      <li>CSV は UTF-8 BOM 付きで、ロット、シリアル、作業指示を含みます。出荷検査成績書には NG 画像、バーコード／シリアル、検印欄（検査／照査／承認）があります。</li>
+      <li>検査画面は USB HID バーコードスキャナに対応し、スキャン後の自動検査も選べます。</li>
     </ul>
 
     <h2>5. バックアップ、ライセンス、セルフテスト、外部トリガ</h2>
@@ -59,7 +60,7 @@
       <li>品種は <code>.kensaeye.zip</code> 1 ファイルで書き出し、別 PC で復元できます。装置全体のバックアップは <code>kensaeye-system.zip</code> を使い、復元前に SHA-256 を照合します。</li>
       <li>KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro はライセンスキーで解除します。機器設定へ有効なキーを入力してください。未購入グレードを自由に切り替えることはできません。</li>
       <li>セルフテストは正式な検査履歴を書き込みません。</li>
-      <li>外部 PLC / HTTP トリガ <code>POST /api/v2/aoi/trigger</code> には、認証済みオペレータまたは API トークンが必要です。<code>Authorization: Bearer &lt;token&gt;</code>。結果はライセンスに応じて三菱 SLMP、オムロン FINS、Modbus、LINE WORKS へ送れます。</li>
+      <li>外部 PLC / HTTP トリガ <code>POST /api/v2/aoi/trigger</code> には、認証済みオペレータまたは API トークンが必要です。<code>Authorization: Bearer &lt;token&gt;</code>。結果はライセンスに応じて三菱 SLMP、オムロン FINS、Modbus TCP、LINE WORKS へ送れます。</li>
     </ul>
 
     <h2>6. 工場受入、Fail-Safe、品質トレーサビリティ</h2>
@@ -67,7 +68,15 @@
       <li>独立した OK/NG テストセットで受入し、見逃し率、過検出率、印刷可能な帳票を確認します。</li>
       <li>カメラ切断または判定 5000 ms 超過時は Fail-Safe NG を出します。連続 NG（初期値 3 件）で停止と通知ができます。</li>
       <li>役割はオペレータ／エンジニア／管理者です。ISO 監査 CSV、日次歩留まり、NG サムネイルと担当／確認／承認欄付き A4 ロット成績書を出力できます。</li>
-      <li>メーカー支援が必要なときは、管理者が <code>kensaeye-support.zip</code> を書き出します。パスワード、キー、顧客製品画像は除外されます。</li>
+      <li>メーカー支援が必要なときは、管理者が <code>kensaeye-support.zip</code> を書き出します。パスワード、キー、MES トークン、顧客製品画像は除外されます。</li>
+    </ul>
+
+    <h2>7. 工場連携（KensaEye Pro）</h2>
+    <ul>
+      <li>Modbus TCP は純 Go の Client / Server デュアルモード MBAP で、FC01–06／15／16 に対応します。Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（<code>result_code=3</code>）、連続 NG 停止ビット、Heartbeat を設定でき、ライブ接続試験とハードなし模擬トリガも使えます。</li>
+      <li>OPC-UA はエンドポイントを設定でき、15 個のリアルタイム産業ノード（システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG）と内蔵ライブノードビューアを提供します。</li>
+      <li>MES は工場 LAN 向け REST JSON プッシュ（クラウドのメタデータ送信を遮断）、または Watch-Folder への CSV／JSON 原子的投下に対応します。記録は SQLite 送信待ちキューへ入り、切断時は指数バックオフで再送するため、検査記録を失いません。</li>
+      <li>PLC、OPC-UA、MES の書き込み設定は管理者のみ。エンジニアは接続試験を実行できます。ISO 9001／IATF 16949 運用では連携設定の変更を記録します。設定の読み取りとサポートバンドルは MES トークンを自動秘匿します。</li>
     </ul>
   </body>
 </html>

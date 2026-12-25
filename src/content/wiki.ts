@@ -6,6 +6,7 @@ export type WikiCategory =
   | 'samples'
   | 'tuning'
   | 'plc'
+  | 'integration'
   | 'acceptance'
   | 'reliability'
   | 'maintenance'
@@ -25,9 +26,9 @@ export const wikiIntro = {
   title: { 'zh-TW': '工業外觀檢查知識庫', ja: '産業外観検査ナレッジ', en: 'Industrial visual inspection wiki' },
   lead: {
     'zh-TW':
-      '給現場導入與日常維運使用的實務筆記，涵蓋光學、驗收、Fail-Safe、離線維運與 ISO 追溯。可用關鍵字搜尋，並以分類標籤篩選。',
-    ja: '導入と日常運用のための実務メモです。光学、受入、Fail-Safe、オフライン保守、ISO トレーサビリティを扱い、キーワード検索と分類タグで絞り込めます。',
-    en: 'Practical notes for rollout and daily operation, including optics, acceptance, Fail-Safe, air-gapped maintenance, and ISO traceability. Search by keyword and filter by category tags.',
+      '給現場導入與日常維運使用的實務筆記，涵蓋光學、驗收、Fail-Safe、離線維運、ISO 追溯，以及 PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯。可用關鍵字搜尋，並以分類標籤篩選。',
+    ja: '導入と日常運用のための実務メモです。光学、受入、Fail-Safe、オフライン保守、ISO トレーサビリティに加え、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡を扱い、キーワード検索と分類タグで絞り込めます。',
+    en: 'Practical notes for rollout and daily operation, including optics, acceptance, Fail-Safe, air-gapped maintenance, ISO traceability, plus PLC / Modbus TCP, OPC-UA, MES store-and-forward, and barcode / serial tracing. Search by keyword and filter by category tags.',
   },
 }
 
@@ -38,6 +39,7 @@ export const wikiCategories: Array<{ id: WikiCategory | 'all'; label: Localized 
   { id: 'samples', label: { 'zh-TW': '樣本與擴增', ja: 'サンプルと水増し', en: 'Samples and augmentation' } },
   { id: 'tuning', label: { 'zh-TW': '嚴格度與補學', ja: '厳格度と補習', en: 'Strictness and re-learn' } },
   { id: 'plc', label: { 'zh-TW': 'PLC 與離線部署', ja: 'PLC とオフライン', en: 'PLC and offline deploy' } },
+  { id: 'integration', label: { 'zh-TW': '工廠系統整合', ja: '工場システム連携', en: 'Factory system integration' } },
   { id: 'acceptance', label: { 'zh-TW': '工廠驗收', ja: '工場受入', en: 'Factory acceptance' } },
   { id: 'reliability', label: { 'zh-TW': '產線可靠度', ja: 'ライン信頼性', en: 'Line reliability' } },
   { id: 'maintenance', label: { 'zh-TW': '離線維運', ja: 'オフライン保守', en: 'Air-gapped maintenance' } },
@@ -236,21 +238,21 @@ export const wikiArticles: WikiArticle[] = [
       'zh-TW': [
         '人工站可用腳踏開關；輸送帶可用光電感測器。無論硬體觸發或 HTTP 觸發，都應在工件停穩或快門時機正確時拍照。',
         '呼叫 POST /api/v2/aoi/trigger 時必須附上 Authorization: Bearer 權杖。權杖外洩等同允許他人觸發檢查，請定期輪替。',
-        'KensaEye Pro 可將結果寫入三菱 SLMP、Omron FINS 或 Modbus。NG 剔除、燈塔與蜂鳴器應走獨立安全回路，避免只靠畫面顏色。',
+        'KensaEye Pro 可將結果寫入三菱 SLMP、Omron FINS 或 Modbus TCP。Modbus 可選 Client 或 Server，並對應 Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連續 NG 停線位元與 Heartbeat。NG 剔除、燈塔與蜂鳴器應走獨立安全回路，避免只靠畫面顏色。',
         '工廠若無外網，將軟體、授權、品種備份與校正紙一併離線攜入。檢查與學習都在本機完成，不依賴雲端推論。',
         '上線前用自我檢測與少量實物跑通：觸發 → 拍照 → OK/NG → PLC 或通知 → 紀錄可追溯。',
       ],
       ja: [
         '人手ステーションはフットスイッチ、コンベヤは光電センサが使えます。ハードでも HTTP でも、ワークが安定したタイミングで撮像します。',
         'POST /api/v2/aoi/trigger には Authorization: Bearer トークンが必須です。漏えいは第三者が検査を起動できることを意味するため、定期的に更新します。',
-        'KensaEye Pro は結果を三菱 SLMP、オムロン FINS、Modbus へ書けます。NG 排出、タワー灯、ブザーは画面色だけに頼らず、独立した安全回路で扱います。',
+        'KensaEye Pro は結果を三菱 SLMP、オムロン FINS、Modbus TCP へ書けます。Modbus は Client または Server を選び、Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連続 NG 停止ビット、Heartbeat を対応付けます。NG 排出、タワー灯、ブザーは画面色だけに頼らず、独立した安全回路で扱います。',
         '外部ネットがない工場では、ソフト、ライセンス、品種バックアップ、校正紙をオフラインで持ち込みます。検査も学習もローカルで完結し、クラウド推論は不要です。',
         '本番前にセルフテストと少数の実物で、トリガ → 撮像 → OK/NG → PLC または通知 → 履歴追跡まで通します。',
       ],
       en: [
         'Manual stations can use a foot switch; conveyors can use a photoelectric sensor. Whether the trigger is hardware or HTTP, capture when the part is settled or the shutter timing is correct.',
         'POST /api/v2/aoi/trigger must include an Authorization: Bearer token. A leaked token lets others fire inspections, so rotate it on a schedule.',
-        'KensaEye Pro can write results to Mitsubishi SLMP, Omron FINS, or Modbus. NG reject, tower lights, and buzzers should follow an independent safety circuit, not screen colour alone.',
+        'KensaEye Pro can write results to Mitsubishi SLMP, Omron FINS, or Modbus TCP. Modbus can run as Client or Server and maps Trigger, Ready, Busy, OK/NG, Result Code, Fail-Safe (result_code=3), the consecutive-NG stop-line bit, and Heartbeat. NG reject, tower lights, and buzzers should follow an independent safety circuit, not screen colour alone.',
         'If the plant has no internet, carry software, license, recipe backups, and the calibration sheet in offline. Inspection and training stay local; cloud inference is not required.',
         'Before go-live, run self-test plus a few real parts through trigger → capture → OK/NG → PLC or notify → traceable history.',
       ],
@@ -477,21 +479,21 @@ export const wikiArticles: WikiArticle[] = [
         '建議至少每週由管理員匯出 kensaeye-system.zip，重大品種變更或軟體更新前再加做一次。備份後核對 SHA-256，並把雜湊值與檔案分開存放。',
         '單一品種移機用 .kensaeye.zip；整機重建或換工控機用 kensaeye-system.zip。還原前先在備援機驗證，再切換正式站。',
         '離線更新時，在管制電腦下載安裝包，用公布的 SHA-256 做預檢。雜湊不符就停止安裝，重新取得套件。',
-        '需要原廠協助時，由管理員一鍵匯出 kensaeye-support.zip。此支援包會自動排除密碼、金鑰與客戶產品影像，仍請透過受控管道傳送。',
+        '需要原廠協助時，由管理員一鍵匯出 kensaeye-support.zip。此支援包會自動排除密碼、金鑰、MES 權杖與客戶產品影像，仍請透過受控管道傳送。',
         '檢查影像與紀錄依保存政策清理。清理前確認 ISO 或客戶要求的最短保存天數，並保留對應的成績書與稽核 CSV。',
       ],
       ja: [
         '少なくとも週 1 回、管理者が kensaeye-system.zip を書き出し、大きな品種変更やソフト更新の前にも追加取得します。取得後に SHA-256 を照合し、ハッシュ値とファイルは分けて保管します。',
         '単一品種の移設は .kensaeye.zip、装置再構築や産業 PC 交換は kensaeye-system.zip を使います。復元前に予備機で検証してから本番へ切り替えます。',
         'オフライン更新では管理 PC でインストーラを取得し、公開 SHA-256 で事前確認します。不一致なら導入を止め、パッケージを取り直します。',
-        'メーカー支援が必要なときは、管理者がワンクリックで kensaeye-support.zip を書き出します。パスワード、キー、顧客製品画像は自動除外されますが、受け渡しは管理された経路で行います。',
+        'メーカー支援が必要なときは、管理者がワンクリックで kensaeye-support.zip を書き出します。パスワード、キー、MES トークン、顧客製品画像は自動除外されますが、受け渡しは管理された経路で行います。',
         '検査画像と履歴は保存方針に従って削除します。削除前に ISO や顧客が求める最短保存日数を確認し、対応する成績書と監査 CSV を残します。',
       ],
       en: [
         'Have an admin export kensaeye-system.zip at least weekly, and again before a major recipe change or software update. After export, verify SHA-256 and store the hash separately from the file.',
         'Use .kensaeye.zip to move one recipe; use kensaeye-system.zip to rebuild a station or replace an industrial PC. Validate restore on a spare machine before switching production.',
         'For an offline update, download the package on a controlled PC and pre-flight the published SHA-256. If the hash does not match, stop and obtain the package again.',
-        'When vendor help is needed, an admin can one-click export kensaeye-support.zip. The bundle automatically excludes passwords, keys, and customer product images; still send it through a controlled channel.',
+        'When vendor help is needed, an admin can one-click export kensaeye-support.zip. The bundle automatically excludes passwords, keys, MES tokens, and customer product images; still send it through a controlled channel.',
         'Purge inspection images and history on the retention schedule. Before purge, confirm the minimum days required by ISO or the customer, and keep the matching certificates and audit CSV files.',
       ],
     },
@@ -517,24 +519,189 @@ export const wikiArticles: WikiArticle[] = [
     body: {
       'zh-TW': [
         '為操作員、工程師、管理員建立具名帳號，禁止共用密碼。權限變更本身也應出現在稽核軌跡中。',
-        '每次換班或客訴追溯時，匯出 ISO 作業稽核 CSV，核對誰改過品種、嚴格度、授權或停線設定。',
-        '批號結束後產出 A4 檢驗成績書，確認 NG 縮圖與擔當／確認／承認欄已簽核，再歸入該批品質紀錄。',
+        '每次換班或客訴追溯時，匯出 ISO 作業稽核 CSV，核對誰改過品種、嚴格度、授權、停線設定，以及 PLC / OPC-UA / MES 整合參數。',
+        '批號結束後產出 A4 檢驗成績書，確認 NG 縮圖、條碼／序號與擔當／確認／承認欄已簽核，再歸入該批品質紀錄。',
         '每日保存良率與 Top-NG CSV，對連續 NG 停線事件留下原因與處置。警報通知紀錄可作為矯正措施附件。',
         '對外提供資料時只給必要的成績書、CSV 與去識別支援包，不要交出完整系統備份或產品原圖，除非合約與客戶同意。',
       ],
       ja: [
         'オペレータ、エンジニア、管理者に記名アカウントを作り、パスワード共用を禁止します。権限変更そのものも監査証跡に残します。',
-        '交代時やクレーム追跡では ISO 運用の監査 CSV を書き出し、誰が品種、厳格度、ライセンス、停止設定を変えたかを確認します。',
-        'ロット終了後に A4 検査成績書を出し、NG サムネイルと担当／確認／承認欄の押印を確認してから、そのロットの品質記録へ綴じます。',
+        '交代時やクレーム追跡では ISO 運用の監査 CSV を書き出し、誰が品種、厳格度、ライセンス、停止設定、PLC / OPC-UA / MES 連携パラメータを変えたかを確認します。',
+        'ロット終了後に A4 検査成績書を出し、NG サムネイル、バーコード／シリアル、担当／確認／承認欄の押印を確認してから、そのロットの品質記録へ綴じます。',
         '毎日、歩留まりと Top-NG の CSV を保存し、連続 NG 停止には原因と処置を残します。アラーム通知記録は是正処置の添付に使えます。',
         '外部へ出す資料は必要な成績書、CSV、秘匿化サポートバンドルに限定します。契約と顧客同意がない限り、システム全体バックアップや製品原画像は渡しません。',
       ],
       en: [
         'Create named accounts for Operator, Engineer, and Admin, and forbid shared passwords. Role changes themselves should appear in the audit trail.',
-        'At shift change or complaint review, export the ISO operational audit CSV and check who changed recipe, strictness, license, or stop-line settings.',
-        'At lot close, generate the A4 certificate of inspection, confirm NG thumbnails and 擔當／確認／承認 stamps, then file it with that lot’s quality records.',
+        'At shift change or complaint review, export the ISO operational audit CSV and check who changed recipe, strictness, license, stop-line settings, or PLC / OPC-UA / MES integration parameters.',
+        'At lot close, generate the A4 certificate of inspection, confirm NG thumbnails, barcode / serial values, and 擔當／確認／承認 stamps, then file it with that lot’s quality records.',
         'Keep daily yield and Top-NG CSV files, and record the cause and action for each consecutive-NG stop. Alert logs can attach to the corrective-action record.',
         'When sharing outside the plant, send only the needed certificates, CSV files, and sanitized support bundle. Do not hand over a full-system backup or original product images unless the contract and customer agree.',
+      ],
+    },
+  },
+  {
+    id: 'modbus-tcp',
+    category: 'integration',
+    title: {
+      'zh-TW': 'Modbus TCP 雙模式對點與無硬體模擬觸發',
+      ja: 'Modbus TCP デュアルモードの照合とハードなし模擬トリガ',
+      en: 'Modbus TCP dual-mode checkout and no-hardware simulate trigger',
+    },
+    summary: {
+      'zh-TW': '先對暫存器與 Fail-Safe 代碼，再用連線測試或模擬觸發驗證握手。',
+      ja: '先にレジスタと Fail-Safe コードを合わせ、接続試験または模擬トリガでハンドシェイクを確認します。',
+      en: 'Agree the register map and Fail-Safe code first, then prove the handshake with a live test or simulate trigger.',
+    },
+    tags: {
+      'zh-TW': ['Modbus TCP', 'MBAP', 'FC16', 'result_code=3', '模擬觸發'],
+      ja: ['Modbus TCP', 'MBAP', 'FC16', 'result_code=3', '模擬トリガ'],
+      en: ['Modbus TCP', 'MBAP', 'FC16', 'result_code=3', 'simulate trigger'],
+    },
+    body: {
+      'zh-TW': [
+        'KensaEye Pro 的 Modbus TCP 以純 Go 提供 Client 與 Server 雙模式 MBAP。PLC 當主站時用 Server；KensaEye 主動寫入 PLC 時用 Client。雙方需先約定 IP、埠與單元識別。',
+        '支援 FC01–06 與 FC15／FC16。現場最常用的是線圈觸發與保持暫存器結果；請把功能碼與位址寫進電控對點表，不要只靠口頭約定。',
+        '建議暫存器至少包含 Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連續 NG 停線位元與 Heartbeat。Heartbeat 停止跳動時，PLC 應視為通訊異常並走安全側。',
+        'Fail-Safe 時 Result Code 為 3。PLC 程式必須把 3 與一般 NG 同樣剔除，不可只判斷 OK/NG 位元而忽略代碼。',
+        '工程師可做即時連線測試。沒有 PLC 硬體時，用模擬觸發跑完 Trigger → Busy → Ready → 結果，再請管理員寫入正式對應。寫入設定僅限管理員。',
+      ],
+      ja: [
+        'KensaEye Pro の Modbus TCP は純 Go で Client / Server の MBAP デュアルモードを提供します。PLC がマスタなら Server、KensaEye が PLC へ書くなら Client です。双方で IP、ポート、ユニット ID を先に合わせます。',
+        'FC01–06 と FC15／FC16 に対応します。現場ではコイルトリガと保持レジスタ結果がよく使われます。機能コードとアドレスは電装の照合表へ書き、口頭だけにしないでください。',
+        'レジスタは少なくとも Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連続 NG 停止ビット、Heartbeat を含めます。Heartbeat が止まったら PLC は通信異常として安全側へ倒します。',
+        'Fail-Safe 時の Result Code は 3 です。PLC プログラムは 3 を通常 NG と同じく排出し、OK/NG ビットだけを見てコードを無視してはいけません。',
+        'エンジニアはライブ接続試験ができます。PLC ハードがない場合は模擬トリガで Trigger → Busy → Ready → 結果まで通し、その後に管理者が本番対応を書き込みます。書き込み設定は管理者のみです。',
+      ],
+      en: [
+        'KensaEye Pro Modbus TCP provides pure-Go Client and Server dual-mode MBAP. Use Server when the PLC is the master; use Client when KensaEye writes into the PLC. Agree IP, port, and unit ID on both sides first.',
+        'FC01–06 and FC15/FC16 are supported. Coil triggers and holding-register results are the usual shop-floor pattern; put function codes and addresses on the controls checkout sheet instead of leaving them verbal.',
+        'The register map should at least include Trigger, Ready, Busy, OK/NG, Result Code, Fail-Safe (result_code=3), the consecutive-NG stop-line bit, and Heartbeat. If Heartbeat stops, the PLC should treat that as a communications fault and go to the safe side.',
+        'Fail-Safe sets Result Code to 3. PLC logic must reject 3 the same way as a normal NG; do not look only at the OK/NG bit and ignore the code.',
+        'An Engineer can run a live connection test. With no PLC hardware, use the simulate trigger through Trigger → Busy → Ready → result, then have an Admin write the production map. Write settings are Admin-only.',
+      ],
+    },
+  },
+  {
+    id: 'opcua-nodes',
+    category: 'integration',
+    title: {
+      'zh-TW': '用 OPC-UA 15 節點監看檢查站狀態',
+      ja: 'OPC-UA 15 ノードで検査ステーション状態を監視する',
+      en: 'Watching station status with the 15 OPC-UA nodes',
+    },
+    summary: {
+      'zh-TW': '把 Ready、Heartbeat、批號序號、良率與停線節點接到 SCADA 或 MES。',
+      ja: 'Ready、Heartbeat、ロット／シリアル、歩留まり、停止ノードを SCADA や MES へつなぎます。',
+      en: 'Bring Ready, Heartbeat, lot/serial, yield, and stop-line nodes into SCADA or MES.',
+    },
+    tags: {
+      'zh-TW': ['OPC-UA', '15 節點', 'Heartbeat', '良率', '停線'],
+      ja: ['OPC-UA', '15 ノード', 'Heartbeat', '歩留まり', '停止'],
+      en: ['OPC-UA', '15 nodes', 'Heartbeat', 'yield', 'stop-line'],
+    },
+    body: {
+      'zh-TW': [
+        'KensaEye Pro 的 OPC-UA 端點可設定。對外提供 15 個即時工業節點，涵蓋系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率，以及停線／連續 NG。',
+        '上線前用內建即時節點檢視器對點：開始檢查時 Busy 應升起，完成後 Ready 恢復，Heartbeat 應持續更新。相機異常時應能在相機節點看到。',
+        'MES 或看板若要顯示目前工件，請讀取批號與序號節點，並與條碼掃描結果核對。不要把 OPC-UA 當成唯一剔除依據；剔除仍以 PLC 安全回路為準。',
+        '端點只放在工廠內網。寫入設定僅限管理員；工程師可用檢視器與連線測試。通訊中斷時，產線仍依 Fail-Safe 處理未完成工件。',
+      ],
+      ja: [
+        'KensaEye Pro の OPC-UA エンドポイントは設定できます。15 個のリアルタイム産業ノードがあり、システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG をカバーします。',
+        '本番前に内蔵ライブノードビューアで照合します。検査開始で Busy が立ち、完了後に Ready が戻り、Heartbeat が更新され続けることを確認します。カメラ異常はカメラノードで見える必要があります。',
+        'MES や看板で現行ワークを出すなら、ロットとシリアルのノードを読み、バーコード読取結果と照合します。OPC-UA だけを排出根拠にせず、排出は PLC の安全回路に従います。',
+        'エンドポイントは工場 LAN に限定します。書き込み設定は管理者のみ。エンジニアはビューアと接続試験を使えます。通信断でも、未完了ワークは Fail-Safe で処理します。',
+      ],
+      en: [
+        'The KensaEye Pro OPC-UA endpoint is configurable. It publishes 15 real-time industrial nodes covering System Ready/Busy/Heartbeat/Camera, Active Recipe/Lot/Serial, Last Result/Score, Counts/Yield, and Stop-Line/Consecutive NG.',
+        'Before go-live, check out the built-in live node viewer: Busy should rise when inspection starts, Ready should return when it finishes, and Heartbeat should keep updating. A camera fault should be visible on the camera node.',
+        'If MES or a board needs the current part, read the lot and serial nodes and reconcile them with the barcode scan. Do not use OPC-UA as the only reject authority; reject still follows the PLC safety circuit.',
+        'Keep the endpoint on the factory LAN. Write settings are Admin-only; Engineers can use the viewer and connection test. If communications drop, unfinished parts still follow Fail-Safe handling.',
+      ],
+    },
+  },
+  {
+    id: 'mes-store-forward',
+    category: 'integration',
+    title: {
+      'zh-TW': 'MES 斷線時如何做到檢查紀錄零遺失',
+      ja: 'MES 切断時に検査記録を失わない方法',
+      en: 'Keeping inspection records intact when MES is offline',
+    },
+    summary: {
+      'zh-TW': 'REST 或 Watch-Folder 都先入 SQLite 待送佇列，恢復後指數退避補送。',
+      ja: 'REST でも Watch-Folder でも先に SQLite 送信待ちへ入れ、復旧後に指数バックオフで再送します。',
+      en: 'REST and Watch-Folder both land in a SQLite outbox first, then replay with exponential backoff after restore.',
+    },
+    tags: {
+      'zh-TW': ['MES', '暫存轉送', 'Watch-Folder', 'SQLite', '斷線'],
+      ja: ['MES', '蓄積転送', 'Watch-Folder', 'SQLite', '切断'],
+      en: ['MES', 'store-and-forward', 'Watch-Folder', 'SQLite', 'outage'],
+    },
+    body: {
+      'zh-TW': [
+        '工廠內網 MES 可用 REST JSON 推送。此路徑適合 LAN，並阻擋雲端中繼資料外送。請把目的地位址設在受控內網，不要指向公開雲端收集端。',
+        '氣隙 ERP／MES 改用 Watch-Folder。系統以原子寫入投放 CSV 或 JSON，對方應在檔案完整出現後再讀取，不要掃描暫存檔名。',
+        '無論哪一種出口，檢查紀錄都會先寫入本機 SQLite 待送佇列。MES 或共享資料夾中斷時，佇列保留紀錄並以指數退避自動重送，恢復後補齊，避免漏單。',
+        '上線驗收應包含：正常推送、拔線或停用 MES、確認本機仍可檢查且佇列累積、恢復後紀錄出現在 MES 或 Watch-Folder。',
+        'MES 權杖只由管理員寫入。設定讀取與 kensaeye-support.zip 都會自動遮蔽權杖；支援來信請勿附上完整權杖。',
+      ],
+      ja: [
+        '工場 LAN の MES には REST JSON プッシュが使えます。LAN 向けで、クラウドのメタデータ送信は遮断します。宛先は管理された社内 LAN にし、公開クラウドの収集先へ向けないでください。',
+        'エアギャップの ERP／MES では Watch-Folder を使います。CSV または JSON を原子的に書き出すので、相手はファイルが完全に現れてから読み、一時ファイル名を走査しないでください。',
+        'どちらの出口でも、検査記録はまずローカルの SQLite 送信待ちキューへ入ります。MES や共有フォルダが止まると、キューが記録を保持し、指数バックオフで自動再送して復旧後に追いつくため、欠落を防ぎます。',
+        '受入では、通常送信、MES の切断または停止、ローカル検査の継続とキュー蓄積、復旧後に MES または Watch-Folder へ記録が現れることを含めます。',
+        'MES トークンは管理者だけが書き込みます。設定の読み取りと kensaeye-support.zip はトークンを自動秘匿します。サポート連絡に完全なトークンを付けないでください。',
+      ],
+      en: [
+        'A factory-LAN MES can receive REST JSON pushes. The path is meant for the plant LAN and blocks cloud metadata egress. Point the destination at a controlled internal host, not a public cloud collector.',
+        'Air-gapped ERP/MES should use a Watch-Folder. The system drops CSV or JSON with an atomic write; the consumer should read only after the complete file appears and should not scan temporary names.',
+        'Whichever outlet you use, inspection records are written first to a local SQLite outbox. If MES or the share is down, the queue keeps the records and retries with automatic exponential backoff, then catches up after restore so tickets are not lost.',
+        'Acceptance should include a normal push, unplugging or stopping MES, confirming local inspection continues while the queue grows, and confirming records appear in MES or the Watch-Folder after restore.',
+        'Only an Admin writes the MES token. Settings reads and kensaeye-support.zip automatically redact it; do not attach the full token to a support ticket.',
+      ],
+    },
+  },
+  {
+    id: 'barcode-serial',
+    category: 'integration',
+    title: {
+      'zh-TW': '條碼槍、序號與工單如何跟著檢查紀錄走',
+      ja: 'バーコード、シリアル、作業指示を検査履歴へ残す',
+      en: 'Carrying barcode, serial, and work-order values with each inspection',
+    },
+    summary: {
+      'zh-TW': 'USB HID 掃描後可自動檢查，並讓篩選、CSV 與 A4 成績書帶出同一組追溯欄。',
+      ja: 'USB HID 読取後に自動検査でき、絞り込み、CSV、A4 成績書へ同じ追跡列を残します。',
+      en: 'USB HID scans can auto-inspect, and filters, CSV, and the A4 certificate keep the same trace fields.',
+    },
+    tags: {
+      'zh-TW': ['條碼', '序號', '工單', 'HID', '自動檢查'],
+      ja: ['バーコード', 'シリアル', '作業指示', 'HID', '自動検査'],
+      en: ['barcode', 'serial', 'work order', 'HID', 'auto-inspect'],
+    },
+    body: {
+      'zh-TW': [
+        '檢查站使用 USB HID 條碼槍即可，不必另裝驅動。掃描槍通常模擬鍵盤，請確認輸入法不會把條碼吃成中文注音或日文假名。',
+        '若現場節奏是「掃一件、檢一件」，可開啟掃描後自動檢查。連續輸送帶仍應以光電或 PLC Trigger 為準，避免掃描與取像時機錯開。',
+        '批號、序號與工單會進入檢查紀錄。班後請用這些欄位篩選，再匯出 CSV 與 A4 批號成績書，不要只靠紙本抄寫。',
+        'KensaEye Pro 可用工單條碼切換品種。換線後先掃一件、看品種名稱與 ROI，再放行連續生產。',
+        '客訴追溯時，用序號找回該筆 OK/NG、熱力圖與成績書。序號重複或空白時，先停下來核對掃描槍與工單，不要事後補鍵。',
+      ],
+      ja: [
+        '検査ステーションは USB HID バーコードスキャナで足ります。多くのスキャナはキーボードを模擬するため、入力モードがバーコードをかなや注音に変換しないことを確認します。',
+        '「1 個読んで 1 個検査」なら、スキャン後の自動検査を有効にできます。連続コンベヤでは光電または PLC Trigger を優先し、読取と撮像のタイミングずれを避けます。',
+        'ロット、シリアル、作業指示は検査履歴へ入ります。交代後はこれらの列で絞り込み、CSV と A4 ロット成績書を書き出し、紙への転記だけに頼らないでください。',
+        'KensaEye Pro では作業バーコードで品種を切り替えられます。段取り替え後は 1 個読み、品種名と ROI を確認してから連続生産へ進みます。',
+        'クレーム追跡ではシリアルからその OK/NG、ヒートマップ、成績書を探します。シリアルの重複や空白があれば、後から手入力せず、スキャナと作業指示を先に照合します。',
+      ],
+      en: [
+        'A USB HID barcode scanner is enough at the station; a separate driver is usually unnecessary. Most scanners emulate a keyboard, so confirm the IME will not turn the scan into phonetic Chinese or Japanese kana.',
+        'If the rhythm is scan one, inspect one, enable Scan & Auto-Inspect. Continuous conveyors should still trigger from a photoelectric sensor or PLC Trigger so scan and capture timing do not drift apart.',
+        'Lot, serial, and work-order values enter History. After the shift, filter on those fields, then export CSV and the A4 lot certificate instead of relying on handwritten notes.',
+        'KensaEye Pro can switch recipes from a work-order barcode. After a changeover, scan one part, confirm recipe name and ROI, then release continuous production.',
+        'For a complaint, use the serial to find that OK/NG result, heatmap, and certificate. If serials are duplicated or blank, stop and check the scanner and work order instead of typing values in later.',
       ],
     },
   },

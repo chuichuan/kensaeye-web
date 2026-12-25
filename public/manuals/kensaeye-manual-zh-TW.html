@@ -49,9 +49,10 @@
 
     <h2>四、紀錄、補學與成績書</h2>
     <ul>
-      <li>可依品種、NG、批號篩選。</li>
+      <li>可依品種、NG、批號、序號、工單篩選。</li>
       <li>誤判時選擇正確標籤，加入照片並立刻重新學習。</li>
-      <li>CSV 為 UTF-8 BOM。出貨檢驗成績書含 NG 照片與檢驗／覆核／承認蓋章欄。</li>
+      <li>CSV 為 UTF-8 BOM，並帶出批號、序號與工單。出貨檢驗成績書含 NG 照片、條碼／序號與檢驗／覆核／承認蓋章欄。</li>
+      <li>檢查頁可接收 USB HID 條碼槍，並可選擇掃描後自動檢查。</li>
     </ul>
 
     <h2>五、備份、授權、自我檢測與外部觸發</h2>
@@ -59,7 +60,7 @@
       <li>品種可匯出為單一 <code>.kensaeye.zip</code>，於另一台電腦匯入還原。整機備份使用 <code>kensaeye-system.zip</code>，還原前核對 SHA-256。</li>
       <li>KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro 以授權金鑰解鎖，請在設備設定輸入有效金鑰。未授權方案不能在設定中任意切換。</li>
       <li>可執行系統自我檢測，且不寫入正式檢查紀錄。</li>
-      <li>外部 PLC / HTTP 觸發端點 <code>POST /api/v2/aoi/trigger</code> 必須附上已驗證的操作員或 API 權杖：<code>Authorization: Bearer &lt;token&gt;</code>。結果可送往三菱 SLMP、Omron FINS、Modbus、LINE WORKS（依授權）。</li>
+      <li>外部 PLC / HTTP 觸發端點 <code>POST /api/v2/aoi/trigger</code> 必須附上已驗證的操作員或 API 權杖：<code>Authorization: Bearer &lt;token&gt;</code>。結果可送往三菱 SLMP、Omron FINS、Modbus TCP、LINE WORKS（依授權）。</li>
     </ul>
 
     <h2>六、工廠驗收、Fail-Safe 與品保追溯</h2>
@@ -67,7 +68,15 @@
       <li>以獨立 OK/NG 測試集執行驗收，檢視漏檢率、誤殺率與可列印報告。</li>
       <li>相機斷線或判定逾時 5000 ms 時輸出 Fail-Safe NG；連續 NG（預設 3 件）可停線並通知。</li>
       <li>角色分為操作員／工程師／管理員。可匯出 ISO 稽核 CSV、每日良率，以及含 NG 縮圖與擔當／確認／承認欄的 A4 批號成績書。</li>
-      <li>需要原廠協助時，由管理員匯出 <code>kensaeye-support.zip</code>。此診斷包會排除密碼、金鑰與客戶產品影像。</li>
+      <li>需要原廠協助時，由管理員匯出 <code>kensaeye-support.zip</code>。此診斷包會排除密碼、金鑰、MES 權杖與客戶產品影像。</li>
+    </ul>
+
+    <h2>七、工廠整合（KensaEye Pro）</h2>
+    <ul>
+      <li>Modbus TCP 提供純 Go 的 Client 與 Server 雙模式 MBAP，支援 FC01–06／15／16。可設定 Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（<code>result_code=3</code>）、連續 NG 停線位元與 Heartbeat，並可做即時連線測試與無硬體模擬觸發。</li>
+      <li>OPC-UA 可設定端點，提供 15 個即時工業節點（系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率、停線／連續 NG），並內建即時節點檢視器。</li>
+      <li>MES 可以 REST JSON 推送到工廠內網（阻擋雲端中繼資料），或以 Watch-Folder 原子投放 CSV／JSON。紀錄先入 SQLite 待送佇列，斷線時指數退避重送，避免檢查紀錄遺失。</li>
+      <li>PLC、OPC-UA 與 MES 寫入設定僅限管理員；工程師可執行連線測試。ISO 9001／IATF 16949 作業會記錄整合設定變更。讀取設定與支援包會自動遮蔽 MES 權杖。</li>
     </ul>
   </body>
 </html>

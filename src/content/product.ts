@@ -13,9 +13,9 @@ export const productCopy = {
   } satisfies Localized,
   subtitle: {
     'zh-TW':
-      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯與離線災備等商用產線能力。',
-    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧まで、商用ライン機能を標準搭載しています。',
-    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, and air-gapped recovery.',
+      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備，以及 PLC / Modbus TCP、OPC-UA、MES 離線暫存轉送與條碼序號追溯等工廠整合能力。',
+    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧に加え、PLC / Modbus TCP、OPC-UA、MES の蓄積転送、バーコード／シリアル追跡まで工場連携を備えています。',
+    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, and factory integration for PLC / Modbus TCP, OPC-UA, MES store-and-forward, and barcode / serial traceability.',
   } satisfies Localized,
   ctaDocs: { 'zh-TW': '閱讀快速上手', ja: 'クイックスタート', en: 'Read the quickstart' },
   ctaDl: { 'zh-TW': '前往下載', ja: 'ダウンロードへ', en: 'Go to downloads' },
@@ -59,9 +59,9 @@ export const productCopy = {
   } satisfies Localized,
   factoryLead: {
     'zh-TW':
-      'KensaEye 已從快速建品種，擴充為可驗收、可追溯、可離線維運的工廠級檢查系統。以下能力以公開產品層級說明，不含內部實作細節。',
-    ja: 'KensaEye は品種の素早い立ち上げに加え、受入・トレーサビリティ・オフライン保守まで担う工場向け検査システムです。以下は公開製品レベルの説明であり、内部実装の詳細は含みません。',
-    en: 'KensaEye now covers more than fast recipe setup: factory acceptance, traceability, and air-gapped maintenance. The notes below stay at the public product level and omit internal implementation detail.',
+      'KensaEye 已從快速建品種，擴充為可驗收、可追溯、可離線維運，並能與 PLC、OPC-UA、MES 及條碼工單整合的工廠級檢查系統。以下能力以公開產品層級說明，不含內部實作細節。',
+    ja: 'KensaEye は品種の素早い立ち上げに加え、受入・トレーサビリティ・オフライン保守、さらに PLC、OPC-UA、MES、バーコード作業指示との連携まで担う工場向け検査システムです。以下は公開製品レベルの説明であり、内部実装の詳細は含みません。',
+    en: 'KensaEye now covers more than fast recipe setup: factory acceptance, traceability, air-gapped maintenance, and integration with PLC, OPC-UA, MES, and barcode work orders. The notes below stay at the public product level and omit internal implementation detail.',
   } satisfies Localized,
   factory: [
     {
@@ -140,6 +140,71 @@ export const productCopy = {
           '全系統備份還原使用 kensaeye-system.zip，並以 SHA-256 驗證。一鍵匯出已去識別的 kensaeye-support.zip 支援包。離線更新先做 SHA-256 預檢。首次啟動提供約 5 分鐘上手精靈。',
         ja: 'システム全体のバックアップ／復元は kensaeye-system.zip を使い、SHA-256 で検証します。ワンクリックで秘匿化した kensaeye-support.zip を書き出せます。オフライン更新は SHA-256 事前確認を行い、初回起動は約 5 分のオンボーディングウィザードです。',
         en: 'Full-system backup and restore uses kensaeye-system.zip with SHA-256 verification. One click exports a sanitized kensaeye-support.zip diagnostics bundle. Offline updates run a SHA-256 pre-flight check, and first run opens a 5-minute onboarding wizard.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': 'PLC / Modbus TCP 雙模式',
+        ja: 'PLC / Modbus TCP デュアルモード',
+        en: 'PLC / Modbus TCP dual mode',
+      },
+      body: {
+        'zh-TW':
+          'KensaEye Pro 以純 Go 提供 Client 與 Server 雙模式 MBAP，支援 FC01–06／15／16。可設定 Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連續 NG 停線位元與 Heartbeat，並提供即時連線測試與無硬體模擬觸發。',
+        ja: 'KensaEye Pro は純 Go で Client / Server の MBAP デュアルモードを提供し、FC01–06／15／16 に対応します。Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（result_code=3）、連続 NG 停止ビット、Heartbeat を設定でき、ライブ接続試験とハードなし模擬トリガも使えます。',
+        en: 'KensaEye Pro provides pure-Go Client and Server dual-mode MBAP with FC01–06/15/16. The register map covers Trigger, Ready, Busy, OK/NG, Result Code, Fail-Safe (result_code=3), the consecutive-NG stop-line bit, and Heartbeat, plus a live connection test and no-hardware simulate trigger.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': 'OPC-UA 工業遙測',
+        ja: 'OPC-UA 産業テレメトリ',
+        en: 'OPC-UA industrial telemetry',
+      },
+      body: {
+        'zh-TW':
+          'KensaEye Pro 可設定 OPC-UA 端點，對外提供 15 個即時工業節點：系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率，以及停線／連續 NG。內建即時節點檢視器，方便電控與 MES 對點。',
+        ja: 'KensaEye Pro は OPC-UA エンドポイントを設定でき、15 個のリアルタイム産業ノードを公開します。システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG。内蔵のライブノードビューアで電装と MES の照合ができます。',
+        en: 'KensaEye Pro exposes a configurable OPC-UA endpoint with 15 real-time industrial nodes covering System Ready/Busy/Heartbeat/Camera, Active Recipe/Lot/Serial, Last Result/Score, Counts/Yield, and Stop-Line/Consecutive NG, plus a built-in live node viewer for controls and MES checkout.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': 'MES 回報與離線暫存轉送',
+        ja: 'MES 報告とオフライン蓄積転送',
+        en: 'MES reporting and offline store-and-forward',
+      },
+      body: {
+        'zh-TW':
+          'KensaEye Pro 可以 REST JSON 推送到工廠內網 MES（阻擋雲端中繼資料），或以原子寫入的 Watch-Folder 投放 CSV／JSON，供氣隙 ERP／MES 取檔。紀錄先寫入 SQLite 待送佇列，斷線時自動指數退避重送，檢查紀錄不因網路中斷而遺失。',
+        ja: 'KensaEye Pro は工場 LAN 向け REST JSON プッシュ（クラウドのメタデータ送信を遮断）と、エアギャップ ERP／MES 向けの原子的 Watch-Folder CSV／JSON 投下に対応します。記録は SQLite 送信待ちキューへ入り、切断時は指数バックオフで自動再送するため、ネットワーク障害でも検査記録を失いません。',
+        en: 'KensaEye Pro can push REST JSON to a factory-LAN MES (cloud metadata blocked) or drop CSV/JSON files atomically into a Watch-Folder for air-gapped ERP/MES. Records enter a SQLite outbox and replay with automatic exponential backoff, so inspection records are not lost during network outages.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '條碼、序號與工單追溯',
+        ja: 'バーコード、シリアル、作業指示の追跡',
+        en: 'Barcode, serial, and work-order traceability',
+      },
+      body: {
+        'zh-TW':
+          '檢查頁可接收 USB HID 條碼槍輸入，並可選擇掃描後自動檢查。批號、序號與工單會帶入檢查紀錄篩選、CSV 匯出與 A4 批號檢驗成績書，方便現場對帳與客訴追溯。',
+        ja: '検査画面は USB HID バーコードスキャナ入力に対応し、スキャン後の自動検査も選べます。ロット、シリアル、作業指示は履歴の絞り込み、CSV 書き出し、A4 ロット検査成績書まで引き継がれ、現場照合とクレーム追跡に使えます。',
+        en: 'The Inspect page accepts USB HID barcode scanner input, with optional Scan & Auto-Inspect. Lot, serial, and work-order values carry through History filters, CSV exports, and A4 lot inspection certificates for shop-floor reconciliation and complaint tracing.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '工廠整合的權限、稽核與密鑰遮蔽',
+        ja: '工場連携の権限、監査、秘密情報の秘匿',
+        en: 'Factory-integration roles, audit, and secret redaction',
+      },
+      body: {
+        'zh-TW':
+          'PLC、OPC-UA 與 MES 寫入設定僅限管理員；工程師可執行連線測試與模擬觸發。ISO 9001／IATF 16949 作業會記錄整合設定變更。讀取設定與匯出 kensaeye-support.zip 時，MES 權杖會自動遮蔽。',
+        ja: 'PLC、OPC-UA、MES の書き込み設定は管理者のみ。エンジニアは接続試験と模擬トリガを実行できます。ISO 9001／IATF 16949 運用では連携設定の変更を記録します。設定の読み取りと kensaeye-support.zip 書き出しでは MES トークンを自動で秘匿します。',
+        en: 'PLC, OPC-UA, and MES write settings are Admin-only; Engineers can run connection tests and simulate triggers. ISO 9001 / IATF 16949 operations log integration setting changes. MES tokens are automatically redacted from settings reads and from kensaeye-support.zip.',
       },
     },
   ],
@@ -245,15 +310,15 @@ export const productCopy = {
     },
     {
       title: {
-        'zh-TW': '正式檢驗成績書與 PLC 連動',
-        ja: '正式な検査成績書と PLC 連携',
-        en: 'Formal inspection reports and PLC I/O',
+        'zh-TW': '正式檢驗成績書與工廠系統連動',
+        ja: '正式な検査成績書と工場システム連携',
+        en: 'Formal inspection reports and factory system I/O',
       },
       body: {
         'zh-TW':
-          '可產出含 NG 實拍照與檢驗／覆核／承認蓋章欄的 A4 PDF。產線可整合三菱 SLMP、Omron FINS、Modbus 與 LINE WORKS；外部 HTTP 觸發需通過操作員或 API 權杖驗證。',
-        ja: 'NG 実写と検印欄（検査／照査／承認）付きの A4 PDF を出力できます。三菱 SLMP、オムロン FINS、Modbus、LINE WORKS に対応。外部 HTTP トリガはオペレータまたは API トークン認証が必要です。',
-        en: 'Export an A4 PDF with NG photos and inspection / review / approval stamp fields. Line integration covers Mitsubishi SLMP, Omron FINS, Modbus, and LINE WORKS. External HTTP triggers require an authenticated operator or API token.',
+          '可產出含 NG 實拍照、條碼／序號與檢驗／覆核／承認蓋章欄的 A4 PDF。KensaEye Pro 可整合三菱 SLMP、Omron FINS、Modbus TCP 雙模式、OPC-UA 遙測、MES 暫存轉送與 LINE WORKS；外部 HTTP 觸發需通過操作員或 API 權杖驗證。',
+        ja: 'NG 実写、バーコード／シリアル、検印欄（検査／照査／承認）付きの A4 PDF を出力できます。KensaEye Pro は三菱 SLMP、オムロン FINS、Modbus TCP デュアルモード、OPC-UA テレメトリ、MES 蓄積転送、LINE WORKS に対応。外部 HTTP トリガはオペレータまたは API トークン認証が必要です。',
+        en: 'Export an A4 PDF with NG photos, barcode / serial values, and inspection / review / approval stamp fields. KensaEye Pro integrates Mitsubishi SLMP, Omron FINS, Modbus TCP dual mode, OPC-UA telemetry, MES store-and-forward, and LINE WORKS. External HTTP triggers require an authenticated operator or API token.',
       },
     },
   ],
@@ -330,9 +395,9 @@ export const productCopy = {
     {
       name: 'KensaEye Pro',
       role: {
-        'zh-TW': '產線旗艦 · 複合判定與 PLC',
-        ja: 'ライン旗艦 · 複合判定と PLC',
-        en: 'Line flagship · multi-stage AI and PLC',
+        'zh-TW': '產線旗艦 · 複合判定、PLC、OPC-UA 與 MES',
+        ja: 'ライン旗艦 · 複合判定、PLC、OPC-UA、MES',
+        en: 'Line flagship · multi-stage AI, PLC, OPC-UA, and MES',
       },
     },
   ],
@@ -449,13 +514,46 @@ export const productCopy = {
     },
     {
       feature: {
-        'zh-TW': '三菱 SLMP／Omron FINS／Modbus',
-        ja: '三菱 SLMP／オムロン FINS／Modbus',
-        en: 'Mitsubishi SLMP / Omron FINS / Modbus',
+        'zh-TW': '三菱 SLMP／Omron FINS／Modbus TCP 雙模式',
+        ja: '三菱 SLMP／オムロン FINS／Modbus TCP デュアルモード',
+        en: 'Mitsubishi SLMP / Omron FINS / Modbus TCP dual mode',
       },
       standard: false,
       plus: false,
       text: false,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': 'OPC-UA 15 節點工業遙測與即時檢視',
+        ja: 'OPC-UA 15 ノード産業テレメトリとライブ表示',
+        en: 'OPC-UA 15-node industrial telemetry and live viewer',
+      },
+      standard: false,
+      plus: false,
+      text: false,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': 'MES REST／Watch-Folder 與離線暫存轉送',
+        ja: 'MES REST／Watch-Folder とオフライン蓄積転送',
+        en: 'MES REST / Watch-Folder with offline store-and-forward',
+      },
+      standard: false,
+      plus: false,
+      text: false,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': 'USB HID 條碼／序號追溯與掃描後自動檢查',
+        ja: 'USB HID バーコード／シリアル追跡とスキャン後自動検査',
+        en: 'USB HID barcode / serial traceability and Scan & Auto-Inspect',
+      },
+      standard: true,
+      plus: true,
+      text: true,
       pro: true,
     },
     {
