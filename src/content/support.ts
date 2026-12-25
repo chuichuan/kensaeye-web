@@ -4,9 +4,9 @@ export const supportCopy = {
   title: { 'zh-TW': '技術支援中心', ja: 'テクニカルサポート', en: 'Technical support' },
   lead: {
     'zh-TW':
-      '導入前請先核對硬體與作業系統。授權、支援診斷包、離線 SHA-256 更新與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
-    ja: '導入前にハードウェアと OS を確認してください。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
-    en: 'Check hardware and OS before rollout. Licensing, the support diagnostics bundle, offline SHA-256 updates, and FAQ are below. Contact details are maintained in one site config file.',
+      '導入前請先核對硬體與作業系統。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
+    ja: '導入前にハードウェアと OS を確認してください。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
+    en: 'Check hardware and OS before rollout. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), and FAQ are below. Contact details are maintained in one site config file.',
   },
   checklistTitle: {
     'zh-TW': '導入前硬體與環境檢查表',
@@ -41,8 +41,8 @@ export const supportCopy = {
       '處理器：Intel Core 系列，需支援 AVX2；建議具備 AVX-VNNI 以發揮 OpenVINO CPU 推論。',
       '記憶體：建議 16 GB RAM；系統碟建議 512 GB NVMe，並預留檢查影像與備份空間。',
       '顯示與操作：可使用本機瀏覽器開啟操作介面；產線工控機可不裝獨立顯示卡。',
-      '相機：USB 攝影機、USB 3.0 工業相機或 RTSP。移動工件建議全域快門。',
-      '網路：可完全離線運行。若使用 LINE WORKS 或遠端維護，再規劃內網或對外通道。',
+      '相機：USB 攝影機、USB 3.0 工業相機或 RTSP。移動工件建議全域快門。若要追溯批號／序號，請準備 USB HID 條碼槍。',
+      '網路：可完全離線運行。若使用 LINE WORKS 或遠端維護，再規劃內網或對外通道。KensaEye Pro 的 PLC / Modbus TCP、OPC-UA 與 MES 請走工廠內網；MES 可用 REST 或氣隙 Watch-Folder。',
       '光學：固定機架、穩定光源、可列印的 A4 校正底紙。避免日光直射與強烈頻閃。',
       '權限：安裝帳號需能寫入程式資料目錄，以便保存初始密碼檔、品種與檢查紀錄。',
     ],
@@ -51,8 +51,8 @@ export const supportCopy = {
       'CPU：Intel Core 系で AVX2 必須。OpenVINO の CPU 推論には AVX-VNNI を推奨します。',
       'メモリ：16 GB RAM 推奨。システムディスクは 512 GB NVMe を推奨し、検査画像とバックアップ容量を確保します。',
       '表示と操作：ローカルブラウザで操作画面を開けます。ライン PC に専用 GPU は不要です。',
-      'カメラ：USB カメラ、USB 3.0 産業カメラ、または RTSP。移動ワークはグローバルシャッタを推奨します。',
-      'ネットワーク：完全オフライン稼働が可能です。LINE WORKS や遠隔保守を使う場合のみ経路を設計します。',
+      'カメラ：USB カメラ、USB 3.0 産業カメラ、または RTSP。移動ワークはグローバルシャッタを推奨します。ロット／シリアル追跡には USB HID バーコードスキャナを用意します。',
+      'ネットワーク：完全オフライン稼働が可能です。LINE WORKS や遠隔保守を使う場合のみ経路を設計します。KensaEye Pro の PLC / Modbus TCP、OPC-UA、MES は工場 LAN に置き、MES は REST またはエアギャップの Watch-Folder を使えます。',
       '光学：固定架台、安定照明、印刷可能な A4 校正シート。直射日光と強いフリッカを避けます。',
       '権限：初期パスワードファイル、品種、検査履歴を保存できるよう、データディレクトリへ書き込めること。',
     ],
@@ -61,8 +61,8 @@ export const supportCopy = {
       'CPU: Intel Core with AVX2 required; AVX-VNNI recommended for OpenVINO CPU inference.',
       'Memory: 16 GB RAM recommended; 512 GB NVMe system disk with room for inspection images and backups.',
       'Display: the operator UI runs in a local browser. Line PCs do not need a discrete GPU.',
-      'Camera: USB webcam, USB 3.0 industrial camera, or RTSP. Prefer global shutter for moving parts.',
-      'Network: fully offline operation is supported. Plan LAN or outbound access only if you use LINE WORKS or remote maintenance.',
+      'Camera: USB webcam, USB 3.0 industrial camera, or RTSP. Prefer global shutter for moving parts. For lot / serial tracing, prepare a USB HID barcode scanner.',
+      'Network: fully offline operation is supported. Plan LAN or outbound access only if you use LINE WORKS or remote maintenance. Keep KensaEye Pro PLC / Modbus TCP, OPC-UA, and MES on the factory LAN; MES can use REST or an air-gapped Watch-Folder.',
       'Optics: a rigid stand, stable lighting, and a printable A4 calibration sheet. Avoid direct sun and heavy flicker.',
       'Permissions: the install account must write to the data directory for the initial password file, recipes, and history.',
     ],
@@ -72,19 +72,19 @@ export const supportCopy = {
       'KensaEye 以硬體綁定的 Ed25519 授權金鑰啟用方案：標準版、KensaEye+、KensaEye TEXT、KensaEye Pro。首次導入可啟用 30 天 Pro 試用。',
       '請向山宏有限公司 / AI-TigerSTOR 授權窗口取得金鑰，並在設備設定中輸入。未授權功能不會因切換畫面選項而開啟。',
       '升級方案時更換或更新金鑰即可，品種與檢查紀錄可保留；升級後請用自我檢測與實物再確認新功能。',
-      '授權與安裝媒體請存放於受控位置。不要把授權檔、API 權杖或 data 目錄放到公開下載區。',
+      '授權與安裝媒體請存放於受控位置。不要把授權檔、API 權杖、MES 權杖或 data 目錄放到公開下載區。PLC / OPC-UA / MES 寫入設定僅限管理員，工程師可執行連線測試。',
     ],
     ja: [
       'KensaEye はハードウェア紐付けの Ed25519 ライセンスキーでグレードを有効化します：標準、KensaEye+、KensaEye TEXT、KensaEye Pro。導入時は 30 日間の Pro 試用を開始できます。',
       '山宏有限公司 / AI-TigerSTOR の窓口でキーを入手し、機器設定へ入力します。未ライセンス機能は画面オプションの切替だけでは開きません。',
       'アップグレード時はキーを更新すれば、品種と検査履歴を残せます。更新後はセルフテストと実物で新機能を再確認します。',
-      'ライセンスとインストール媒体は管理された場所に保管します。ライセンスファイル、API トークン、data ディレクトリを公開ダウンロードへ置かないでください。',
+      'ライセンスとインストール媒体は管理された場所に保管します。ライセンスファイル、API トークン、MES トークン、data ディレクトリを公開ダウンロードへ置かないでください。PLC / OPC-UA / MES の書き込み設定は管理者のみで、エンジニアは接続試験を実行できます。',
     ],
     en: [
       'KensaEye editions unlock with a hardware-bound Ed25519 license key: Standard, KensaEye+, KensaEye TEXT, and KensaEye Pro. Rollout can start with a 30-day Pro trial.',
       'Obtain the key from 山宏有限公司 / AI-TigerSTOR and enter it in Device Settings. Unlicensed features do not open by switching a UI option.',
       'For an upgrade, replace or refresh the key; recipes and history can remain. After upgrading, rerun self-test and real parts to confirm new features.',
-      'Store licenses and install media in a controlled location. Do not place license files, API tokens, or the data directory on a public download share.',
+      'Store licenses and install media in a controlled location. Do not place license files, API tokens, MES tokens, or the data directory on a public download share. PLC / OPC-UA / MES write settings are Admin-only; Engineers can run connection tests.',
     ],
   } satisfies Localized<string[]>,
   maintain: {
@@ -110,19 +110,19 @@ export const supportCopy = {
   diagnostics: {
     'zh-TW': [
       '請由管理員登入後，在支援或維護畫面執行「一鍵匯出支援診斷包」，取得 kensaeye-support.zip。',
-      '診斷包會自動排除密碼、授權金鑰、API 權杖與客戶產品影像，只保留版本、設定摘要、健康狀態與去識別日誌，方便遠端判斷。',
+      '診斷包會自動排除密碼、授權金鑰、API 權杖、MES 權杖與客戶產品影像，只保留版本、設定摘要、健康狀態與去識別日誌，方便遠端判斷。設定讀取畫面同樣會遮蔽 MES 權杖。',
       '匯出後仍請用受控管道傳送，不要放到公開雲端連結。來信時可附上軟體版本、作業系統、相機型號與重現步驟。',
       '若問題與特定缺陷影像有關，請由客戶品保另行決定是否提供經核准的樣本，不要把完整 data 目錄或 kensaeye-system.zip 直接外傳。',
     ],
     ja: [
       '管理者でログインし、サポートまたは保守画面から「サポート診断バンドルをワンクリック書き出し」を実行して kensaeye-support.zip を取得します。',
-      'バンドルはパスワード、ライセンスキー、API トークン、顧客製品画像を自動除外し、バージョン、設定要約、ヘルス状態、秘匿化ログだけを残します。',
+      'バンドルはパスワード、ライセンスキー、API トークン、MES トークン、顧客製品画像を自動除外し、バージョン、設定要約、ヘルス状態、秘匿化ログだけを残します。設定画面の読み取りでも MES トークンは秘匿されます。',
       '書き出し後も管理された経路で送付し、公開クラウドリンクへ置かないでください。連絡時はソフトバージョン、OS、カメラ型番、再現手順を添えてください。',
       '特定欠陥画像が必要な場合は、顧客品質が承認したサンプルだけを別途判断してください。data ディレクトリ全体や kensaeye-system.zip をそのまま外部送付しないでください。',
     ],
     en: [
       'Sign in as Admin, then use One-click export support diagnostics to download kensaeye-support.zip from the support or maintenance screen.',
-      'The bundle automatically excludes passwords, license keys, API tokens, and customer product images. It keeps version, settings summary, health status, and sanitized logs for remote diagnosis.',
+      'The bundle automatically excludes passwords, license keys, API tokens, MES tokens, and customer product images. It keeps version, settings summary, health status, and sanitized logs for remote diagnosis. Settings reads also redact the MES token.',
       'After export, still send the file through a controlled channel, not a public cloud link. Include software version, OS, camera model, and repro steps in the ticket.',
       'If a defect image is required, let customer QA decide whether to share an approved sample. Do not send the full data directory or kensaeye-system.zip off site.',
     ],
@@ -205,9 +205,48 @@ export const supportCopy = {
       },
       a: {
         'zh-TW':
-          '不會。kensaeye-support.zip 會自動排除密碼、金鑰與客戶產品影像。請仍以受控管道傳送，並勿改附完整系統備份。',
-        ja: '含まれません。kensaeye-support.zip はパスワード、キー、顧客製品画像を自動除外します。それでも管理された経路で送り、システム全体バックアップは添付しないでください。',
-        en: 'No. kensaeye-support.zip automatically excludes passwords, keys, and customer product images. Still send it through a controlled channel, and do not attach a full-system backup instead.',
+          '不會。kensaeye-support.zip 會自動排除密碼、金鑰、MES 權杖與客戶產品影像。請仍以受控管道傳送，並勿改附完整系統備份。',
+        ja: '含まれません。kensaeye-support.zip はパスワード、キー、MES トークン、顧客製品画像を自動除外します。それでも管理された経路で送り、システム全体バックアップは添付しないでください。',
+        en: 'No. kensaeye-support.zip automatically excludes passwords, keys, MES tokens, and customer product images. Still send it through a controlled channel, and do not attach a full-system backup instead.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': '沒有 PLC 硬體也能驗證 Modbus TCP 嗎？',
+        ja: 'PLC ハードがなくても Modbus TCP を確認できますか？',
+        en: 'Can I verify Modbus TCP without PLC hardware?',
+      },
+      a: {
+        'zh-TW':
+          '可以。KensaEye Pro 提供即時連線測試與無硬體模擬觸發。請由工程師先跑 Trigger／Ready／Busy／結果握手，再由管理員寫入正式暫存器對應。Fail-Safe 時 Result Code 為 3。',
+        ja: 'できます。KensaEye Pro はライブ接続試験とハードなし模擬トリガを提供します。エンジニアが Trigger／Ready／Busy／結果のハンドシェイクを確認し、その後に管理者が本番レジスタ対応を書き込みます。Fail-Safe 時の Result Code は 3 です。',
+        en: 'Yes. KensaEye Pro provides a live connection test and a no-hardware simulate trigger. An Engineer can prove the Trigger / Ready / Busy / result handshake first; an Admin then writes the production register map. Fail-Safe sets Result Code to 3.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': 'MES 斷線時檢查紀錄會不會遺失？',
+        ja: 'MES が切断されると検査記録は消えますか？',
+        en: 'Are inspection records lost if MES disconnects?',
+      },
+      a: {
+        'zh-TW':
+          '不會。KensaEye Pro 會先把紀錄寫入本機 SQLite 待送佇列，網路恢復後以指數退避自動重送。氣隙環境可改用 Watch-Folder 原子投放 CSV／JSON。',
+        ja: '消えません。KensaEye Pro は記録をまずローカルの SQLite 送信待ちキューへ書き、復旧後に指数バックオフで自動再送します。エアギャップ環境では Watch-Folder へ CSV／JSON を原子的に投下できます。',
+        en: 'No. KensaEye Pro writes records first to a local SQLite outbox and automatically replays them with exponential backoff after the network returns. Air-gapped sites can drop CSV/JSON atomically into a Watch-Folder instead.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': 'OPC-UA 可以對網際網路開放嗎？',
+        ja: 'OPC-UA をインターネットへ公開できますか？',
+        en: 'Can the OPC-UA endpoint be opened to the internet?',
+      },
+      a: {
+        'zh-TW':
+          '不建議。請把可設定的 OPC-UA 端點留在工廠內網，並用內建即時節點檢視器核對 15 個工業節點。寫入設定僅限管理員。',
+        ja: '推奨しません。設定可能な OPC-UA エンドポイントは工場 LAN に置き、内蔵ライブノードビューアで 15 個の産業ノードを照合してください。書き込み設定は管理者のみです。',
+        en: 'That is not recommended. Keep the configurable OPC-UA endpoint on the factory LAN and use the built-in live node viewer to check the 15 industrial nodes. Write settings are Admin-only.',
       },
     },
   ],
@@ -216,8 +255,8 @@ export const supportCopy = {
   hoursLabel: { 'zh-TW': '服務時間', ja: '受付時間', en: 'Hours' },
   inquiryLabel: { 'zh-TW': '詢問連結', ja: '問い合わせリンク', en: 'Inquiry link' },
   formHint: {
-    'zh-TW': '來信請附上：軟體版本、作業系統、相機型號、授權方案、問題步驟與畫面截圖。請勿附上授權金鑰或 API 權杖。',
-    ja: 'ご連絡時は、ソフトバージョン、OS、カメラ型番、ライセンスグレード、再現手順、画面キャプチャを添えてください。ライセンスキーや API トークンは送らないでください。',
-    en: 'Include software version, OS, camera model, licensed edition, repro steps, and screenshots. Do not send license keys or API tokens.',
+    'zh-TW': '來信請附上：軟體版本、作業系統、相機型號、授權方案、問題步驟與畫面截圖。請勿附上授權金鑰、API 權杖或 MES 權杖。',
+    ja: 'ご連絡時は、ソフトバージョン、OS、カメラ型番、ライセンスグレード、再現手順、画面キャプチャを添えてください。ライセンスキー、API トークン、MES トークンは送らないでください。',
+    en: 'Include software version, OS, camera model, licensed edition, repro steps, and screenshots. Do not send license keys, API tokens, or MES tokens.',
   },
 }

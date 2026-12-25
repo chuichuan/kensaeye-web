@@ -71,9 +71,9 @@ export const downloadCopy = {
     en: 'Operator manuals',
   },
   manualsBody: {
-    'zh-TW': '提供繁體中文與日本語現場手冊，內容已依首次登入、授權與 API 驗證修正。',
-    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、ライセンス、API 認証の記述を訂正済みです。',
-    en: 'Traditional Chinese and Japanese shop-floor manuals, corrected for first login, licensing, and API authentication.',
+    'zh-TW': '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、授權、API 驗證，以及 PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯。',
+    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、ライセンス、API 認証に加え、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡を記載しています。',
+    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, licensing, API authentication, plus PLC / Modbus TCP, OPC-UA, MES store-and-forward, and barcode / serial traceability.',
   },
   reqTitle: {
     'zh-TW': '系統需求與安裝驗證',
@@ -89,6 +89,7 @@ export const downloadCopy = {
       '變更密碼，輸入授權金鑰或啟用 30 天 Pro 試用，開啟攝影機確認光學健康條。',
       '執行系統自我檢測，並用一張良品完成單次檢查。',
       '若下載了官方套件，請以公布的 SHA-256 核對檔案完整性後再安裝。',
+      '若導入 KensaEye Pro 工廠整合，請由管理員設定 PLC / Modbus TCP、OPC-UA 與 MES，並用工程師帳號完成連線測試與模擬觸發。',
     ],
     ja: [
       'Windows 10/11 x64 または Ubuntu Linux x64。',
@@ -98,6 +99,7 @@ export const downloadCopy = {
       'パスワードを変更し、ライセンスキー入力または 30 日 Pro 試用を開始、カメラを起動して光学ヘルスバーを確認します。',
       'システムセルフテストを実行し、良品 1 枚で単発検査を完了します。',
       '公式パッケージを入手したら、公開された SHA-256 で完全性を確認してから導入します。',
+      'KensaEye Pro の工場連携を入れる場合は、管理者が PLC / Modbus TCP、OPC-UA、MES を設定し、エンジニアアカウントで接続試験と模擬トリガを完了します。',
     ],
     en: [
       'Windows 10/11 x64 or Ubuntu Linux x64.',
@@ -107,6 +109,7 @@ export const downloadCopy = {
       'Change the password, enter the license key or start the 30-day Pro trial, start the camera, and confirm the optical health bar.',
       'Run the system self-test and complete one single inspection on an OK part.',
       'When an official package is published, verify the file against the listed SHA-256 before installing.',
+      'If you deploy KensaEye Pro factory integration, have an Admin configure PLC / Modbus TCP, OPC-UA, and MES, then complete the connection test and simulate trigger with an Engineer account.',
     ],
   } satisfies Localized<string[]>,
   notesTitle: {
@@ -124,6 +127,7 @@ export const downloadCopy = {
           '商用里程碑（Phase 2）：工廠驗收基準套件（kensaeye-bench + Web UI）、全系統備份還原，以及 24/7 相機看門狗健康監看。',
           '商用里程碑（Phase 3）：一鍵支援診斷包、Fail-Safe NG、每日／批號良率分析，以及首次 5 分鐘上手精靈。',
           '商用里程碑（Phase 4）：工廠角色權限、ISO 稽核軌跡、連續 NG 停線警報，以及 A4 批號檢驗成績書。',
+          '商用里程碑（Phase 5）：PLC / Modbus TCP 雙模式、OPC-UA 工業遙測、MES 離線暫存轉送、條碼／序號追溯，以及 MES 權杖遮蔽。',
           'Windows 安裝程式、免安裝包與 Linux .deb 將於套件簽署後公布下載網址與 SHA-256。',
         ],
         ja: [
@@ -131,6 +135,7 @@ export const downloadCopy = {
           '商用マイルストーン（Phase 2）：工場受入ベンチマーク（kensaeye-bench + Web UI）、システム全体バックアップ／復元、24/7 カメラ・ウォッチドッグ。',
           '商用マイルストーン（Phase 3）：ワンクリック・サポート診断バンドル、Fail-Safe NG、日次／ロット歩留まり分析、初回 5 分オンボーディング。',
           '商用マイルストーン（Phase 4）：工場の役割権限、ISO 監査証跡、連続 NG 停止アラーム、A4 ロット検査成績書。',
+          '商用マイルストーン（Phase 5）：PLC / Modbus TCP デュアルモード、OPC-UA 産業テレメトリ、MES オフライン蓄積転送、バーコード／シリアル追跡、MES トークンの秘匿。',
           'Windows インストーラ、ポータブル、Linux .deb は、パッケージ署名後に URL と SHA-256 を公開します。',
         ],
         en: [
@@ -138,6 +143,7 @@ export const downloadCopy = {
           'Commercial milestone (Phase 2): factory acceptance benchmark suite (kensaeye-bench + Web UI), full-system backup and restore, and 24/7 camera watchdog health.',
           'Commercial milestone (Phase 3): one-click support diagnostics bundle, Fail-Safe NG, daily/lot yield analytics, and the first-run 5-minute onboarding wizard.',
           'Commercial milestone (Phase 4): factory RBAC, ISO audit trail, consecutive-NG alerts, and the A4 lot certificate of inspection.',
+          'Commercial milestone (Phase 5): Modbus TCP dual mode, OPC-UA industrial telemetry, MES offline store-and-forward, barcode / serial traceability, and MES token redaction.',
           'Windows installer, portable zip, and Linux .deb URLs and SHA-256 values will be published after packages are signed.',
         ],
       },
