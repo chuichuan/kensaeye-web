@@ -30,10 +30,10 @@ The production preview is served under the same `/kensaeye-web/` base path used 
 | Route | Purpose |
 | --- | --- |
 | `/product` | Product overview, BSeq™, factory capabilities, 4-edition comparison |
-| `/docs` | Operator manual, onboarding, RBAC, acceptance, Fail-Safe, backup, certificates, PLC / Modbus TCP, OPC-UA, MES, barcode traceability |
-| `/wiki` | Shop-floor knowledge base, including acceptance, Fail-Safe, air-gap, ISO, and factory system integration |
-| `/support` | Checklist, licensing, support bundle, SHA-256 updates, factory-integration FAQ, contact |
-| `/dl` | Packages, A4 sheet, manuals, requirements, Phase 1–5 changelog |
+| `/docs` | Operator manual, onboarding, RBAC, acceptance, Fail-Safe, backup, certificates, PLC / Modbus TCP, OPC-UA, MES, barcode traceability, SPC, recipe rollback, 3-shift handover |
+| `/wiki` | Shop-floor knowledge base, including acceptance, Fail-Safe, air-gap, ISO, factory system integration, and process control / handover |
+| `/support` | Checklist, licensing, support bundle, SHA-256 updates, factory-integration FAQ, SPC / rollback / handover FAQ, contact |
+| `/dl` | Packages, A4 sheet, manuals, requirements, Phase 1–6 changelog |
 
 UI languages: 繁體中文 (default), 日本語, English. The choice is stored in `localStorage` key `kensaeye-locale`.
 
@@ -65,4 +65,5 @@ Refresh-safe routes are produced by copying `index.html` into `dist/product`, `d
 - Editions unlock with a hardware-bound Ed25519 license key; a 30-day Pro trial is available.
 - Commercial factory features (acceptance bench, Fail-Safe NG, RBAC, audit trail, backup, support bundle) are documented at the public product level.
 - Phase 5 factory integration (Modbus TCP dual mode, OPC-UA telemetry, MES store-and-forward, barcode / serial traceability, MES token redaction) is documented at the public product level for KensaEye Pro where noted.
+- Phase 6 process control (SPC drift early warning, recipe versioning / one-click rollback, 3-shift handover reports, OPC-UA `spcStatus`) is documented at the public product level.
 - The CPU pipeline is described as **Powered by BSeq™** at the commercial level only. Do not add formulas, kernel weights, or implementation details to this site.

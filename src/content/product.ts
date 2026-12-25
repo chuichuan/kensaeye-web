@@ -13,9 +13,9 @@ export const productCopy = {
   } satisfies Localized,
   subtitle: {
     'zh-TW':
-      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備，以及 PLC / Modbus TCP、OPC-UA、MES 離線暫存轉送與條碼序號追溯等工廠整合能力。',
-    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧に加え、PLC / Modbus TCP、OPC-UA、MES の蓄積転送、バーコード／シリアル追跡まで工場連携を備えています。',
-    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, and factory integration for PLC / Modbus TCP, OPC-UA, MES store-and-forward, and barcode / serial traceability.',
+      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯，以及 SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告。',
+    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡に加え、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票まで備えています。',
+    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, plus SPC process-drift early warning, recipe versioning with one-click rollback, and 3-shift handover reports.',
   } satisfies Localized,
   ctaDocs: { 'zh-TW': '閱讀快速上手', ja: 'クイックスタート', en: 'Read the quickstart' },
   ctaDl: { 'zh-TW': '前往下載', ja: 'ダウンロードへ', en: 'Go to downloads' },
@@ -59,9 +59,9 @@ export const productCopy = {
   } satisfies Localized,
   factoryLead: {
     'zh-TW':
-      'KensaEye 已從快速建品種，擴充為可驗收、可追溯、可離線維運，並能與 PLC、OPC-UA、MES 及條碼工單整合的工廠級檢查系統。以下能力以公開產品層級說明，不含內部實作細節。',
-    ja: 'KensaEye は品種の素早い立ち上げに加え、受入・トレーサビリティ・オフライン保守、さらに PLC、OPC-UA、MES、バーコード作業指示との連携まで担う工場向け検査システムです。以下は公開製品レベルの説明であり、内部実装の詳細は含みません。',
-    en: 'KensaEye now covers more than fast recipe setup: factory acceptance, traceability, air-gapped maintenance, and integration with PLC, OPC-UA, MES, and barcode work orders. The notes below stay at the public product level and omit internal implementation detail.',
+      'KensaEye 已從快速建品種，擴充為可驗收、可追溯、可離線維運，能與 PLC、OPC-UA、MES 及條碼工單整合，並以 SPC 預警、品種版本回滾與三班交接支援日常品保。以下能力以公開產品層級說明，不含內部實作細節。',
+    ja: 'KensaEye は品種の素早い立ち上げに加え、受入・トレーサビリティ・オフライン保守、PLC、OPC-UA、MES、バーコード作業指示との連携、さらに SPC 早期警報、品種バージョンのロールバック、3 交代引き継ぎまで担う工場向け検査システムです。以下は公開製品レベルの説明であり、内部実装の詳細は含みません。',
+    en: 'KensaEye now covers more than fast recipe setup: factory acceptance, traceability, air-gapped maintenance, integration with PLC, OPC-UA, MES, and barcode work orders, plus SPC early warning, recipe rollback, and 3-shift handover for daily QA. The notes below stay at the public product level and omit internal implementation detail.',
   } satisfies Localized,
   factory: [
     {
@@ -163,9 +163,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          'KensaEye Pro 可設定 OPC-UA 端點，對外提供 15 個即時工業節點：系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率，以及停線／連續 NG。內建即時節點檢視器，方便電控與 MES 對點。',
-        ja: 'KensaEye Pro は OPC-UA エンドポイントを設定でき、15 個のリアルタイム産業ノードを公開します。システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG。内蔵のライブノードビューアで電装と MES の照合ができます。',
-        en: 'KensaEye Pro exposes a configurable OPC-UA endpoint with 15 real-time industrial nodes covering System Ready/Busy/Heartbeat/Camera, Active Recipe/Lot/Serial, Last Result/Score, Counts/Yield, and Stop-Line/Consecutive NG, plus a built-in live node viewer for controls and MES checkout.',
+          'KensaEye Pro 可設定 OPC-UA 端點，對外提供即時工業節點：系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率、停線／連續 NG，以及 SPC 狀態 spcStatus。內建即時節點檢視器，方便電控與 MES 對點。',
+        ja: 'KensaEye Pro は OPC-UA エンドポイントを設定でき、リアルタイム産業ノードを公開します。システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG、および SPC 状態 spcStatus。内蔵のライブノードビューアで電装と MES の照合ができます。',
+        en: 'KensaEye Pro exposes a configurable OPC-UA endpoint with real-time industrial nodes covering System Ready/Busy/Heartbeat/Camera, Active Recipe/Lot/Serial, Last Result/Score, Counts/Yield, Stop-Line/Consecutive NG, and SPC status spcStatus, plus a built-in live node viewer for controls and MES checkout.',
       },
     },
     {
@@ -205,6 +205,45 @@ export const productCopy = {
           'PLC、OPC-UA 與 MES 寫入設定僅限管理員；工程師可執行連線測試與模擬觸發。ISO 9001／IATF 16949 作業會記錄整合設定變更。讀取設定與匯出 kensaeye-support.zip 時，MES 權杖會自動遮蔽。',
         ja: 'PLC、OPC-UA、MES の書き込み設定は管理者のみ。エンジニアは接続試験と模擬トリガを実行できます。ISO 9001／IATF 16949 運用では連携設定の変更を記録します。設定の読み取りと kensaeye-support.zip 書き出しでは MES トークンを自動で秘匿します。',
         en: 'PLC, OPC-UA, and MES write settings are Admin-only; Engineers can run connection tests and simulate triggers. ISO 9001 / IATF 16949 operations log integration setting changes. MES tokens are automatically redacted from settings reads and from kensaeye-support.zip.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': 'SPC 統計製程管制與漂移預警',
+        ja: 'SPC 統計的工程管理とドリフト早期警報',
+        en: 'SPC statistical process control and drift early warning',
+      },
+      body: {
+        'zh-TW':
+          '依品種（可選批號）計算平均值、標準差、移動全距、UCL／LCL、警告限、分數分布直方圖，以及 Cp／Cpk／Ppk。分數朝門檻上升、重複落入警告區，或光學亮度／清晰度漂移時，可在連續 NG 停線前通知工程師，並連動警報規則、健康狀態與 OPC-UA spcStatus。',
+        ja: '品種（任意でロット）ごとに平均、標準偏差、移動範囲、UCL／LCL、警告限界、スコア分布ヒストグラム、Cp／Cpk／Ppk を算出します。スコアがしきい値へ上昇、警告帯への反復進入、または光学の明るさ／鮮明さドリフトを、連続 NG 停止の前にエンジニアへ知らせ、アラーム規則、ヘルス状態、OPC-UA の spcStatus と連携します。',
+        en: 'Per recipe, and optionally per lot, KensaEye computes mean, sigma, moving range, UCL/LCL, warning limits, a score-distribution histogram, and Cp / Cpk / Ppk. A rising trend toward the threshold, repeated warning-zone hits, or optical brightness / sharpness drift alerts engineers before a consecutive-NG stop-line, and ties into alert rules, Health status, and OPC-UA spcStatus.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '品種版本、差異比對與一鍵回滾',
+        ja: '品種バージョン、差分、ワンクリックロールバック',
+        en: 'Recipe versioning, diff, and one-click rollback',
+      },
+      body: {
+        'zh-TW':
+          '每次建立品種、調整門檻／ROI／嚴格度，或重新執行 AI 學習，都會自動留下不可竄改的版本快照與欄位級差異。可標記 Verified Golden，工程師與管理員可一鍵回滾，ISO 9001／IATF 16949 稽核會記錄 recipe_rollback。',
+        ja: '品種作成、しきい値／ROI／厳格度の変更、AI 再学習のたびに、改ざんできないバージョンスナップショットと項目単位の差分を自動保存します。Verified Golden を付けられ、エンジニアと管理者はワンクリックでロールバックでき、ISO 9001／IATF 16949 監査は recipe_rollback を記録します。',
+        en: 'Every recipe creation, threshold / ROI / strictness edit, or AI retrain automatically stores an immutable version snapshot with a field-level diff. Teams can tag a Verified Golden, Engineers and Admins can one-click rollback, and ISO 9001 / IATF 16949 audit logging records recipe_rollback.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '三班交接報告',
+        ja: '3 交代の引き継ぎ帳票',
+        en: '3-shift handover reports',
+      },
+      body: {
+        'zh-TW':
+          '可自訂早班／中班／晚班時段，彙整當班檢查件數、良率、主要 NG 原因，以及停線與 SPC 事件。可列印含班長／品保簽核欄的 A4 交接單，並匯出 UTF-8 BOM CSV。',
+        ja: '朝番／中番／夜番の時間帯を設定でき、当番の検査件数、歩留まり、主な NG 原因、停止と SPC イベントをまとめます。班長／品質の押印欄付き A4 引き継ぎ票を印刷でき、UTF-8 BOM 付き CSV も書き出せます。',
+        en: 'Configure Morning / Swing / Night windows to summarize shift inspection totals, yield %, top NG causes, and stop-line plus SPC events. Print an A4 Shift Handover Sheet with shift-lead / QA sign-off boxes, and export a UTF-8 BOM CSV.',
       },
     },
   ],
@@ -316,9 +355,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '可產出含 NG 實拍照、條碼／序號與檢驗／覆核／承認蓋章欄的 A4 PDF。KensaEye Pro 可整合三菱 SLMP、Omron FINS、Modbus TCP 雙模式、OPC-UA 遙測、MES 暫存轉送與 LINE WORKS；外部 HTTP 觸發需通過操作員或 API 權杖驗證。',
-        ja: 'NG 実写、バーコード／シリアル、検印欄（検査／照査／承認）付きの A4 PDF を出力できます。KensaEye Pro は三菱 SLMP、オムロン FINS、Modbus TCP デュアルモード、OPC-UA テレメトリ、MES 蓄積転送、LINE WORKS に対応。外部 HTTP トリガはオペレータまたは API トークン認証が必要です。',
-        en: 'Export an A4 PDF with NG photos, barcode / serial values, and inspection / review / approval stamp fields. KensaEye Pro integrates Mitsubishi SLMP, Omron FINS, Modbus TCP dual mode, OPC-UA telemetry, MES store-and-forward, and LINE WORKS. External HTTP triggers require an authenticated operator or API token.',
+          '可產出含 NG 實拍照、條碼／序號與檢驗／覆核／承認蓋章欄的 A4 PDF，以及三班 A4 交接單。KensaEye Pro 可整合三菱 SLMP、Omron FINS、Modbus TCP 雙模式、OPC-UA 遙測（含 spcStatus）、MES 暫存轉送與 LINE WORKS；外部 HTTP 觸發需通過操作員或 API 權杖驗證。',
+        ja: 'NG 実写、バーコード／シリアル、検印欄（検査／照査／承認）付きの A4 PDF と、3 交代の A4 引き継ぎ票を出力できます。KensaEye Pro は三菱 SLMP、オムロン FINS、Modbus TCP デュアルモード、OPC-UA テレメトリ（spcStatus を含む）、MES 蓄積転送、LINE WORKS に対応。外部 HTTP トリガはオペレータまたは API トークン認証が必要です。',
+        en: 'Export an A4 PDF with NG photos, barcode / serial values, and inspection / review / approval stamp fields, plus a 3-shift A4 handover sheet. KensaEye Pro integrates Mitsubishi SLMP, Omron FINS, Modbus TCP dual mode, OPC-UA telemetry including spcStatus, MES store-and-forward, and LINE WORKS. External HTTP triggers require an authenticated operator or API token.',
       },
     },
   ],
@@ -395,9 +434,9 @@ export const productCopy = {
     {
       name: 'KensaEye Pro',
       role: {
-        'zh-TW': '產線旗艦 · 複合判定、PLC、OPC-UA 與 MES',
-        ja: 'ライン旗艦 · 複合判定、PLC、OPC-UA、MES',
-        en: 'Line flagship · multi-stage AI, PLC, OPC-UA, and MES',
+        'zh-TW': '產線旗艦 · 複合判定、PLC、OPC-UA、MES 與 SPC 狀態',
+        ja: 'ライン旗艦 · 複合判定、PLC、OPC-UA、MES、SPC 状態',
+        en: 'Line flagship · multi-stage AI, PLC, OPC-UA, MES, and SPC status',
       },
     },
   ],
@@ -525,9 +564,9 @@ export const productCopy = {
     },
     {
       feature: {
-        'zh-TW': 'OPC-UA 15 節點工業遙測與即時檢視',
-        ja: 'OPC-UA 15 ノード産業テレメトリとライブ表示',
-        en: 'OPC-UA 15-node industrial telemetry and live viewer',
+        'zh-TW': 'OPC-UA 工業遙測、spcStatus 與即時檢視',
+        ja: 'OPC-UA 産業テレメトリ、spcStatus、ライブ表示',
+        en: 'OPC-UA industrial telemetry, spcStatus, and live viewer',
       },
       standard: false,
       plus: false,
@@ -550,6 +589,39 @@ export const productCopy = {
         'zh-TW': 'USB HID 條碼／序號追溯與掃描後自動檢查',
         ja: 'USB HID バーコード／シリアル追跡とスキャン後自動検査',
         en: 'USB HID barcode / serial traceability and Scan & Auto-Inspect',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': 'SPC 統計製程管制、Cp／Cpk／Ppk 與漂移預警',
+        ja: 'SPC 統計的工程管理、Cp／Cpk／Ppk、ドリフト早期警報',
+        en: 'SPC process control, Cp / Cpk / Ppk, and drift early warning',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '品種版本快照、差異比對與一鍵回滾',
+        ja: '品種バージョンスナップショット、差分、ワンクリックロールバック',
+        en: 'Recipe version snapshots, field-level diff, and one-click rollback',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '三班交接報告、A4 交接單與 UTF-8 BOM CSV',
+        ja: '3 交代引き継ぎ帳票、A4 票、UTF-8 BOM CSV',
+        en: '3-shift handover reports, A4 sheet, and UTF-8 BOM CSV',
       },
       standard: true,
       plus: true,

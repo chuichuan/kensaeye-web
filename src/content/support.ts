@@ -4,9 +4,9 @@ export const supportCopy = {
   title: { 'zh-TW': '技術支援中心', ja: 'テクニカルサポート', en: 'Technical support' },
   lead: {
     'zh-TW':
-      '導入前請先核對硬體與作業系統。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
-    ja: '導入前にハードウェアと OS を確認してください。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
-    en: 'Check hardware and OS before rollout. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), and FAQ are below. Contact details are maintained in one site config file.',
+      '導入前請先核對硬體與作業系統。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）、SPC 預警、品種回滾、三班交接與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
+    ja: '導入前にハードウェアと OS を確認してください。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、SPC 早期警報、品種ロールバック、3 交代引き継ぎ、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
+    en: 'Check hardware and OS before rollout. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), SPC early warning, recipe rollback, 3-shift handover, and FAQ are below. Contact details are maintained in one site config file.',
   },
   checklistTitle: {
     'zh-TW': '導入前硬體與環境檢查表',
@@ -44,7 +44,8 @@ export const supportCopy = {
       '相機：USB 攝影機、USB 3.0 工業相機或 RTSP。移動工件建議全域快門。若要追溯批號／序號，請準備 USB HID 條碼槍。',
       '網路：可完全離線運行。若使用 LINE WORKS 或遠端維護，再規劃內網或對外通道。KensaEye Pro 的 PLC / Modbus TCP、OPC-UA 與 MES 請走工廠內網；MES 可用 REST 或氣隙 Watch-Folder。',
       '光學：固定機架、穩定光源、可列印的 A4 校正底紙。避免日光直射與強烈頻閃。',
-      '權限：安裝帳號需能寫入程式資料目錄，以便保存初始密碼檔、品種與檢查紀錄。',
+      '權限：安裝帳號需能寫入程式資料目錄，以便保存初始密碼檔、品種、版本快照與檢查紀錄。',
+      '品保作業：確認早班／中班／晚班時段、A4 交接單列印，以及工程師／管理員可執行品種回滾。',
     ],
     ja: [
       'OS：Windows 10 / 11（x64）または Ubuntu Linux（x64）。',
@@ -54,7 +55,8 @@ export const supportCopy = {
       'カメラ：USB カメラ、USB 3.0 産業カメラ、または RTSP。移動ワークはグローバルシャッタを推奨します。ロット／シリアル追跡には USB HID バーコードスキャナを用意します。',
       'ネットワーク：完全オフライン稼働が可能です。LINE WORKS や遠隔保守を使う場合のみ経路を設計します。KensaEye Pro の PLC / Modbus TCP、OPC-UA、MES は工場 LAN に置き、MES は REST またはエアギャップの Watch-Folder を使えます。',
       '光学：固定架台、安定照明、印刷可能な A4 校正シート。直射日光と強いフリッカを避けます。',
-      '権限：初期パスワードファイル、品種、検査履歴を保存できるよう、データディレクトリへ書き込めること。',
+      '権限：初期パスワードファイル、品種、バージョンスナップショット、検査履歴を保存できるよう、データディレクトリへ書き込めること。',
+      '品質運用：朝番／中番／夜番の時間帯、A4 引き継ぎ票の印刷、エンジニア／管理者による品種ロールバックを確認します。',
     ],
     en: [
       'OS: Windows 10 / 11 (x64) or Ubuntu Linux (x64).',
@@ -64,7 +66,8 @@ export const supportCopy = {
       'Camera: USB webcam, USB 3.0 industrial camera, or RTSP. Prefer global shutter for moving parts. For lot / serial tracing, prepare a USB HID barcode scanner.',
       'Network: fully offline operation is supported. Plan LAN or outbound access only if you use LINE WORKS or remote maintenance. Keep KensaEye Pro PLC / Modbus TCP, OPC-UA, and MES on the factory LAN; MES can use REST or an air-gapped Watch-Folder.',
       'Optics: a rigid stand, stable lighting, and a printable A4 calibration sheet. Avoid direct sun and heavy flicker.',
-      'Permissions: the install account must write to the data directory for the initial password file, recipes, and history.',
+      'Permissions: the install account must write to the data directory for the initial password file, recipes, version snapshots, and history.',
+      'QA operations: confirm Morning / Swing / Night windows, A4 handover-sheet printing, and that Engineers / Admins can roll back a recipe.',
     ],
   } satisfies Localized<string[]>,
   license: {
@@ -91,19 +94,19 @@ export const supportCopy = {
     'zh-TW': [
       '正式套件以 v1.0.0 發行通道提供。下載頁的檔名、網址與 SHA-256 由設定檔更新，上架前不會放置失效連結。',
       '工廠可離線更新：在管制電腦下載安裝包並核對 SHA-256 後，再以 USB 或內網派送至產線 PC。',
-      '更新前請匯出 kensaeye-system.zip 全系統備份與必要的 .kensaeye.zip 品種備份，並複製檢查紀錄。更新後先自我檢測，再恢復連續檢查。',
+      '更新前請匯出 kensaeye-system.zip 全系統備份與必要的 .kensaeye.zip 品種備份，並複製檢查紀錄。品種版本快照可協助回滾，但不能取代全系統備份。更新後先自我檢測，再恢復連續檢查。',
       '維護窗口不要求提供 BSeq™ 內部實作資料。現場只需提供版本號、作業系統、相機型號、授權方案與可重現步驟。',
     ],
     ja: [
       '正式パッケージは v1.0.0 リリースチャネルで提供します。ダウンロードページのファイル名、URL、SHA-256 は設定ファイルで更新し、公開前に無効リンクは置きません。',
       '工場ではオフライン更新できます。管理 PC でインストーラを取得し SHA-256 を照合したあと、USB または社内 LAN でライン PC へ配布します。',
-      '更新前に kensaeye-system.zip の全体バックアップと必要な .kensaeye.zip 品種バックアップを書き出し、検査履歴を複製します。更新後はセルフテストを行い、連続検査を再開します。',
+      '更新前に kensaeye-system.zip の全体バックアップと必要な .kensaeye.zip 品種バックアップを書き出し、検査履歴を複製します。品種のバージョンスナップショットはロールバックに使えますが、全体バックアップの代わりにはなりません。更新後はセルフテストを行い、連続検査を再開します。',
       '保守窓口は BSeq™ の内部実装資料を求めません。現場からはバージョン、OS、カメラ型番、ライセンスグレード、再現手順があれば十分です。',
     ],
     en: [
       'Official packages ship on the v1.0.0 release channel. Filenames, URLs, and SHA-256 values on the Download page are updated in config; dead links are not published before release.',
       'Plants can update offline: download on a controlled PC, verify SHA-256, then distribute by USB or the internal LAN.',
-      'Before updating, export a kensaeye-system.zip full-system backup plus any needed .kensaeye.zip recipe backups, and copy inspection history. After updating, run self-test before restoring continuous inspection.',
+      'Before updating, export a kensaeye-system.zip full-system backup plus any needed .kensaeye.zip recipe backups, and copy inspection history. Recipe version snapshots help with rollback, but they do not replace a full-system backup. After updating, run self-test before restoring continuous inspection.',
       'Support does not require BSeq™ implementation material. Provide version, OS, camera model, licensed edition, and reproducible steps.',
     ],
   } satisfies Localized<string[]>,
@@ -244,9 +247,48 @@ export const supportCopy = {
       },
       a: {
         'zh-TW':
-          '不建議。請把可設定的 OPC-UA 端點留在工廠內網，並用內建即時節點檢視器核對 15 個工業節點。寫入設定僅限管理員。',
-        ja: '推奨しません。設定可能な OPC-UA エンドポイントは工場 LAN に置き、内蔵ライブノードビューアで 15 個の産業ノードを照合してください。書き込み設定は管理者のみです。',
-        en: 'That is not recommended. Keep the configurable OPC-UA endpoint on the factory LAN and use the built-in live node viewer to check the 15 industrial nodes. Write settings are Admin-only.',
+          '不建議。請把可設定的 OPC-UA 端點留在工廠內網，並用內建即時節點檢視器核對工業節點，包含 spcStatus。寫入設定僅限管理員。',
+        ja: '推奨しません。設定可能な OPC-UA エンドポイントは工場 LAN に置き、内蔵ライブノードビューアで産業ノード（spcStatus を含む）を照合してください。書き込み設定は管理者のみです。',
+        en: 'That is not recommended. Keep the configurable OPC-UA endpoint on the factory LAN and use the built-in live node viewer to check the industrial nodes, including spcStatus. Write settings are Admin-only.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': 'SPC 預警和連續 NG 停線有什麼不同？',
+        ja: 'SPC 警報と連続 NG 停止はどう違いますか？',
+        en: 'How is an SPC warning different from a consecutive-NG stop-line?',
+      },
+      a: {
+        'zh-TW':
+          '連續 NG 停線是已經連續出現不良後的保護動作。SPC 會依品種（可選批號）監看平均值、警告限、Cpk 與光學漂移，在停線前通知工程師，並可反映到健康狀態與 OPC-UA spcStatus。',
+        ja: '連続 NG 停止は、すでに不良が続いたあとの保護動作です。SPC は品種（任意でロット）ごとに平均、警告限界、Cpk、光学ドリフトを監視し、停止前にエンジニアへ知らせ、ヘルス状態と OPC-UA の spcStatus にも反映できます。',
+        en: 'A consecutive-NG stop-line is a protective action after defects have already repeated. SPC watches mean, warning limits, Cpk, and optical drift per recipe (and optional lot), alerts engineers before that stop, and can surface the state in Health status and OPC-UA spcStatus.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': '誰可以一鍵回滾品種？',
+        ja: '品種のワンクリックロールバックは誰ができますか？',
+        en: 'Who can one-click rollback a recipe?',
+      },
+      a: {
+        'zh-TW':
+          '工程師與管理員可以。操作員不可回滾。回滾前請先看欄位級差異，必要時回到 Verified Golden；系統會寫入 recipe_rollback 稽核事件。',
+        ja: 'エンジニアと管理者です。オペレータはロールバックできません。戻す前に項目単位の差分を確認し、必要なら Verified Golden へ戻します。システムは recipe_rollback の監査イベントを残します。',
+        en: 'Engineers and Admins can. Operators cannot. Review the field-level diff first and return to Verified Golden when needed; the system writes a recipe_rollback audit event.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': '三班交接報告要準備什麼？',
+        ja: '3 交代の引き継ぎ帳票には何が必要ですか？',
+        en: 'What do I need for 3-shift handover reports?',
+      },
+      a: {
+        'zh-TW':
+          '先設定早班／中班／晚班時段。班後可查看當班件數、良率、主要 NG、停線與 SPC 事件，列印含班長／品保簽核欄的 A4 交接單，並匯出 UTF-8 BOM CSV。',
+        ja: 'まず朝番／中番／夜番の時間帯を設定します。交代後は当番の件数、歩留まり、主な NG、停止と SPC イベントを確認し、班長／品質の押印欄付き A4 票を印刷し、UTF-8 BOM 付き CSV を書き出せます。',
+        en: 'Set the Morning / Swing / Night windows first. After the shift you can review totals, yield, top NG causes, and stop-line plus SPC events, print an A4 sheet with shift-lead / QA sign-off boxes, and export a UTF-8 BOM CSV.',
       },
     },
   ],

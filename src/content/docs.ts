@@ -19,9 +19,9 @@ export const docsIntro = {
   title: { 'zh-TW': '操作文件與快速上手', ja: '操作ドキュメントとクイックスタート', en: 'Manual and quickstart' },
   lead: {
     'zh-TW':
-      '本文件依現場操作流程整理，涵蓋首次上手精靈、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書，以及 PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯。內容提供繁中、日文與英文。',
-    ja: '現場手順に沿って整理し、初回オンボーディング、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書に加え、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡まで扱います。繁体中文・日本語・英語に対応します。',
-    en: 'This guide follows the operator workflow and now covers the first-run wizard, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, plus PLC / Modbus TCP, OPC-UA, MES store-and-forward, and barcode / serial traceability. Content is available in Traditional Chinese, Japanese, and English.',
+      '本文件依現場操作流程整理，涵蓋首次上手精靈、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯，以及 SPC 漂移預警、品種版本回滾與三班交接報告。內容提供繁中、日文與英文。',
+    ja: '現場手順に沿って整理し、初回オンボーディング、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡に加え、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎまで扱います。繁体中文・日本語・英語に対応します。',
+    en: 'This guide follows the operator workflow and now covers the first-run wizard, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, plus SPC drift early warning, recipe rollback, and 3-shift handover reports. Content is available in Traditional Chinese, Japanese, and English.',
   },
 }
 
@@ -132,14 +132,14 @@ export const docSections: DocSection[] = [
       en: 'Tab 2: Recipes and AI training',
     },
     summary: {
-      'zh-TW': '四步驟精靈、光學健康條、ROI、學習與嚴格度。',
-      ja: '4 ステップ、光学ヘルスバー、ROI、学習と厳格度。',
-      en: 'Four-step wizard, optical health bar, ROI, training, strictness.',
+      'zh-TW': '四步驟精靈、光學健康條、ROI、學習、嚴格度，以及自動版本快照。',
+      ja: '4 ステップ、光学ヘルスバー、ROI、学習、厳格度、自動バージョンスナップショット。',
+      en: 'Four-step wizard, optical health bar, ROI, training, strictness, and automatic version snapshots.',
     },
     tags: {
-      'zh-TW': ['品種', '學習', 'ROI', '嚴格度'],
-      ja: ['品種', '学習', 'ROI', '厳格度'],
-      en: ['recipe', 'training', 'ROI', 'strictness'],
+      'zh-TW': ['品種', '學習', 'ROI', '嚴格度', '版本'],
+      ja: ['品種', '学習', 'ROI', '厳格度', 'バージョン'],
+      en: ['recipe', 'training', 'ROI', 'strictness', 'version'],
     },
     blocks: [
       {
@@ -215,6 +215,15 @@ export const docSections: DocSection[] = [
           en: 'Place an NG part or load a photo, then move the strictness slider: left is looser to reduce false calls, right is stricter for fine scratches. Save when satisfied.',
         },
       },
+      {
+        type: 'note',
+        text: {
+          'zh-TW':
+            '建立品種、調整門檻／ROI／嚴格度，或重新學習後，系統會自動留下不可竄改的版本快照。詳細差異比對與一鍵回滾請見「品種版本、差異比對與一鍵回滾」。',
+          ja: '品種作成、しきい値／ROI／厳格度の変更、再学習のあと、システムは改ざんできないバージョンスナップショットを自動保存します。差分とワンクリックロールバックは「品種バージョン、差分、ワンクリックロールバック」を参照してください。',
+          en: 'After recipe creation, a threshold / ROI / strictness edit, or a retrain, the system automatically stores an immutable version snapshot. See “Recipe versioning, diff, and one-click rollback” for the diff view and rollback steps.',
+        },
+      },
     ],
   },
   {
@@ -225,14 +234,14 @@ export const docSections: DocSection[] = [
       en: 'Tab 3: History and reports',
     },
     summary: {
-      'zh-TW': '依批號／序號／工單篩選、一鍵補學、CSV、PDF 成績書。',
-      ja: 'ロット／シリアル／作業指示での絞り込み、ワンクリック補習、CSV、PDF 成績書。',
-      en: 'Lot / serial / work-order filters, one-click re-learn, CSV, PDF reports.',
+      'zh-TW': '依批號／序號／工單篩選、一鍵補學、CSV、PDF 成績書與三班交接。',
+      ja: 'ロット／シリアル／作業指示での絞り込み、ワンクリック補習、CSV、PDF 成績書、3 交代引き継ぎ。',
+      en: 'Lot / serial / work-order filters, one-click re-learn, CSV, PDF reports, and 3-shift handover.',
     },
     tags: {
-      'zh-TW': ['紀錄', '補學', 'CSV', 'PDF', '序號', '工單'],
-      ja: ['履歴', '補習', 'CSV', 'PDF', 'シリアル', '作業指示'],
-      en: ['history', 'relearn', 'CSV', 'PDF', 'serial', 'work order'],
+      'zh-TW': ['紀錄', '補學', 'CSV', 'PDF', '序號', '工單', '交接'],
+      ja: ['履歴', '補習', 'CSV', 'PDF', 'シリアル', '作業指示', '引き継ぎ'],
+      en: ['history', 'relearn', 'CSV', 'PDF', 'serial', 'work order', 'handover'],
     },
     blocks: [
       {
@@ -243,18 +252,21 @@ export const docSections: DocSection[] = [
             '誤判修正：點選該筆紀錄，選擇正確標籤（例如將誤判 NG 的良品改為 OK），再按「加入這張照片並立刻重新學習」。',
             '匯出 CSV 內建 UTF-8 BOM，並帶出批號、序號與工單欄，以中文或日文 Excel 開啟不易亂碼。',
             '出貨檢驗成績書可產生含 NG 實拍照、條碼／序號與「檢驗／覆核／承認」蓋章欄的 A4 報告，以瀏覽器列印成 PDF。',
+            '三班交接報告可依早班／中班／晚班彙整當班件數、良率、主要 NG、停線與 SPC 事件，並列印 A4 交接單或匯出 UTF-8 BOM CSV。',
           ],
           ja: [
             '品種、NG のみ、ロット、シリアル、作業指示で絞り込めます。',
             '誤判定の修正：該当行を開き、正しいラベル（誤って NG になった良品なら OK）を選び、「この画像を再学習に追加して更新」を押します。',
             'CSV は UTF-8 BOM 付きで、ロット、シリアル、作業指示の列を含み、中国語／日本語 Excel でも文字化けしにくい形式です。',
             '出荷検査成績書は NG 実写、バーコード／シリアル、検印欄（検査／照査／承認）付き A4 帳票を生成し、ブラウザ印刷で PDF 化できます。',
+            '3 交代の引き継ぎ帳票は朝番／中番／夜番ごとに件数、歩留まり、主な NG、停止と SPC イベントをまとめ、A4 票の印刷または UTF-8 BOM CSV の書き出しができます。',
           ],
           en: [
             'Filter by recipe, NG only, lot, serial, or work order.',
             'To correct a miss: open the record, choose the true label (for example OK for a false NG), then add the image and re-learn immediately.',
             'CSV export includes a UTF-8 BOM plus lot, serial, and work-order columns so Chinese and Japanese Excel open it cleanly.',
             'The shipping inspection report builds an A4 sheet with NG photos, barcode / serial values, and inspection / review / approval stamp fields; print to PDF from the browser.',
+            '3-shift handover reports summarize Morning / Swing / Night totals, yield, top NG causes, and stop-line plus SPC events, then print an A4 sheet or export a UTF-8 BOM CSV.',
           ],
         },
       },
@@ -533,21 +545,21 @@ export const docSections: DocSection[] = [
         items: {
           'zh-TW': [
             '操作員：執行檢查、查看當班結果與必要的批號輸入。不可變更品種模型、授權或系統備份。',
-            '工程師：建立與調整品種、嚴格度、驗收測試、相機與產線參數。可執行 PLC / OPC-UA / MES 連線測試與模擬觸發，但不可寫入這些整合設定。',
-            '管理員：帳號與角色、授權、全系統備份還原、稽核匯出、支援包，以及 PLC / OPC-UA / MES 寫入設定。',
-            'ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV，記錄誰在何時變更設定、品種、授權、工廠整合參數或執行關鍵操作。',
+            '工程師：建立與調整品種、嚴格度、驗收測試、相機與產線參數。可查看 SPC、標記 Verified Golden、執行一鍵回滾，以及 PLC / OPC-UA / MES 連線測試與模擬觸發，但不可寫入這些整合設定。',
+            '管理員：帳號與角色、授權、全系統備份還原、稽核匯出、支援包、品種一鍵回滾，以及 PLC / OPC-UA / MES 寫入設定。',
+            'ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV，記錄誰在何時變更設定、品種、授權、工廠整合參數，或執行 recipe_rollback 等關鍵操作。',
           ],
           ja: [
             'オペレータ：検査実行、当番結果の確認、必要なロット入力。品種モデル、ライセンス、システムバックアップは変更できません。',
-            'エンジニア：品種作成と調整、厳格度、受入試験、カメラとラインパラメータ。PLC / OPC-UA / MES の接続試験と模擬トリガは実行できますが、書き込み設定はできません。',
-            '管理者：アカウントと役割、ライセンス、システム全体のバックアップ／復元、監査書き出し、サポートバンドル、および PLC / OPC-UA / MES の書き込み設定。',
-            'ISO 9001 / IATF 16949 運用では監査証跡 CSV を書き出し、誰がいつ設定・品種・ライセンス・工場連携パラメータを変更したか、重要操作を実行したかを残せます。',
+            'エンジニア：品種作成と調整、厳格度、受入試験、カメラとラインパラメータ。SPC の確認、Verified Golden の指定、ワンクリックロールバック、PLC / OPC-UA / MES の接続試験と模擬トリガは実行できますが、書き込み設定はできません。',
+            '管理者：アカウントと役割、ライセンス、システム全体のバックアップ／復元、監査書き出し、サポートバンドル、品種のワンクリックロールバック、および PLC / OPC-UA / MES の書き込み設定。',
+            'ISO 9001 / IATF 16949 運用では監査証跡 CSV を書き出し、誰がいつ設定・品種・ライセンス・工場連携パラメータを変更したか、recipe_rollback などの重要操作を実行したかを残せます。',
           ],
           en: [
             'Operator: run inspections, review the shift result, and enter required lot codes. Operators cannot change recipe models, licenses, or system backups.',
-            'Engineer: create and tune recipes, strictness, acceptance tests, camera, and line parameters. Engineers can run PLC / OPC-UA / MES connection tests and simulate triggers, but cannot write those integration settings.',
-            'Admin: accounts and roles, licensing, full-system backup and restore, audit export, the support bundle, and PLC / OPC-UA / MES write settings.',
-            'ISO 9001 / IATF 16949 operations can export an audit-trail CSV showing who changed settings, recipes, licenses, or factory-integration parameters, and when key actions ran.',
+            'Engineer: create and tune recipes, strictness, acceptance tests, camera, and line parameters. Engineers can review SPC, tag a Verified Golden, run one-click rollback, and run PLC / OPC-UA / MES connection tests and simulate triggers, but cannot write those integration settings.',
+            'Admin: accounts and roles, licensing, full-system backup and restore, audit export, the support bundle, recipe one-click rollback, and PLC / OPC-UA / MES write settings.',
+            'ISO 9001 / IATF 16949 operations can export an audit-trail CSV showing who changed settings, recipes, licenses, or factory-integration parameters, and when key actions such as recipe_rollback ran.',
           ],
         },
       },
@@ -741,14 +753,14 @@ export const docSections: DocSection[] = [
       en: 'OPC-UA industrial telemetry',
     },
     summary: {
-      'zh-TW': '可設定端點、15 個即時工業節點，以及內建即時節點檢視器。',
-      ja: '設定可能なエンドポイント、15 個のリアルタイム産業ノード、内蔵ライブノードビューア。',
-      en: 'Configurable endpoint, 15 real-time industrial nodes, and a built-in live node viewer.',
+      'zh-TW': '可設定端點、即時工業節點（含 spcStatus），以及內建即時節點檢視器。',
+      ja: '設定可能なエンドポイント、リアルタイム産業ノード（spcStatus を含む）、内蔵ライブノードビューア。',
+      en: 'Configurable endpoint, real-time industrial nodes including spcStatus, and a built-in live node viewer.',
     },
     tags: {
-      'zh-TW': ['OPC-UA', '遙測', '節點', 'Heartbeat'],
-      ja: ['OPC-UA', 'テレメトリ', 'ノード', 'Heartbeat'],
-      en: ['OPC-UA', 'telemetry', 'nodes', 'Heartbeat'],
+      'zh-TW': ['OPC-UA', '遙測', '節點', 'Heartbeat', 'spcStatus'],
+      ja: ['OPC-UA', 'テレメトリ', 'ノード', 'Heartbeat', 'spcStatus'],
+      en: ['OPC-UA', 'telemetry', 'nodes', 'Heartbeat', 'spcStatus'],
     },
     blocks: [
       {
@@ -764,20 +776,20 @@ export const docSections: DocSection[] = [
         type: 'ul',
         items: {
           'zh-TW': [
-            '15 個即時工業節點涵蓋：系統 Ready、Busy、Heartbeat、相機狀態；目前品種、批號、序號；最近結果與分數；檢查計數與良率；停線與連續 NG。',
-            '內建即時節點檢視器可在設備設定中對點，確認 Ready／Busy 與 Heartbeat 是否隨檢查更新。',
+            '即時工業節點涵蓋：系統 Ready、Busy、Heartbeat、相機狀態；目前品種、批號、序號；最近結果與分數；檢查計數與良率；停線與連續 NG；以及 SPC 狀態 spcStatus。',
+            '內建即時節點檢視器可在設備設定中對點，確認 Ready／Busy 與 Heartbeat 是否隨檢查更新，以及 spcStatus 是否反映目前製程管制狀態。',
             'OPC-UA 寫入設定僅限管理員；工程師可開啟檢視器與連線測試。',
             '請把 OPC-UA 端點放在工廠內網，不要對網際網路開放。通訊中斷時，產線仍應依 Fail-Safe 與 PLC 剔除邏輯處理。',
           ],
           ja: [
-            '15 個のリアルタイム産業ノードは、システム Ready、Busy、Heartbeat、カメラ状態、現行品種、ロット、シリアル、直近結果とスコア、検査カウントと歩留まり、停止と連続 NG をカバーします。',
-            '内蔵ライブノードビューアで機器設定から照合し、Ready／Busy と Heartbeat が検査に合わせて更新されるか確認します。',
+            'リアルタイム産業ノードは、システム Ready、Busy、Heartbeat、カメラ状態、現行品種、ロット、シリアル、直近結果とスコア、検査カウントと歩留まり、停止と連続 NG、および SPC 状態 spcStatus をカバーします。',
+            '内蔵ライブノードビューアで機器設定から照合し、Ready／Busy と Heartbeat が検査に合わせて更新されるか、spcStatus が現行の工程管理状態を示すかを確認します。',
             'OPC-UA の書き込み設定は管理者のみ。エンジニアはビューアと接続試験を使えます。',
             'OPC-UA エンドポイントは工場 LAN に置き、インターネットへ公開しないでください。通信断でもラインは Fail-Safe と PLC 排出論理で処理します。',
           ],
           en: [
-            'The 15 real-time industrial nodes cover System Ready, Busy, Heartbeat, and Camera status; Active Recipe, Lot, and Serial; Last Result and Score; inspection Counts and Yield; plus Stop-Line and Consecutive NG.',
-            'The built-in live node viewer lets you check out the endpoint in Device Settings and confirm that Ready/Busy and Heartbeat update with each inspection.',
+            'The real-time industrial nodes cover System Ready, Busy, Heartbeat, and Camera status; Active Recipe, Lot, and Serial; Last Result and Score; inspection Counts and Yield; Stop-Line and Consecutive NG; plus SPC status spcStatus.',
+            'The built-in live node viewer lets you check out the endpoint in Device Settings and confirm that Ready/Busy and Heartbeat update with each inspection, and that spcStatus reflects the current process-control state.',
             'OPC-UA write settings are Admin-only; Engineers can open the viewer and run a connection test.',
             'Keep the OPC-UA endpoint on the factory LAN and do not expose it to the internet. If communications drop, the line should still follow Fail-Safe and PLC reject logic.',
           ],
@@ -921,6 +933,162 @@ export const docSections: DocSection[] = [
             'ISO 9001 / IATF 16949 operations write factory-integration setting changes to the audit trail so you can see who changed the register map, OPC-UA endpoint, or MES destination.',
             'Device Settings reads automatically redact the MES token; neither the screen nor a settings read returns the full secret.',
             'The one-click kensaeye-support.zip export also redacts MES tokens and continues to exclude passwords, license keys, API tokens, and customer product images.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'spc',
+    title: {
+      'zh-TW': 'SPC 統計製程管制與漂移預警',
+      ja: 'SPC 統計的工程管理とドリフト早期警報',
+      en: 'SPC statistical process control and drift early warning',
+    },
+    summary: {
+      'zh-TW': '依品種與可選批號查看平均值、管制限、Cp／Cpk／Ppk，並在連續 NG 停線前預警。',
+      ja: '品種と任意ロットで平均、管理限界、Cp／Cpk／Ppk を確認し、連続 NG 停止の前に警報します。',
+      en: 'Review mean, control limits, and Cp / Cpk / Ppk by recipe and optional lot, and warn before a consecutive-NG stop-line.',
+    },
+    tags: {
+      'zh-TW': ['SPC', 'Cpk', 'UCL', '漂移', '預警'],
+      ja: ['SPC', 'Cpk', 'UCL', 'ドリフト', '早期警報'],
+      en: ['SPC', 'Cpk', 'UCL', 'drift', 'early warning'],
+    },
+    blocks: [
+      {
+        type: 'p',
+        text: {
+          'zh-TW':
+            'SPC 畫面依目前品種計算統計製程指標，必要時可再依批號篩選。公開說明只列產品層級指標名稱，不含內部計算實作。',
+          ja: 'SPC 画面は現行品種の統計的工程指標を計算し、必要ならロットで絞り込めます。公開説明は製品レベルの指標名に留め、内部の計算実装は含みません。',
+          en: 'The SPC view computes statistical process metrics for the active recipe, and can optionally filter by lot. Public notes list the product-level metric names only and omit internal calculation detail.',
+        },
+      },
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '可查看平均值、標準差（sigma）、移動全距、UCL／LCL、警告限，以及分數分布直方圖。',
+            '可依品種查看 Cp、Cpk、Ppk；需要時再切到特定批號，確認該批是否偏離既有基準。',
+            '預警條件包含：分數朝門檻持續上升、重複落入警告區，或光學亮度／清晰度出現漂移。目標是在連續 NG 停線發生前通知工程師。',
+            'SPC 預警會連動既有警報規則、健康狀態，以及 KensaEye Pro 的 OPC-UA 節點 spcStatus，方便 SCADA 或 MES 監看。',
+            '出現預警時，先核對光源、對焦、治具與 ROI，再決定是否調整嚴格度、補學或回滾品種版本。不要只把連續 NG 停線次數調高來掩蓋漂移。',
+          ],
+          ja: [
+            '平均、標準偏差（sigma）、移動範囲、UCL／LCL、警告限界、スコア分布ヒストグラムを確認できます。',
+            '品種ごとに Cp、Cpk、Ppk を見られ、必要なら特定ロットへ切り替えて、そのロットが既存基準から外れていないか確認します。',
+            '早期警報の条件は、スコアがしきい値へ継続上昇すること、警告帯への反復進入、光学の明るさ／鮮明さのドリフトです。連続 NG 停止が起きる前にエンジニアへ知らせることが目的です。',
+            'SPC 警報は既存のアラーム規則、ヘルス状態、KensaEye Pro の OPC-UA ノード spcStatus と連携し、SCADA や MES から監視できます。',
+            '警報が出たら、まず照明、ピント、治具、ROI を確認し、その後に厳格度変更、補習、品種バージョンのロールバックを判断します。連続 NG 停止回数を上げてドリフトを隠さないでください。',
+          ],
+          en: [
+            'Review mean, sigma, moving range, UCL/LCL, warning limits, and the score-distribution histogram.',
+            'Review Cp, Cpk, and Ppk per recipe; switch to a specific lot when you need to confirm that lot against the established baseline.',
+            'Early-warning conditions include a rising score trend toward the threshold, repeated warning-zone hits, or optical brightness / sharpness drift. The goal is to alert engineers before a consecutive-NG stop-line happens.',
+            'SPC alerts integrate with existing alert rules, Health status, and the KensaEye Pro OPC-UA node spcStatus so SCADA or MES can watch the same state.',
+            'When a warning appears, check lighting, focus, fixture, and ROI first, then decide whether to retune strictness, re-learn, or roll back a recipe version. Do not raise the consecutive-NG stop count just to hide drift.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'recipe-versions',
+    title: {
+      'zh-TW': '品種版本、差異比對與一鍵回滾',
+      ja: '品種バージョン、差分、ワンクリックロールバック',
+      en: 'Recipe versioning, diff, and one-click rollback',
+    },
+    summary: {
+      'zh-TW': '自動快照、欄位級差異、Verified Golden，以及工程師／管理員一鍵回滾。',
+      ja: '自動スナップショット、項目単位の差分、Verified Golden、エンジニア／管理者のワンクリックロールバック。',
+      en: 'Automatic snapshots, field-level diff, Verified Golden tags, and Engineer / Admin one-click rollback.',
+    },
+    tags: {
+      'zh-TW': ['版本', '差異', '回滾', 'Golden', 'recipe_rollback'],
+      ja: ['バージョン', '差分', 'ロールバック', 'Golden', 'recipe_rollback'],
+      en: ['version', 'diff', 'rollback', 'Golden', 'recipe_rollback'],
+    },
+    blocks: [
+      {
+        type: 'ol',
+        items: {
+          'zh-TW': [
+            '每次建立品種、修改門檻／ROI／嚴格度，或重新執行 AI 學習，系統都會自動留下不可竄改的版本快照。',
+            '開啟版本紀錄可比對欄位級差異，確認這次變更動到哪些門檻、範圍或嚴格度。',
+            '驗收通過或客戶簽核後，可由工程師或管理員將該版本標記為 Verified Golden，作為後續回滾基準。',
+            '若新版本造成誤報上升或漏檢，工程師或管理員可一鍵回滾到先前版本或 Verified Golden。操作員不可執行回滾。',
+            '回滾會寫入 ISO 9001／IATF 16949 稽核軌跡，事件名稱為 recipe_rollback。回滾後請用原 NG 樣品與實物再跑一輪，確認判定恢復。',
+          ],
+          ja: [
+            '品種作成、しきい値／ROI／厳格度の変更、AI 再学習のたびに、システムは改ざんできないバージョンスナップショットを自動保存します。',
+            'バージョン履歴を開くと項目単位の差分を比較でき、今回の変更がどのしきい値、範囲、厳格度に触れたかを確認できます。',
+            '受入合格や顧客承認のあと、エンジニアまたは管理者がその版を Verified Golden に指定し、以後のロールバック基準にできます。',
+            '新しい版で過検出が増えたり見逃しが出たりした場合、エンジニアまたは管理者は以前の版または Verified Golden へワンクリックで戻せます。オペレータはロールバックできません。',
+            'ロールバックは ISO 9001／IATF 16949 の監査証跡へ recipe_rollback として残ります。戻したあとは元の NG 見本と実物でもう一度流し、判定が戻ったことを確認します。',
+          ],
+          en: [
+            'Every recipe creation, threshold / ROI / strictness edit, or AI retrain automatically stores an immutable version snapshot.',
+            'Open the version history to compare a field-level diff and see which thresholds, regions, or strictness values changed.',
+            'After acceptance or customer sign-off, an Engineer or Admin can tag that version as Verified Golden for later rollback.',
+            'If a new version raises false calls or misses, an Engineer or Admin can one-click rollback to a previous version or the Verified Golden. Operators cannot roll back.',
+            'Rollback writes an ISO 9001 / IATF 16949 audit event named recipe_rollback. After rollback, rerun the original NG samples and real parts to confirm judgment recovered.',
+          ],
+        },
+      },
+      {
+        type: 'note',
+        text: {
+          'zh-TW':
+            '版本快照用於追溯與回滾，不能取代 kensaeye-system.zip 全系統備份。重大換線前仍請先做整機備份。',
+          ja: 'バージョンスナップショットは追跡とロールバック用であり、kensaeye-system.zip の全体バックアップの代わりにはなりません。大きな段取り替えの前には装置全体のバックアップを取ってください。',
+          en: 'Version snapshots support traceability and rollback; they do not replace a kensaeye-system.zip full-system backup. Still take a full backup before a major changeover.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'shift-handover',
+    title: {
+      'zh-TW': '三班交接報告',
+      ja: '3 交代の引き継ぎ帳票',
+      en: '3-shift handover reports',
+    },
+    summary: {
+      'zh-TW': '自訂早班／中班／晚班，彙整件數、良率、NG、停線與 SPC，並列印 A4 交接單。',
+      ja: '朝番／中番／夜番を設定し、件数、歩留まり、NG、停止、SPC をまとめ、A4 票を印刷します。',
+      en: 'Configure Morning / Swing / Night, summarize counts, yield, NG, stop-line, and SPC, then print the A4 sheet.',
+    },
+    tags: {
+      'zh-TW': ['交接', '三班', 'A4', '良率', 'CSV'],
+      ja: ['引き継ぎ', '3 交代', 'A4', '歩留まり', 'CSV'],
+      en: ['handover', '3-shift', 'A4', 'yield', 'CSV'],
+    },
+    blocks: [
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '可自訂早班、中班、晚班的起迄時間，讓報告依現場班表切換，而不是固定日曆日。',
+            '每班報告彙整檢查總件數、良率、主要 NG 原因，以及當班發生的停線與 SPC 事件。',
+            '可列印 A4 交接單，含班長與品保簽核欄，方便紙本交接與歸檔。',
+            '可匯出 UTF-8 BOM CSV，以繁中或日文 Excel 開啟不易亂碼。',
+            '交接單與 CSV 屬品質紀錄，請依文件管制流程歸檔，並把未結的 SPC 預警或停線原因寫進下一班注意事項。',
+          ],
+          ja: [
+            '朝番、中番、夜番の開始／終了時刻を設定でき、暦日固定ではなく現場の勤務表に合わせて帳票を切り替えます。',
+            '各番の帳票は検査総数、歩留まり、主な NG 原因、当番中の停止と SPC イベントをまとめます。',
+            '班長と品質の押印欄付き A4 引き継ぎ票を印刷でき、紙での引き継ぎと保管に使えます。',
+            'UTF-8 BOM 付き CSV を書き出せるため、繁体中文や日本語の Excel でも文字化けしにくいです。',
+            '引き継ぎ票と CSV は品質記録です。文書管理手順で保管し、未完了の SPC 警報や停止理由を次番の注意事項へ書いてください。',
+          ],
+          en: [
+            'Configure Morning, Swing, and Night start and end times so reports follow the shop-floor roster instead of a fixed calendar day.',
+            'Each shift report summarizes inspection totals, yield %, top NG causes, and the stop-line plus SPC events that occurred on that shift.',
+            'Print an A4 Shift Handover Sheet with shift-lead and QA sign-off boxes for paper handover and filing.',
+            'Export a UTF-8 BOM CSV so Traditional Chinese and Japanese Excel open it cleanly.',
+            'Handover sheets and CSV files are quality records. File them under document control, and write any open SPC warning or stop-line cause into the next shift’s notes.',
           ],
         },
       },
