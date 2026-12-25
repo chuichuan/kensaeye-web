@@ -3,6 +3,8 @@
  * Update contact details, download URLs, and SHA-256 checksums here.
  * Leave a download `url` empty until the official package is published —
  * the Download page will show a “coming soon / inquire” state instead of a 404.
+ * After signing a package, paste the public URL and SHA-256 into the matching
+ * windowsInstaller / windowsPortable / linuxDeb fields below.
  */
 export const siteConfig = {
   productName: 'KensaEye',

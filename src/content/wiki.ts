@@ -6,6 +6,10 @@ export type WikiCategory =
   | 'samples'
   | 'tuning'
   | 'plc'
+  | 'acceptance'
+  | 'reliability'
+  | 'maintenance'
+  | 'compliance'
   | 'faq'
 
 export type WikiArticle = {
@@ -21,9 +25,9 @@ export const wikiIntro = {
   title: { 'zh-TW': '工業外觀檢查知識庫', ja: '産業外観検査ナレッジ', en: 'Industrial visual inspection wiki' },
   lead: {
     'zh-TW':
-      '給現場導入與日常維運使用的實務筆記。可用關鍵字搜尋，並以分類標籤篩選。',
-    ja: '導入と日常運用のための実務メモです。キーワード検索と分類タグで絞り込めます。',
-    en: 'Practical notes for rollout and daily operation. Search by keyword and filter by category tags.',
+      '給現場導入與日常維運使用的實務筆記，涵蓋光學、驗收、Fail-Safe、離線維運與 ISO 追溯。可用關鍵字搜尋，並以分類標籤篩選。',
+    ja: '導入と日常運用のための実務メモです。光学、受入、Fail-Safe、オフライン保守、ISO トレーサビリティを扱い、キーワード検索と分類タグで絞り込めます。',
+    en: 'Practical notes for rollout and daily operation, including optics, acceptance, Fail-Safe, air-gapped maintenance, and ISO traceability. Search by keyword and filter by category tags.',
   },
 }
 
@@ -34,6 +38,10 @@ export const wikiCategories: Array<{ id: WikiCategory | 'all'; label: Localized 
   { id: 'samples', label: { 'zh-TW': '樣本與擴增', ja: 'サンプルと水増し', en: 'Samples and augmentation' } },
   { id: 'tuning', label: { 'zh-TW': '嚴格度與補學', ja: '厳格度と補習', en: 'Strictness and re-learn' } },
   { id: 'plc', label: { 'zh-TW': 'PLC 與離線部署', ja: 'PLC とオフライン', en: 'PLC and offline deploy' } },
+  { id: 'acceptance', label: { 'zh-TW': '工廠驗收', ja: '工場受入', en: 'Factory acceptance' } },
+  { id: 'reliability', label: { 'zh-TW': '產線可靠度', ja: 'ライン信頼性', en: 'Line reliability' } },
+  { id: 'maintenance', label: { 'zh-TW': '離線維運', ja: 'オフライン保守', en: 'Air-gapped maintenance' } },
+  { id: 'compliance', label: { 'zh-TW': 'ISO 追溯', ja: 'ISO トレーサビリティ', en: 'ISO traceability' } },
   { id: 'faq', label: { 'zh-TW': '疑難排解', ja: 'トラブルシュート', en: 'Troubleshooting' } },
 ]
 
@@ -359,6 +367,174 @@ export const wikiArticles: WikiArticle[] = [
         'Confirm the training set contains no NG images and that capture brightness matches production.',
         'Once optics are stable, nudge strictness left or one-click re-learn the false-call photos.',
         'After re-learn, retest NG samples so reducing overkill does not let true defects escape.',
+      ],
+    },
+  },
+  {
+    id: 'factory-acceptance',
+    category: 'acceptance',
+    title: {
+      'zh-TW': '如何執行量化工廠驗收測試',
+      ja: '定量的な工場受入試験の進め方',
+      en: 'How to run a quantitative factory acceptance test',
+    },
+    summary: {
+      'zh-TW': '規劃 OK/NG 樣本量、解讀漏檢率與誤殺率，並選定嚴格度門檻。',
+      ja: 'OK/NG サンプル数を決め、見逃し率と過検出率を読み、厳格度しきい値を選びます。',
+      en: 'Size the OK/NG sample sets, read miss rate versus false reject rate, and pick a strictness threshold.',
+    },
+    tags: {
+      'zh-TW': ['驗收', '漏檢率', '誤殺率', '嚴格度', '樣本量'],
+      ja: ['受入', '見逃し率', '過検出率', '厳格度', 'サンプル数'],
+      en: ['acceptance', 'miss rate', 'false reject', 'strictness', 'sample size'],
+    },
+    body: {
+      'zh-TW': [
+        '驗收測試集要與訓練照片分開。OK 樣本應涵蓋允許的位移、色差與批次變異；NG 樣本應涵蓋客戶規格要攔截的缺陷類型，而不是只放極端不良。',
+        '樣本量以風險決定：缺陷代價高、客訴成本高時，NG 樣本要更多且覆蓋更多缺陷型態。樣本太少時，漏檢率即使為 0 也不能代表量產穩定。',
+        '漏檢率是 NG 被判成 OK 的比例，關係到流出風險；誤殺率是 OK 被判成 NG 的比例，關係到重工與產能。兩者通常互相牽制，不要只追求單一指標為零。',
+        '用嚴格度掃描比較多個門檻。先滿足客戶漏檢上限，再在可接受的誤殺範圍內選擇較穩的門檻，並把結果寫進 HTML / PDF 驗收報告。',
+        '驗收通過後凍結品種、嚴格度與光學條件。換燈、換鏡頭或換料後應重跑同一套 OK/NG 測試，而不是只憑目視抽樣。',
+      ],
+      ja: [
+        '受入テストセットは学習写真と分けます。OK は許容される位置ずれ、色差、ロットばらつきを含め、NG は顧客仕様で止めるべき欠陥種別を含めます。極端な不良だけにしないでください。',
+        'サンプル数はリスクで決めます。欠陥コストやクレーム費用が高いほど、NG を増やし欠陥型も広げます。数が少ないと、見逃し率 0 でも量産安定の証明にはなりません。',
+        '見逃し率は NG を OK と判定した割合で流出リスク、過検出率は OK を NG と判定した割合で手直しと能力に関わります。片方だけをゼロにする運用は避けます。',
+        '厳格度スイープで複数しきい値を比較します。まず顧客の見逃し上限を満たし、許容できる過検出の範囲で安定した値を選び、HTML / PDF 受入帳票へ残します。',
+        '受入後は品種、厳格度、光学条件を凍結します。照明、レンズ、材料が変わったら、目視抜き取りだけでなく同じ OK/NG 試験を再実行します。',
+      ],
+      en: [
+        'Keep the acceptance test sets separate from training photos. OK samples should cover allowed shift, colour, and lot variation; NG samples should cover the defect types the customer spec must catch, not only extreme failures.',
+        'Sample size follows risk. Higher defect cost or complaint cost needs more NG images and more defect types. A tiny set can show a zero miss rate without proving production stability.',
+        'Miss rate is the share of NG parts called OK and drives escape risk. False reject rate is the share of OK parts called NG and drives rework and throughput. The two usually trade off; do not chase a single zero in isolation.',
+        'Use the strictness sweep to compare thresholds. First meet the customer miss-rate limit, then pick a stable threshold inside the allowed false-reject band, and record the result in the HTML / PDF acceptance report.',
+        'After acceptance, freeze recipe, strictness, and optics. After a light, lens, or material change, rerun the same OK/NG sets instead of relying on a visual spot check.',
+      ],
+    },
+  },
+  {
+    id: 'failsafe-line',
+    category: 'reliability',
+    title: {
+      'zh-TW': '設計 Fail-Safe 產線：斷線、連續 NG 與 PLC 剔除',
+      ja: 'Fail-Safe ライン設計：切断、連続 NG、PLC 排出',
+      en: 'Designing a Fail-Safe production line: camera drop, consecutive NG, PLC reject',
+    },
+    summary: {
+      'zh-TW': '未完成檢查的工件應被剔除；連續不良應停線並通知，而不是默默放行。',
+      ja: '検査未完了のワークは排出し、連続不良は黙って流さず停止と通知を行います。',
+      en: 'Unfinished parts should be rejected; consecutive defects should stop the line and notify, not pass quietly.',
+    },
+    tags: {
+      'zh-TW': ['Fail-Safe', '相機斷線', '連續NG', 'PLC', '剔除'],
+      ja: ['Fail-Safe', 'カメラ切断', '連続NG', 'PLC', '排出'],
+      en: ['Fail-Safe', 'camera drop', 'consecutive NG', 'PLC', 'reject'],
+    },
+    body: {
+      'zh-TW': [
+        '相機斷線、取像失敗或判定超過 5000 ms 時，KensaEye 以 Fail-Safe NG 處理。產線邏輯必須把這類結果當成剔除，不可因為「沒看到畫面」就放行。',
+        '看門狗會嘗試自動重連。重連完成前，輸送帶應維持剔除或停線，避免未檢查工件流入下工程。',
+        '連續 NG 停線預設為連續 3 件。這通常代表光源偏移、治具跑位、混料或相機失焦，應通知工程師到場，而不是讓操作員一直按確認。',
+        '警報可走 HTTP Webhook、LINE WORKS、Slack 或 Teams。離線工廠至少要有現場燈號／蜂鳴，對外通訊失敗時仍能停線。',
+        'PLC 剔除配線請由電控人員依安全回路設計。OK 才能前進、NG 與 Fail-Safe NG 都剔除；通訊中斷時預設為安全側。',
+      ],
+      ja: [
+        'カメラ切断、撮像失敗、判定 5000 ms 超過のとき、KensaEye は Fail-Safe NG とします。ライン論理はこの結果を排出とし、「画面が見えない」ことを理由に通過させないでください。',
+        'ウォッチドッグは自動再接続を試みます。再接続が終わるまでコンベヤは排出または停止を維持し、未検査ワークを次工程へ流さないようにします。',
+        '連続 NG 停止の初期値は連続 3 件です。照明ずれ、治具ずれ、混入、ピンぼけの兆候であることが多く、オペレータが確認を押し続けるのではなくエンジニアを呼びます。',
+        'アラームは HTTP Webhook、LINE WORKS、Slack、Teams へ送れます。オフライン工場でも現場灯／ブザーを用意し、外部通知が失敗しても停止できるようにします。',
+        'PLC 排出配線は電装担当が安全回路に合わせて設計します。OK のみ前進、NG と Fail-Safe NG は排出。通信断の既定は安全側です。',
+      ],
+      en: [
+        'When the camera drops, capture fails, or judgment exceeds 5000 ms, KensaEye returns Fail-Safe NG. Line logic must reject that result; do not pass a part because the image was missing.',
+        'Watchdog will try to auto-reconnect. Until reconnect succeeds, the conveyor should keep rejecting or stay stopped so unchecked parts do not enter the next process.',
+        'Consecutive-NG stop-line defaults to 3 in a row. That pattern often means lighting drift, fixture shift, mix-up, or lost focus, so call an engineer instead of having the operator keep acknowledging.',
+        'Alerts can go to HTTP Webhook, LINE WORKS, Slack, or Teams. Air-gapped plants still need a local lamp or buzzer so the line can stop if outbound notify fails.',
+        'Have controls staff wire PLC reject to the safety circuit. Only OK advances; NG and Fail-Safe NG both reject. On communication loss, default to the safe side.',
+      ],
+    },
+  },
+  {
+    id: 'airgap-maintenance',
+    category: 'maintenance',
+    title: {
+      'zh-TW': '離線工廠維運：備份節奏、SHA-256 更新與支援包',
+      ja: 'オフライン工場保守：バックアップ周期、SHA-256 更新、サポートバンドル',
+      en: 'Air-gapped factory maintenance: backup cadence, SHA-256 updates, support bundle',
+    },
+    summary: {
+      'zh-TW': '定期全系統備份、離線核對更新檔，並在不外流影像的前提下匯出支援資料。',
+      ja: '定期の全体バックアップ、更新ファイルのオフライン照合、画像を外へ出さないサポート書き出し。',
+      en: 'Keep a full-system backup cadence, verify offline updates, and export support data without shipping product images.',
+    },
+    tags: {
+      'zh-TW': ['離線', '備份', 'SHA-256', '支援包', 'kensaeye-system.zip'],
+      ja: ['オフライン', 'バックアップ', 'SHA-256', 'サポート', 'kensaeye-system.zip'],
+      en: ['air-gap', 'backup', 'SHA-256', 'support bundle', 'kensaeye-system.zip'],
+    },
+    body: {
+      'zh-TW': [
+        '建議至少每週由管理員匯出 kensaeye-system.zip，重大品種變更或軟體更新前再加做一次。備份後核對 SHA-256，並把雜湊值與檔案分開存放。',
+        '單一品種移機用 .kensaeye.zip；整機重建或換工控機用 kensaeye-system.zip。還原前先在備援機驗證，再切換正式站。',
+        '離線更新時，在管制電腦下載安裝包，用公布的 SHA-256 做預檢。雜湊不符就停止安裝，重新取得套件。',
+        '需要原廠協助時，由管理員一鍵匯出 kensaeye-support.zip。此支援包會自動排除密碼、金鑰與客戶產品影像，仍請透過受控管道傳送。',
+        '檢查影像與紀錄依保存政策清理。清理前確認 ISO 或客戶要求的最短保存天數，並保留對應的成績書與稽核 CSV。',
+      ],
+      ja: [
+        '少なくとも週 1 回、管理者が kensaeye-system.zip を書き出し、大きな品種変更やソフト更新の前にも追加取得します。取得後に SHA-256 を照合し、ハッシュ値とファイルは分けて保管します。',
+        '単一品種の移設は .kensaeye.zip、装置再構築や産業 PC 交換は kensaeye-system.zip を使います。復元前に予備機で検証してから本番へ切り替えます。',
+        'オフライン更新では管理 PC でインストーラを取得し、公開 SHA-256 で事前確認します。不一致なら導入を止め、パッケージを取り直します。',
+        'メーカー支援が必要なときは、管理者がワンクリックで kensaeye-support.zip を書き出します。パスワード、キー、顧客製品画像は自動除外されますが、受け渡しは管理された経路で行います。',
+        '検査画像と履歴は保存方針に従って削除します。削除前に ISO や顧客が求める最短保存日数を確認し、対応する成績書と監査 CSV を残します。',
+      ],
+      en: [
+        'Have an admin export kensaeye-system.zip at least weekly, and again before a major recipe change or software update. After export, verify SHA-256 and store the hash separately from the file.',
+        'Use .kensaeye.zip to move one recipe; use kensaeye-system.zip to rebuild a station or replace an industrial PC. Validate restore on a spare machine before switching production.',
+        'For an offline update, download the package on a controlled PC and pre-flight the published SHA-256. If the hash does not match, stop and obtain the package again.',
+        'When vendor help is needed, an admin can one-click export kensaeye-support.zip. The bundle automatically excludes passwords, keys, and customer product images; still send it through a controlled channel.',
+        'Purge inspection images and history on the retention schedule. Before purge, confirm the minimum days required by ISO or the customer, and keep the matching certificates and audit CSV files.',
+      ],
+    },
+  },
+  {
+    id: 'iso-traceability',
+    category: 'compliance',
+    title: {
+      'zh-TW': 'ISO 9001 / IATF 16949 追溯檢查表',
+      ja: 'ISO 9001 / IATF 16949 トレーサビリティ確認表',
+      en: 'ISO 9001 / IATF 16949 traceability checklist',
+    },
+    summary: {
+      'zh-TW': '用角色權限、稽核日誌、批號成績書與良率紀錄，把檢查結果留在可稽核的路徑上。',
+      ja: '役割権限、監査ログ、ロット成績書、歩留まり記録で、検査結果を監査可能な経路に残します。',
+      en: 'Use roles, audit logs, lot certificates, and yield records to keep inspection results on an auditable path.',
+    },
+    tags: {
+      'zh-TW': ['ISO 9001', 'IATF 16949', 'RBAC', '稽核', '成績書'],
+      ja: ['ISO 9001', 'IATF 16949', 'RBAC', '監査', '成績書'],
+      en: ['ISO 9001', 'IATF 16949', 'RBAC', 'audit', 'certificate'],
+    },
+    body: {
+      'zh-TW': [
+        '為操作員、工程師、管理員建立具名帳號，禁止共用密碼。權限變更本身也應出現在稽核軌跡中。',
+        '每次換班或客訴追溯時，匯出 ISO 作業稽核 CSV，核對誰改過品種、嚴格度、授權或停線設定。',
+        '批號結束後產出 A4 檢驗成績書，確認 NG 縮圖與擔當／確認／承認欄已簽核，再歸入該批品質紀錄。',
+        '每日保存良率與 Top-NG CSV，對連續 NG 停線事件留下原因與處置。警報通知紀錄可作為矯正措施附件。',
+        '對外提供資料時只給必要的成績書、CSV 與去識別支援包，不要交出完整系統備份或產品原圖，除非合約與客戶同意。',
+      ],
+      ja: [
+        'オペレータ、エンジニア、管理者に記名アカウントを作り、パスワード共用を禁止します。権限変更そのものも監査証跡に残します。',
+        '交代時やクレーム追跡では ISO 運用の監査 CSV を書き出し、誰が品種、厳格度、ライセンス、停止設定を変えたかを確認します。',
+        'ロット終了後に A4 検査成績書を出し、NG サムネイルと担当／確認／承認欄の押印を確認してから、そのロットの品質記録へ綴じます。',
+        '毎日、歩留まりと Top-NG の CSV を保存し、連続 NG 停止には原因と処置を残します。アラーム通知記録は是正処置の添付に使えます。',
+        '外部へ出す資料は必要な成績書、CSV、秘匿化サポートバンドルに限定します。契約と顧客同意がない限り、システム全体バックアップや製品原画像は渡しません。',
+      ],
+      en: [
+        'Create named accounts for Operator, Engineer, and Admin, and forbid shared passwords. Role changes themselves should appear in the audit trail.',
+        'At shift change or complaint review, export the ISO operational audit CSV and check who changed recipe, strictness, license, or stop-line settings.',
+        'At lot close, generate the A4 certificate of inspection, confirm NG thumbnails and 擔當／確認／承認 stamps, then file it with that lot’s quality records.',
+        'Keep daily yield and Top-NG CSV files, and record the cause and action for each consecutive-NG stop. Alert logs can attach to the corrective-action record.',
+        'When sharing outside the plant, send only the needed certificates, CSV files, and sanitized support bundle. Do not hand over a full-system backup or original product images unless the contract and customer agree.',
       ],
     },
   },

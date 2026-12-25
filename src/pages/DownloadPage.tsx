@@ -128,9 +128,9 @@ export function DownloadPage() {
       <section className="section">
         <h2>{t(downloadCopy.notesTitle)}</h2>
         {downloadCopy.notes.map((note) => (
-          <article className="card" key={note.version}>
+          <article className="card" key={`${note.version}-${note.date}`}>
             <h3>
-              v{note.version} · {note.date}
+              {note.version === 'Website' ? note.version : `v${note.version}`} · {note.date}
             </h3>
             <ul>
               {t(note.items).map((item) => (
