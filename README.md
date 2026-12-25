@@ -1,2 +1,66 @@
-# kensaeye-web
-KensaEye Official Website — Intuitive AI Visual Inspection System (Product, Docs, Wiki, Support &amp; Downloads, GitHub Pages)
+# KensaEye Official Website
+
+Public product site for **KensaEye**（ケンサアイ）, an independent industrial AI visual inspection system by 山宏有限公司 / AI-TigerSTOR.
+
+This repository is the GitHub Pages site only. It is a separate product and codebase from any other inspection software.
+
+Live URL (after Pages is enabled): [https://chuichuan.github.io/kensaeye-web/](https://chuichuan.github.io/kensaeye-web/)
+
+## Local development
+
+```bash
+npm ci
+npm run dev
+```
+
+Open [http://localhost:5173/kensaeye-web/](http://localhost:5173/kensaeye-web/).
+
+Production build:
+
+```bash
+npm ci
+npm run build
+npm run preview
+```
+
+The production preview is served under the same `/kensaeye-web/` base path used by GitHub Pages.
+
+## Site map
+
+| Route | Purpose |
+| --- | --- |
+| `/product` | Product overview, advantages, 4-edition comparison |
+| `/docs` | Operator manual and quickstart, with search |
+| `/wiki` | Shop-floor knowledge base, search, and category tags |
+| `/support` | Checklist, licensing, maintenance, FAQ, contact |
+| `/dl` | Packages, A4 sheet, manuals, requirements, changelog |
+
+UI languages: 繁體中文 (default), 日本語, English. The choice is stored in `localStorage` key `kensaeye-locale`.
+
+## Owner-editable configuration
+
+Edit **`src/config/site.ts`**:
+
+- `contact.email`, `contact.phone`, `contact.hours`, `contact.inquiryUrl`, `contact.address`
+- `downloads.windowsInstaller`, `downloads.windowsPortable`, `downloads.linuxDeb`
+  - set `url` to the published file
+  - set `sha256` after hashing the signed package
+  - leave `url` empty until the file exists; the Download page will not emit a 404 link
+
+Hosted manuals and the A4 sheet live in `public/manuals/` and `public/calibration/`.
+
+## GitHub Pages
+
+1. Push this repository to `main`.
+2. In GitHub: **Settings → Pages → Source: GitHub Actions**.
+3. The workflow in `.github/workflows/deploy.yml` runs on push to `main` and via **workflow_dispatch**.
+4. It builds with `npm ci && npm run build`, then deploys `dist/` using `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`.
+
+Refresh-safe routes are produced by copying `index.html` into `dist/product`, `dist/docs`, `dist/wiki`, `dist/support`, `dist/dl`, and `dist/404.html`.
+
+## Public product notes
+
+- First-run admin password is random and written to `data/initial_admin_password.txt`.
+- `POST /api/v2/aoi/trigger` requires an authenticated operator or API token.
+- Editions unlock with a license key.
+- The CPU pipeline is described as **Powered by BSeq™** at the commercial level only. Do not add formulas, kernel weights, or implementation details to this site.
