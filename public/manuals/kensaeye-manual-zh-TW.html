@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KensaEye v1.0.0 操作手冊（繁體中文）</title>
+    <style>
+      body { font-family: "Noto Sans TC", sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #102033; }
+      h1, h2, h3 { line-height: 1.3; }
+      .note { background: #ecfeff; border-left: 4px solid #0e7490; padding: 12px 14px; }
+      code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+      @media print { body { margin: 0; } }
+    </style>
+  </head>
+  <body>
+    <p>山宏有限公司 / AI-TigerSTOR · KensaEye</p>
+    <h1>KensaEye v1.0.0 操作手冊（繁體中文）</h1>
+    <p><strong>拍一下就會用，直覺式工業外觀 AI 檢查。</strong>本手冊給現場操作與品管人員使用。</p>
+
+    <h2>一、安裝與首次登入</h2>
+    <ol>
+      <li>自官方下載頁取得 Windows 安裝程式、免安裝壓縮包或 Linux <code>.deb</code>。</li>
+      <li>免安裝版請解壓到固定資料夾後啟動 <code>KensaEye.exe</code>。</li>
+      <li>使用帳號 <code>admin</code> 登入。</li>
+    </ol>
+    <p class="note">首次啟動時，管理員初始密碼由系統隨機產生，並寫入 <code>data/initial_admin_password.txt</code>。請讀取該檔登入，登入後立即變更密碼。系統沒有公開的固定預設密碼。</p>
+    <p>右上角可切換繁中、日本語、English。</p>
+
+    <h2>二、30 秒建立第一個檢查品種</h2>
+    <h3>Step 1｜拍攝良品</h3>
+    <ol>
+      <li>開啟「品種與 AI 學習」→「+ 新增品種」。</li>
+      <li>開啟 USB 攝影機，確認光學健康條：亮度適中、反光過曝宜低於 8%、對焦清晰。</li>
+      <li>拍攝 8～15 張良品，每張可微移 2～3 mm。</li>
+    </ol>
+    <h3>Step 2｜檢查範圍與 A4 校正</h3>
+    <p>拖曳綠色方框。若需毫米量測或修正廣角變形，請以 100% 列印 A4 校正底紙，拍攝分析後一鍵套用實寸比例與去畸變。</p>
+    <h3>Step 3｜直覺式 AI 學習</h3>
+    <p>保留「標準（9 倍自動擴增）」，開始學習，約 2～5 秒完成。</p>
+    <h3>Step 4｜嚴格度</h3>
+    <p>以不良品或照片試測，左寬右嚴，確認後儲存。</p>
+
+    <h2>三、日常檢查</h2>
+    <ul>
+      <li>單次檢查：按「執行檢查」或空白鍵。</li>
+      <li>連續檢查會持續判定並播放 OK / NG 提示音。</li>
+      <li>綠色 OK 為良品，紅色 NG 為不良；熱力圖標示缺陷位置。</li>
+    </ul>
+
+    <h2>四、紀錄、補學與成績書</h2>
+    <ul>
+      <li>可依品種、NG、批號篩選。</li>
+      <li>誤判時選擇正確標籤，加入照片並立刻重新學習。</li>
+      <li>CSV 為 UTF-8 BOM。出貨檢驗成績書含 NG 照片與檢驗／覆核／承認蓋章欄。</li>
+    </ul>
+
+    <h2>五、備份、授權、自我檢測與外部觸發</h2>
+    <ul>
+      <li>品種可匯出為單一 <code>.kensaeye.zip</code>，於另一台電腦匯入還原。</li>
+      <li>KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro 以授權金鑰解鎖，請在設備設定輸入有效金鑰。未授權方案不能在設定中任意切換。</li>
+      <li>可執行系統自我檢測，且不寫入正式檢查紀錄。</li>
+      <li>外部 PLC / HTTP 觸發端點 <code>POST /api/v2/aoi/trigger</code> 必須附上已驗證的操作員或 API 權杖：<code>Authorization: Bearer &lt;token&gt;</code>。結果可送往三菱 SLMP、Omron FINS、Modbus、LINE WORKS（依授權）。</li>
+    </ul>
+  </body>
+</html>
