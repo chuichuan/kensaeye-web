@@ -21,9 +21,9 @@
     <ol>
       <li>公式ダウンロードページから Windows インストーラ、ポータブル ZIP、または Linux <code>.deb</code> を入手します。</li>
       <li>ポータブル版は固定フォルダへ展開し、<code>KensaEye.exe</code> を起動します。</li>
-      <li>ユーザー名 <code>admin</code> でログインします。</li>
+      <li>初回オンボーディングで言語、パスワード、ライセンス、自己診断を完了します。</li>
     </ol>
-    <p class="note">初回起動時に管理者パスワードがランダム生成され、<code>data/initial_admin_password.txt</code> に書き出されます。同ファイルを読んでログインし、すぐにパスワードを変更してください。公開の固定初期パスワードはありません。</p>
+    <p class="note">初回起動時に管理者パスワードがランダム生成され、<code>data/initial_admin_password.txt</code> に書き出されます。同ファイルを読んでログインし、すぐにパスワードを変更してください。公開の固定初期パスワードはありません。30 日間の Pro 試用、またはハードウェア紐付けライセンスキーを使えます。</p>
     <p>右上から日本語、繁体中文、English を切り替えられます。</p>
 
     <h2>2. 約 30 秒で最初の品種を作成</h2>
@@ -56,10 +56,18 @@
 
     <h2>5. バックアップ、ライセンス、セルフテスト、外部トリガ</h2>
     <ul>
-      <li>品種は <code>.kensaeye.zip</code> 1 ファイルで書き出し、別 PC で復元できます。</li>
+      <li>品種は <code>.kensaeye.zip</code> 1 ファイルで書き出し、別 PC で復元できます。装置全体のバックアップは <code>kensaeye-system.zip</code> を使い、復元前に SHA-256 を照合します。</li>
       <li>KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro はライセンスキーで解除します。機器設定へ有効なキーを入力してください。未購入グレードを自由に切り替えることはできません。</li>
       <li>セルフテストは正式な検査履歴を書き込みません。</li>
       <li>外部 PLC / HTTP トリガ <code>POST /api/v2/aoi/trigger</code> には、認証済みオペレータまたは API トークンが必要です。<code>Authorization: Bearer &lt;token&gt;</code>。結果はライセンスに応じて三菱 SLMP、オムロン FINS、Modbus、LINE WORKS へ送れます。</li>
+    </ul>
+
+    <h2>6. 工場受入、Fail-Safe、品質トレーサビリティ</h2>
+    <ul>
+      <li>独立した OK/NG テストセットで受入し、見逃し率、過検出率、印刷可能な帳票を確認します。</li>
+      <li>カメラ切断または判定 5000 ms 超過時は Fail-Safe NG を出します。連続 NG（初期値 3 件）で停止と通知ができます。</li>
+      <li>役割はオペレータ／エンジニア／管理者です。ISO 監査 CSV、日次歩留まり、NG サムネイルと担当／確認／承認欄付き A4 ロット成績書を出力できます。</li>
+      <li>メーカー支援が必要なときは、管理者が <code>kensaeye-support.zip</code> を書き出します。パスワード、キー、顧客製品画像は除外されます。</li>
     </ul>
   </body>
 </html>

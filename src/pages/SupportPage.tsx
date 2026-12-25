@@ -49,6 +49,28 @@ export function SupportPage() {
       </section>
 
       <section className="section">
+        <h2>{t(supportCopy.diagnosticsTitle)}</h2>
+        <article className="card">
+          <ul>
+            {t(supportCopy.diagnostics).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </section>
+
+      <section className="section">
+        <h2>{t(supportCopy.shaTitle)}</h2>
+        <article className="card">
+          <ul>
+            {t(supportCopy.shaCheck).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </section>
+
+      <section className="section">
         <h2>{t(supportCopy.faqTitle)}</h2>
         <div className="grid-2">
           {supportCopy.faqs.map((item) => (

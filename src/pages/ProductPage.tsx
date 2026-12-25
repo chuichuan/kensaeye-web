@@ -63,6 +63,19 @@ export function ProductPage() {
       </section>
 
       <section className="section">
+        <h2>{t(productCopy.factoryTitle)}</h2>
+        <p className="section-lead">{t(productCopy.factoryLead)}</p>
+        <div className="grid-3">
+          {productCopy.factory.map((item) => (
+            <article className="card" key={t(item.title)}>
+              <h3>{t(item.title)}</h3>
+              <p>{t(item.body)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
         <h2>{t(productCopy.workflowTitle)}</h2>
         <div className="grid-4">
           {productCopy.steps.map((step) => (

@@ -13,9 +13,9 @@ export const productCopy = {
   } satisfies Localized,
   subtitle: {
     'zh-TW':
-      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。',
-    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。',
-    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU.',
+      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯與離線災備等商用產線能力。',
+    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧まで、商用ライン機能を標準搭載しています。',
+    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, and air-gapped recovery.',
   } satisfies Localized,
   ctaDocs: { 'zh-TW': '閱讀快速上手', ja: 'クイックスタート', en: 'Read the quickstart' },
   ctaDl: { 'zh-TW': '前往下載', ja: 'ダウンロードへ', en: 'Go to downloads' },
@@ -27,9 +27,9 @@ export const productCopy = {
   } satisfies Localized,
   bseqLine: {
     'zh-TW':
-      '高速 CPU 檢查管線採用 BSeq™ 多尺度邊緣前處理：精確變異、零振鈴，在 CPU 上保留銳利瑕疵邊緣。',
-    ja: '高速 CPU 検査パイプラインは BSeq™ のマルチスケール・エッジ前処理を採用。正確な分散とリンギングなしで、CPU 上でも欠陥エッジを鮮明に保持します。',
-    en: 'The high-speed CPU inspection pipeline is Powered by BSeq™: exact-variance, zero-ringing multi-scale edge pre-processing that keeps defect edges sharp on CPU.',
+      'Powered by BSeq™：精確變異、零振鈴的多尺度 CPU 前處理，在無需昂貴 GPU 的前提下保留銳利微瑕邊緣。',
+    ja: 'Powered by BSeq™：正確な分散とリンギングなしのマルチスケール CPU 前処理で、高価な GPU なしに微細欠陥のエッジを鮮明に保持します。',
+    en: 'Powered by BSeq™: exact-variance, zero-ringing multi-scale CPU pre-processing that preserves sharp micro-defect edges without an expensive GPU.',
   } satisfies Localized,
   advantagesTitle: {
     'zh-TW': '為什麼選擇 KensaEye',
@@ -43,15 +43,106 @@ export const productCopy = {
   } satisfies Localized,
   editionsLead: {
     'zh-TW':
-      '同一套主程式，以授權金鑰解鎖對應功能。請向授權窗口取得金鑰後，於設備設定中啟用，無法在設定畫面任意切換未授權方案。',
-    ja: '同一の本体プログラムを、ライセンスキーで機能解除します。キーを入手したうえで機器設定から有効化してください。未購入グレードを設定画面で自由に切り替えることはできません。',
-    en: 'One application, unlocked by license key. Enter the key in Device Settings after purchase. Editions cannot be freely toggled without a valid license.',
+      '同一套主程式，以硬體綁定的 Ed25519 授權金鑰解鎖對應功能。可先啟用 30 天 KensaEye Pro 試用；正式金鑰請向授權窗口取得後，於設備設定中啟用。無法在設定畫面任意切換未授權方案。',
+    ja: '同一の本体プログラムを、ハードウェア紐付けの Ed25519 ライセンスキーで機能解除します。まず 30 日間の KensaEye Pro 試用を開始でき、正式キーは窓口で入手して機器設定から有効化します。未購入グレードを設定画面で自由に切り替えることはできません。',
+    en: 'One application, unlocked by a hardware-bound Ed25519 license key. Start with a 30-day KensaEye Pro trial, then enter the purchased key in Device Settings. Editions cannot be freely toggled without a valid license.',
   } satisfies Localized,
   workflowTitle: {
     'zh-TW': '現場四步驟上手',
     ja: '現場 4 ステップ',
     en: 'Four shop-floor steps',
   } satisfies Localized,
+  factoryTitle: {
+    'zh-TW': '商用產線完整能力',
+    ja: '商用ラインの標準機能',
+    en: 'Commercial factory capabilities',
+  } satisfies Localized,
+  factoryLead: {
+    'zh-TW':
+      'KensaEye 已從快速建品種，擴充為可驗收、可追溯、可離線維運的工廠級檢查系統。以下能力以公開產品層級說明，不含內部實作細節。',
+    ja: 'KensaEye は品種の素早い立ち上げに加え、受入・トレーサビリティ・オフライン保守まで担う工場向け検査システムです。以下は公開製品レベルの説明であり、内部実装の詳細は含みません。',
+    en: 'KensaEye now covers more than fast recipe setup: factory acceptance, traceability, and air-gapped maintenance. The notes below stay at the public product level and omit internal implementation detail.',
+  } satisfies Localized,
+  factory: [
+    {
+      title: {
+        'zh-TW': 'Powered by BSeq™ CPU 精密前處理',
+        ja: 'Powered by BSeq™ CPU 精密前処理',
+        en: 'Powered by BSeq™ CPU pre-processing',
+      },
+      body: {
+        'zh-TW':
+          'BSeq™ 在 CPU 上執行精確變異、零振鈴的多尺度前處理，保留刮傷、缺角與細微髒污的銳利邊緣。產線工控機不必加裝昂貴獨立 GPU。',
+        ja: 'BSeq™ は CPU 上で正確な分散・リンギングなしのマルチスケール前処理を行い、キズ、欠け、微細な汚れのエッジを鮮明に保ちます。ライン PC に高価な専用 GPU は不要です。',
+        en: 'BSeq™ runs exact-variance, zero-ringing multi-scale pre-processing on CPU so scratches, chips, and fine contamination keep sharp edges. Line PCs do not need an expensive discrete GPU.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '四階授權方案與 30 天 Pro 試用',
+        ja: '4 グレードと 30 日 Pro 試用',
+        en: 'Four editions and a 30-day Pro trial',
+      },
+      body: {
+        'zh-TW':
+          'KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro 以硬體綁定的 Ed25519 授權解鎖。首次導入可啟用 30 天 Pro 試用，再依採購方案更換正式金鑰。',
+        ja: 'KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro はハードウェア紐付けの Ed25519 ライセンスで解除します。導入時は 30 日間の Pro 試用を開始し、購入後に正式キーへ切り替えます。',
+        en: 'KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro unlock with hardware-bound Ed25519 licensing. Rollout can start on a 30-day Pro trial, then switch to the purchased key.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '工廠驗收基準套件',
+        ja: '工場受入ベンチマーク',
+        en: 'Factory acceptance benchmark suite',
+      },
+      body: {
+        'zh-TW':
+          '以 kensaeye-bench 與 Web UI 對 OK/NG 測試集產出漏檢率、誤殺率、混淆矩陣、嚴格度掃描與 CPU P50 / P95 / P99，並可列印 HTML / PDF 驗收報告。',
+        ja: 'kensaeye-bench と Web UI で OK/NG テストセットを評価し、見逃し率、過検出率、混同行列、厳格度スイープ、CPU P50 / P95 / P99 を出力。HTML / PDF の受入帳票を印刷できます。',
+        en: 'kensaeye-bench and the Web UI score OK/NG test sets for miss rate, false reject rate, confusion matrix, strictness sweep, and CPU P50 / P95 / P99, then print an HTML / PDF acceptance report.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '24/7 產線可靠度與 Fail-Safe NG',
+        ja: '24/7 ライン信頼性と Fail-Safe NG',
+        en: '24/7 line reliability and Fail-Safe NG',
+      },
+      body: {
+        'zh-TW':
+          '相機看門狗會自動重連。逾時 5000 ms 或相機斷線時，系統以 Fail-Safe NG 剔除，避免不良品被當成 OK 放行。連續 NG（預設 3 件）可停線，並以 HTTP Webhook、LINE WORKS、Slack 或 Teams 通知。',
+        ja: 'カメラ・ウォッチドッグが自動再接続します。5000 ms のタイムアウトやカメラ切断時は Fail-Safe NG で排出し、不良を OK として流しません。連続 NG（初期値 3 件）でライン停止でき、HTTP Webhook、LINE WORKS、Slack、Teams へ通知します。',
+        en: 'Camera watchdog auto-reconnects. A 5000 ms timeout or camera drop triggers Fail-Safe NG so defective parts are rejected instead of passed. Consecutive NG (default 3) can stop the line and alert via HTTP Webhook, LINE WORKS, Slack, or Teams.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '工廠品保、權限與 ISO 追溯',
+        ja: '工場品質、権限、ISO トレーサビリティ',
+        en: 'Factory QA, roles, and ISO traceability',
+      },
+      body: {
+        'zh-TW':
+          '角色權限分為操作員／工程師／管理員。ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV。每日／批號良率與 Top-NG 分析，以及含 NG 縮圖與擔當／確認／承認蓋章欄的 A4 批號檢驗成績書，支援現場簽核。',
+        ja: '役割はオペレータ／エンジニア／管理者。ISO 9001 / IATF 16949 運用向けに監査証跡 CSV を書き出せます。日次／ロット歩留まりと Top-NG 分析、NG サムネイルと担当／確認／承認の押印欄付き A4 ロット検査成績書で現場承認を残せます。',
+        en: 'Roles are Operator / Engineer / Admin. ISO 9001 / IATF 16949 operations can export an audit-trail CSV. Daily and lot yield analytics, Top-NG breakdown, and an A4 lot certificate with NG thumbnails plus 擔當／確認／承認 sign-off stamps support shop-floor approval.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '災備還原與離線工廠維運',
+        ja: '災害復旧とオフライン工場保守',
+        en: 'Disaster recovery and air-gapped operations',
+      },
+      body: {
+        'zh-TW':
+          '全系統備份還原使用 kensaeye-system.zip，並以 SHA-256 驗證。一鍵匯出已去識別的 kensaeye-support.zip 支援包。離線更新先做 SHA-256 預檢。首次啟動提供約 5 分鐘上手精靈。',
+        ja: 'システム全体のバックアップ／復元は kensaeye-system.zip を使い、SHA-256 で検証します。ワンクリックで秘匿化した kensaeye-support.zip を書き出せます。オフライン更新は SHA-256 事前確認を行い、初回起動は約 5 分のオンボーディングウィザードです。',
+        en: 'Full-system backup and restore uses kensaeye-system.zip with SHA-256 verification. One click exports a sanitized kensaeye-support.zip diagnostics bundle. Offline updates run a SHA-256 pre-flight check, and first run opens a 5-minute onboarding wizard.',
+      },
+    },
+  ],
   stats: [
     {
       value: { 'zh-TW': '10–50 ms', ja: '10–50 ms', en: '10–50 ms' },
@@ -108,9 +199,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          'BSeq™ 提供精確變異、零振鈴的多尺度邊緣前處理，讓刮傷、缺角與細微髒污在 CPU 管線中仍保有清楚輪廓，利於後續異常熱力圖定位。',
-        ja: 'BSeq™ は正確な分散とリンギングのないマルチスケール・エッジ前処理により、キズ・欠け・微細な汚れの輪郭を CPU パイプライン上でも鮮明に保ち、異常ヒートマップの位置特定を助けます。',
-        en: 'BSeq™ applies exact-variance, zero-ringing multi-scale edge pre-processing so scratches, chips, and fine contamination keep a clear outline on the CPU pipeline for heatmap localization.',
+          'BSeq™ 提供精確變異、零振鈴的多尺度 CPU 前處理，讓刮傷、缺角與細微髒污在無需昂貴 GPU 的管線中仍保有清楚輪廓，利於後續異常熱力圖定位。',
+        ja: 'BSeq™ は正確な分散とリンギングのないマルチスケール CPU 前処理により、高価な GPU なしでもキズ・欠け・微細な汚れの輪郭を鮮明に保ち、異常ヒートマップの位置特定を助けます。',
+        en: 'BSeq™ applies exact-variance, zero-ringing multi-scale CPU pre-processing so scratches, chips, and fine contamination keep a clear outline without an expensive GPU, aiding heatmap localization.',
       },
     },
     {
