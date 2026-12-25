@@ -71,9 +71,9 @@ export const downloadCopy = {
     en: 'Operator manuals',
   },
   manualsBody: {
-    'zh-TW': '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、授權、API 驗證，以及 PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯。',
-    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、ライセンス、API 認証に加え、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡を記載しています。',
-    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, licensing, API authentication, plus PLC / Modbus TCP, OPC-UA, MES store-and-forward, and barcode / serial traceability.',
+    'zh-TW': '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、授權、API 驗證、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯，以及 SPC 預警、品種回滾與三班交接。',
+    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、ライセンス、API 認証、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡に加え、SPC 早期警報、品種ロールバック、3 交代引き継ぎを記載しています。',
+    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, licensing, API authentication, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, plus SPC early warning, recipe rollback, and 3-shift handover.',
   },
   reqTitle: {
     'zh-TW': '系統需求與安裝驗證',
@@ -90,6 +90,7 @@ export const downloadCopy = {
       '執行系統自我檢測，並用一張良品完成單次檢查。',
       '若下載了官方套件，請以公布的 SHA-256 核對檔案完整性後再安裝。',
       '若導入 KensaEye Pro 工廠整合，請由管理員設定 PLC / Modbus TCP、OPC-UA 與 MES，並用工程師帳號完成連線測試與模擬觸發。',
+      '上線後請確認 SPC 畫面可依品種查看 Cp／Cpk／Ppk，品種變更會留下版本快照，並設定三班時段後產出交接報告。',
     ],
     ja: [
       'Windows 10/11 x64 または Ubuntu Linux x64。',
@@ -100,6 +101,7 @@ export const downloadCopy = {
       'システムセルフテストを実行し、良品 1 枚で単発検査を完了します。',
       '公式パッケージを入手したら、公開された SHA-256 で完全性を確認してから導入します。',
       'KensaEye Pro の工場連携を入れる場合は、管理者が PLC / Modbus TCP、OPC-UA、MES を設定し、エンジニアアカウントで接続試験と模擬トリガを完了します。',
+      '本番後は、SPC 画面で品種ごとの Cp／Cpk／Ppk を確認できること、品種変更でバージョンスナップショットが残ること、3 交代の時間帯を設定して引き継ぎ帳票を出せることを確認します。',
     ],
     en: [
       'Windows 10/11 x64 or Ubuntu Linux x64.',
@@ -110,6 +112,7 @@ export const downloadCopy = {
       'Run the system self-test and complete one single inspection on an OK part.',
       'When an official package is published, verify the file against the listed SHA-256 before installing.',
       'If you deploy KensaEye Pro factory integration, have an Admin configure PLC / Modbus TCP, OPC-UA, and MES, then complete the connection test and simulate trigger with an Engineer account.',
+      'After go-live, confirm the SPC view can show Cp / Cpk / Ppk per recipe, recipe edits leave a version snapshot, and 3-shift windows are set so a handover report can be produced.',
     ],
   } satisfies Localized<string[]>,
   notesTitle: {
@@ -128,6 +131,7 @@ export const downloadCopy = {
           '商用里程碑（Phase 3）：一鍵支援診斷包、Fail-Safe NG、每日／批號良率分析，以及首次 5 分鐘上手精靈。',
           '商用里程碑（Phase 4）：工廠角色權限、ISO 稽核軌跡、連續 NG 停線警報，以及 A4 批號檢驗成績書。',
           '商用里程碑（Phase 5）：PLC / Modbus TCP 雙模式、OPC-UA 工業遙測、MES 離線暫存轉送、條碼／序號追溯，以及 MES 權杖遮蔽。',
+          '商用里程碑（Phase 6）：SPC 統計製程管制與漂移預警、品種版本／差異／一鍵回滾，以及三班交接報告。',
           'Windows 安裝程式、免安裝包與 Linux .deb 將於套件簽署後公布下載網址與 SHA-256。',
         ],
         ja: [
@@ -136,6 +140,7 @@ export const downloadCopy = {
           '商用マイルストーン（Phase 3）：ワンクリック・サポート診断バンドル、Fail-Safe NG、日次／ロット歩留まり分析、初回 5 分オンボーディング。',
           '商用マイルストーン（Phase 4）：工場の役割権限、ISO 監査証跡、連続 NG 停止アラーム、A4 ロット検査成績書。',
           '商用マイルストーン（Phase 5）：PLC / Modbus TCP デュアルモード、OPC-UA 産業テレメトリ、MES オフライン蓄積転送、バーコード／シリアル追跡、MES トークンの秘匿。',
+          '商用マイルストーン（Phase 6）：SPC 統計的工程管理とドリフト早期警報、品種バージョン／差分／ワンクリックロールバック、3 交代引き継ぎ帳票。',
           'Windows インストーラ、ポータブル、Linux .deb は、パッケージ署名後に URL と SHA-256 を公開します。',
         ],
         en: [
@@ -144,6 +149,7 @@ export const downloadCopy = {
           'Commercial milestone (Phase 3): one-click support diagnostics bundle, Fail-Safe NG, daily/lot yield analytics, and the first-run 5-minute onboarding wizard.',
           'Commercial milestone (Phase 4): factory RBAC, ISO audit trail, consecutive-NG alerts, and the A4 lot certificate of inspection.',
           'Commercial milestone (Phase 5): Modbus TCP dual mode, OPC-UA industrial telemetry, MES offline store-and-forward, barcode / serial traceability, and MES token redaction.',
+          'Commercial milestone (Phase 6): SPC statistical process control and drift early warning, recipe versioning / diff / one-click rollback, and 3-shift handover reports.',
           'Windows installer, portable zip, and Linux .deb URLs and SHA-256 values will be published after packages are signed.',
         ],
       },

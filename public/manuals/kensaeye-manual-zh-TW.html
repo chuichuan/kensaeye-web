@@ -74,9 +74,16 @@
     <h2>七、工廠整合（KensaEye Pro）</h2>
     <ul>
       <li>Modbus TCP 提供純 Go 的 Client 與 Server 雙模式 MBAP，支援 FC01–06／15／16。可設定 Trigger、Ready、Busy、OK/NG、Result Code、Fail-Safe（<code>result_code=3</code>）、連續 NG 停線位元與 Heartbeat，並可做即時連線測試與無硬體模擬觸發。</li>
-      <li>OPC-UA 可設定端點，提供 15 個即時工業節點（系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率、停線／連續 NG），並內建即時節點檢視器。</li>
+      <li>OPC-UA 可設定端點，提供即時工業節點（系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率、停線／連續 NG、SPC 狀態 <code>spcStatus</code>），並內建即時節點檢視器。</li>
       <li>MES 可以 REST JSON 推送到工廠內網（阻擋雲端中繼資料），或以 Watch-Folder 原子投放 CSV／JSON。紀錄先入 SQLite 待送佇列，斷線時指數退避重送，避免檢查紀錄遺失。</li>
       <li>PLC、OPC-UA 與 MES 寫入設定僅限管理員；工程師可執行連線測試。ISO 9001／IATF 16949 作業會記錄整合設定變更。讀取設定與支援包會自動遮蔽 MES 權杖。</li>
+    </ul>
+
+    <h2>八、SPC 預警、品種回滾與三班交接</h2>
+    <ul>
+      <li>SPC 依品種（可選批號）計算平均值、標準差、移動全距、UCL／LCL、警告限、分數分布直方圖，以及 Cp／Cpk／Ppk。分數朝門檻上升、重複落入警告區，或光學亮度／清晰度漂移時，可在連續 NG 停線前通知工程師，並連動警報規則、健康狀態與 OPC-UA <code>spcStatus</code>。</li>
+      <li>建立品種、調整門檻／ROI／嚴格度或重新學習後，系統會自動留下不可竄改的版本快照與欄位級差異。可標記 Verified Golden；工程師與管理員可一鍵回滾。回滾會寫入 <code>recipe_rollback</code> 稽核事件。操作員不可回滾。</li>
+      <li>可自訂早班／中班／晚班時段，彙整當班檢查件數、良率、主要 NG 原因，以及停線與 SPC 事件。可列印含班長／品保簽核欄的 A4 交接單，並匯出 UTF-8 BOM CSV。</li>
     </ul>
   </body>
 </html>
