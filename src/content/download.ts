@@ -4,9 +4,9 @@ export const downloadCopy = {
   title: { 'zh-TW': '下載中心', ja: 'ダウンロードセンター', en: 'Download hub' },
   lead: {
     'zh-TW':
-      '軟體套件、A4 校正底紙、操作手冊與系統需求。發行通道為 v1.0.0；正式套件簽署後會公布下載網址與 SHA-256。',
-    ja: 'ソフトウェア、A4 校正シート、操作マニュアル、システム要件。リリースチャネルは v1.0.0 です。正式パッケージの署名後にダウンロード URL と SHA-256 を公開します。',
-    en: 'Software packages, the A4 calibration sheet, operator manuals, and system requirements. The release channel is v1.0.0; download URLs and SHA-256 values will be published after packages are signed.',
+      '軟體套件、A4 校正底紙、操作手冊與系統需求。發行通道仍為 v1.0.0；正式簽署套件尚未上架，下載網址與 SHA-256 會在簽署後公布。發行說明已加入 KensaEye Engine v2.3 重點。',
+    ja: 'ソフトウェア、A4 校正シート、操作マニュアル、システム要件。リリースチャネルは引き続き v1.0.0 です。正式署名パッケージは未公開で、ダウンロード URL と SHA-256 は署名後に掲載します。リリースノートに KensaEye Engine v2.3 の要点を追加しました。',
+    en: 'Software packages, the A4 calibration sheet, operator manuals, and system requirements. The release channel remains v1.0.0; official signed packages are not published yet, and download URLs plus SHA-256 values will appear after signing. Release notes now include KensaEye Engine v2.3 highlights.',
   },
   channel: {
     'zh-TW': '發行通道',
@@ -71,9 +71,9 @@ export const downloadCopy = {
     en: 'Operator manuals',
   },
   manualsBody: {
-    'zh-TW': '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、授權、API 驗證、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 預警、品種回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。',
-    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、ライセンス、API 認証、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 早期警報、品種ロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を記載しています。',
-    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, licensing, API authentication, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT.',
+    'zh-TW':       '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、Engine v2.3 僅良品學習與嚴格度、授權、API 驗證、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 預警、品種回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。',
+    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、Engine v2.3 の良品のみ学習と厳格度、ライセンス、API 認証、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 早期警報、品種ロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を記載しています。',
+    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, Engine v2.3 OK-only learning and strictness, licensing, API authentication, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT.',
   },
   reqTitle: {
     'zh-TW': '系統需求與安裝驗證',
@@ -83,7 +83,7 @@ export const downloadCopy = {
   reqItems: {
     'zh-TW': [
       'Windows 10/11 x64 或 Ubuntu Linux x64。',
-      'Intel Core CPU，支援 AVX2；建議 AVX-VNNI。',
+      'Intel Core 或現代 x64 CPU，支援 AVX2；建議 AVX-VNNI。Engine v2.3 可在僅 CPU 上檢查，無需 NVIDIA GPU。',
       '建議 16 GB RAM、USB 3.0 相機埠。',
       '安裝後啟動程式，依首次上手精靈讀取 data/initial_admin_password.txt 並以 admin 登入。',
       '變更密碼，輸入授權金鑰或啟用 30 天 Pro 試用，開啟攝影機確認光學健康條。',
@@ -95,7 +95,7 @@ export const downloadCopy = {
     ],
     ja: [
       'Windows 10/11 x64 または Ubuntu Linux x64。',
-      'Intel Core CPU、AVX2 対応。AVX-VNNI 推奨。',
+      'Intel Core または現行 x64 CPU、AVX2 対応。AVX-VNNI 推奨。Engine v2.3 は CPU のみで検査でき、NVIDIA GPU は不要です。',
       '16 GB RAM、USB 3.0 カメラポート推奨。',
       '起動後、初回オンボーディングに従い data/initial_admin_password.txt を読み、admin でログインします。',
       'パスワードを変更し、ライセンスキー入力または 30 日 Pro 試用を開始、カメラを起動して光学ヘルスバーを確認します。',
@@ -107,7 +107,7 @@ export const downloadCopy = {
     ],
     en: [
       'Windows 10/11 x64 or Ubuntu Linux x64.',
-      'Intel Core CPU with AVX2; AVX-VNNI recommended.',
+      'Intel Core or modern x64 CPU with AVX2; AVX-VNNI recommended. Engine v2.3 inspects on CPU only; an NVIDIA GPU is not required.',
       '16 GB RAM and a USB 3.0 camera port recommended.',
       'After launch, follow the first-run wizard, read data/initial_admin_password.txt, and sign in as admin.',
       'Change the password, enter the license key or start the 30-day Pro trial, start the camera, and confirm the optical health bar.',
@@ -125,11 +125,38 @@ export const downloadCopy = {
   },
   notes: [
     {
+      version: 'Engine v2.3',
+      date: '2026-12-26',
+      items: {
+        'zh-TW': [
+          'KensaEye Engine v2.3：OpenVINO 雙分支異常檢查（全域表面缺陷 + 位置感知結構缺陷），並以 Powered by BSeq™ 直接做高解析前處理。',
+          '公開 MVTec AD 參考基準（CIC_NB、Intel Core Ultra 9 185H、僅 CPU、每類 30 張良品、b115b07）：僅良品學習約 6.7–8.8 秒；高解析影像 P50 約 80–116 ms，比 Engine v1 快 9–12 倍；學習比 Engine v1 快 60–150 倍。',
+          'bottle（900×900）預設嚴格度 50：98.0%，漏檢 0%，誤殺 5%，P50 116 ms，學習 8.8 秒。transistor（1024×1024）預設 50 為 77.1%，校正 80 為 89.6%（漏檢 3.6%），P50 106 ms，學習 6.7 秒。metal_nut（700×700）預設 50 為 78.0%，校正 70 為 84.0%（漏檢 10.0%），P50 80 ms，學習 7.1 秒。',
+          '實際量產準確率取決於打光、光學與每產品嚴格度校正，請用內建 kensaeye-bench 驗收工具選定門檻。',
+          '正式簽署安裝包尚未上架。下載頁的網址與 SHA-256 仍維持待公布狀態，不會放置失效連結。',
+        ],
+        ja: [
+          'KensaEye Engine v2.3：OpenVINO のデュアルブランチ異常検査（大域的な表面欠陥 + 位置を考慮した構造欠陥）。高解像度前処理は Powered by BSeq™ で直接行います。',
+          '公開 MVTec AD 参照ベンチマーク（CIC_NB、Intel Core Ultra 9 185H、CPU のみ、カテゴリあたり良品 30 枚、b115b07）：良品のみ学習は約 6.7–8.8 秒。高解像度画像の P50 は約 80–116 ms で Engine v1 より 9–12 倍高速。学習は Engine v1 より 60–150 倍高速。',
+          'bottle（900×900）初期厳格度 50：98.0%、見逃し 0%、過検出 5%、P50 116 ms、学習 8.8 秒。transistor（1024×1024）初期値 50 は 77.1%、校正 80 は 89.6%（見逃し 3.6%）、P50 106 ms、学習 6.7 秒。metal_nut（700×700）初期値 50 は 78.0%、校正 70 は 84.0%（見逃し 10.0%）、P50 80 ms、学習 7.1 秒。',
+          '実際の量産精度は照明、光学、品種ごとの厳格度校正に依存します。内蔵の kensaeye-bench 受入ツールでしきい値を選んでください。',
+          '正式署名インストーラは未公開です。ダウンロードページの URL と SHA-256 は公開待ちのままとし、無効リンクは置きません。',
+        ],
+        en: [
+          'KensaEye Engine v2.3: OpenVINO dual-branch anomaly inspection (global surface defects + position-aware structural defects), with direct high-resolution pre-processing Powered by BSeq™.',
+          'Public MVTec AD reference benchmarks (CIC_NB, Intel Core Ultra 9 185H, CPU-only, 30 OK training samples per category, b115b07): OK-only learning in about 6.7–8.8 seconds; P50 of about 80–116 ms on high-resolution images, 9–12× faster than Engine v1; learning 60–150× faster than Engine v1.',
+          'bottle (900×900) at default strictness 50: 98.0%, 0% miss, 5% false reject, P50 116 ms, train 8.8 s. transistor (1024×1024): 77.1% at default 50 / 89.6% at calibrated 80 (3.6% miss), P50 106 ms, train 6.7 s. metal_nut (700×700): 78.0% at default 50 / 84.0% at calibrated 70 (10.0% miss), P50 80 ms, train 7.1 s.',
+          'Actual production accuracy depends on lighting, optics, and per-product strictness calibration. Use the built-in kensaeye-bench acceptance tool to pick the threshold.',
+          'Official signed installers are not published yet. Download URLs and SHA-256 values remain pending, and dead links are not posted.',
+        ],
+      },
+    },
+    {
       version: '1.0.0',
       date: '2026-12-25',
       items: {
         'zh-TW': [
-          '商用里程碑（Phase 1）：四階授權方案、硬體綁定 Ed25519 授權、30 天 Pro 試用，以及 Powered by BSeq™ CPU 多尺度前處理。',
+          '商用里程碑（Phase 1）：四階授權方案、硬體綁定 Ed25519 授權、30 天 Pro 試用，以及 Powered by BSeq™ 高解析前處理。',
           '商用里程碑（Phase 2）：工廠驗收基準套件（kensaeye-bench + Web UI）、全系統備份還原，以及 24/7 相機看門狗健康監看。',
           '商用里程碑（Phase 3）：一鍵支援診斷包、Fail-Safe NG、每日／批號良率分析，以及首次 5 分鐘上手精靈。',
           '商用里程碑（Phase 4）：工廠角色權限、ISO 稽核軌跡、連續 NG 停線警報，以及 A4 批號檢驗成績書。',
@@ -139,7 +166,7 @@ export const downloadCopy = {
           'Windows 安裝程式、免安裝包與 Linux .deb 將於套件簽署後公布下載網址與 SHA-256。',
         ],
         ja: [
-          '商用マイルストーン（Phase 1）：4 グレード、ハードウェア紐付け Ed25519 ライセンス、30 日 Pro 試用、Powered by BSeq™ の CPU マルチスケール前処理。',
+          '商用マイルストーン（Phase 1）：4 グレード、ハードウェア紐付け Ed25519 ライセンス、30 日 Pro 試用、Powered by BSeq™ の高解像前処理。',
           '商用マイルストーン（Phase 2）：工場受入ベンチマーク（kensaeye-bench + Web UI）、システム全体バックアップ／復元、24/7 カメラ・ウォッチドッグ。',
           '商用マイルストーン（Phase 3）：ワンクリック・サポート診断バンドル、Fail-Safe NG、日次／ロット歩留まり分析、初回 5 分オンボーディング。',
           '商用マイルストーン（Phase 4）：工場の役割権限、ISO 監査証跡、連続 NG 停止アラーム、A4 ロット検査成績書。',
@@ -149,7 +176,7 @@ export const downloadCopy = {
           'Windows インストーラ、ポータブル、Linux .deb は、パッケージ署名後に URL と SHA-256 を公開します。',
         ],
         en: [
-          'Commercial milestone (Phase 1): four license-bound editions, hardware-bound Ed25519 licensing, 30-day Pro trial, and Powered by BSeq™ CPU multi-scale pre-processing.',
+          'Commercial milestone (Phase 1): four license-bound editions, hardware-bound Ed25519 licensing, 30-day Pro trial, and Powered by BSeq™ high-resolution pre-processing.',
           'Commercial milestone (Phase 2): factory acceptance benchmark suite (kensaeye-bench + Web UI), full-system backup and restore, and 24/7 camera watchdog health.',
           'Commercial milestone (Phase 3): one-click support diagnostics bundle, Fail-Safe NG, daily/lot yield analytics, and the first-run 5-minute onboarding wizard.',
           'Commercial milestone (Phase 4): factory RBAC, ISO audit trail, consecutive-NG alerts, and the A4 lot certificate of inspection.',

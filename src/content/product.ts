@@ -13,9 +13,9 @@ export const productCopy = {
   } satisfies Localized,
   subtitle: {
     'zh-TW':
-      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯、SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20 分析、異常熱力圖疊加，並提供商用 Pilot SOP 與 FAT／SAT 交付。',
-    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票に加え、複数ステーション／複数カメラの同期検査、NG 欠陥分類と Pareto 80/20 分析、異常ヒートマップ重ね表示、商用 Pilot SOP と FAT／SAT 納入まで備えています。',
-    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC process-drift early warning, recipe versioning with one-click rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20 analytics, anomaly heatmap overlay, and commercial Pilot SOP / FAT-SAT delivery.',
+      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。KensaEye Engine v2.3 以 OpenVINO 雙分支架構在 CPU 上檢查：全域表面缺陷與位置感知結構缺陷。公開 MVTec AD 參考基準（每類 30 張良品、Intel Core Ultra 9 185H、僅 CPU）顯示，品種學習約 6.7–8.8 秒，高解析影像 P50 約 80–116 ms。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯、SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20 分析、異常熱力圖疊加，並提供商用 Pilot SOP 與 FAT／SAT 交付。',
+    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。KensaEye Engine v2.3 は OpenVINO のデュアルブランチ構成で、大域的な表面欠陥と位置を考慮した構造欠陥を CPU 上で検査します。公開 MVTec AD 参照ベンチマーク（カテゴリあたり良品 30 枚、Intel Core Ultra 9 185H、CPU のみ）では、品種学習は約 6.7–8.8 秒、高解像度画像の P50 は約 80–116 ms です。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票に加え、複数ステーション／複数カメラの同期検査、NG 欠陥分類と Pareto 80/20 分析、異常ヒートマップ重ね表示、商用 Pilot SOP と FAT／SAT 納入まで備えています。',
+    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. KensaEye Engine v2.3 uses an OpenVINO dual-branch architecture on CPU: global surface defects plus position-aware structural defects. Public MVTec AD reference benchmarks (30 OK training samples per category, Intel Core Ultra 9 185H, CPU-only) show recipe learning in about 6.7–8.8 seconds and P50 inference of about 80–116 ms on high-resolution images. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC process-drift early warning, recipe versioning with one-click rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20 analytics, anomaly heatmap overlay, and commercial Pilot SOP / FAT-SAT delivery.',
   } satisfies Localized,
   ctaDocs: { 'zh-TW': '閱讀快速上手', ja: 'クイックスタート', en: 'Read the quickstart' },
   ctaDl: { 'zh-TW': '前往下載', ja: 'ダウンロードへ', en: 'Go to downloads' },
@@ -27,9 +27,9 @@ export const productCopy = {
   } satisfies Localized,
   bseqLine: {
     'zh-TW':
-      'Powered by BSeq™：精確變異、零振鈴的多尺度 CPU 前處理，在無需昂貴 GPU 的前提下保留銳利微瑕邊緣。',
-    ja: 'Powered by BSeq™：正確な分散とリンギングなしのマルチスケール CPU 前処理で、高価な GPU なしに微細欠陥のエッジを鮮明に保持します。',
-    en: 'Powered by BSeq™: exact-variance, zero-ringing multi-scale CPU pre-processing that preserves sharp micro-defect edges without an expensive GPU.',
+      'Powered by BSeq™：在高解析度縮小過程中保留細微表面細節，讓缺陷檢測更銳利，且無需獨立顯示卡。',
+    ja: 'Powered by BSeq™：高解像度の縮小処理でも微細な表面ディテールを残し、専用 GPU なしで欠陥検出をより鮮明にします。',
+    en: 'Powered by BSeq™: preserves fine micro-surface details during high-resolution downscaling for sharper defect detection without needing a discrete GPU.',
   } satisfies Localized,
   advantagesTitle: {
     'zh-TW': '為什麼選擇 KensaEye',
@@ -66,15 +66,15 @@ export const productCopy = {
   factory: [
     {
       title: {
-        'zh-TW': 'Powered by BSeq™ CPU 精密前處理',
-        ja: 'Powered by BSeq™ CPU 精密前処理',
-        en: 'Powered by BSeq™ CPU pre-processing',
+        'zh-TW': 'Powered by BSeq™ 高解析前處理',
+        ja: 'Powered by BSeq™ 高解像前処理',
+        en: 'Powered by BSeq™ high-resolution pre-processing',
       },
       body: {
         'zh-TW':
-          'BSeq™ 在 CPU 上執行精確變異、零振鈴的多尺度前處理，保留刮傷、缺角與細微髒污的銳利邊緣。產線工控機不必加裝昂貴獨立 GPU。',
-        ja: 'BSeq™ は CPU 上で正確な分散・リンギングなしのマルチスケール前処理を行い、キズ、欠け、微細な汚れのエッジを鮮明に保ちます。ライン PC に高価な専用 GPU は不要です。',
-        en: 'BSeq™ runs exact-variance, zero-ringing multi-scale pre-processing on CPU so scratches, chips, and fine contamination keep sharp edges. Line PCs do not need an expensive discrete GPU.',
+          'Powered by BSeq™ 在高解析度縮小過程中保留細微表面細節，讓刮傷、缺角與細微髒污更容易被檢出。產線工控機不必加裝獨立顯示卡。',
+        ja: 'Powered by BSeq™ は高解像度の縮小処理でも微細な表面ディテールを残し、キズ、欠け、微細な汚れを検出しやすくします。ライン PC に専用 GPU は不要です。',
+        en: 'Powered by BSeq™ preserves fine micro-surface details during high-resolution downscaling so scratches, chips, and fine contamination stay easier to detect. Line PCs do not need a discrete GPU.',
       },
     },
     {
@@ -301,19 +301,19 @@ export const productCopy = {
   ],
   stats: [
     {
-      value: { 'zh-TW': '10–50 ms', ja: '10–50 ms', en: '10–50 ms' },
+      value: { 'zh-TW': '80–116 ms', ja: '80–116 ms', en: '80–116 ms' },
       label: {
-        'zh-TW': 'CPU 推論（OpenVINO）',
-        ja: 'CPU 推論（OpenVINO）',
-        en: 'CPU inference (OpenVINO)',
+        'zh-TW': 'CPU P50（MVTec AD 參考）',
+        ja: 'CPU P50（MVTec AD 参照）',
+        en: 'CPU P50 (MVTec AD reference)',
       },
     },
     {
-      value: { 'zh-TW': '10 張良品', ja: '良品 10 枚', en: '10 OK images' },
+      value: { 'zh-TW': '6.7–8.8 秒', ja: '6.7–8.8 秒', en: '6.7–8.8 s' },
       label: {
-        'zh-TW': '約 30 秒建立品種',
-        ja: '約 30 秒で品種作成',
-        en: 'Recipe ready in ~30s',
+        'zh-TW': '僅良品學習（標準 CPU）',
+        ja: '良品のみ学習（標準 CPU）',
+        en: 'OK-only learning on standard CPU',
       },
     },
     {
@@ -336,41 +336,41 @@ export const productCopy = {
   advantages: [
     {
       title: {
-        'zh-TW': '純 Go + OpenVINO，CPU 即可高速檢查',
-        ja: '純 Go + OpenVINO、CPU だけで高速検査',
-        en: 'Pure Go + OpenVINO, high-speed CPU inspection',
+        'zh-TW': 'Engine v2.3：OpenVINO CPU 雙分支檢查',
+        ja: 'Engine v2.3：OpenVINO CPU デュアルブランチ検査',
+        en: 'Engine v2.3: OpenVINO dual-branch CPU inspection',
       },
       body: {
         'zh-TW':
-          '核心以純 Go 與 Intel OpenVINO 在 CPU 上推論，典型判定約 10–50 ms。無需 NVIDIA 獨立顯卡，工控機更省電、更耐現場長時間運轉。',
-        ja: 'コアは純 Go と Intel OpenVINO による CPU 推論で、典型判定は約 10–50 ms。NVIDIA 専用 GPU は不要で、産業用 PC の消費電力と発熱を抑えられます。',
-        en: 'The core runs pure Go with Intel OpenVINO on CPU, typically 10–50 ms per judgment. No NVIDIA discrete GPU is required, which keeps industrial PCs cooler and simpler to maintain.',
+          'KensaEye Engine v2.3 在 OpenVINO CPU 上同時做全域表面缺陷與位置感知結構缺陷檢查。公開 MVTec AD 參考基準顯示，高解析影像（700×700 至 1024×1024）P50 約 80–116 ms，比 Engine v1 快 9–12 倍。無需 NVIDIA 獨立顯卡。',
+        ja: 'KensaEye Engine v2.3 は OpenVINO の CPU 上で、大域的な表面欠陥と位置を考慮した構造欠陥を同時に検査します。公開 MVTec AD 参照ベンチマークでは、高解像度画像（700×700〜1024×1024）の P50 は約 80–116 ms で、Engine v1 より 9–12 倍高速です。NVIDIA 専用 GPU は不要です。',
+        en: 'KensaEye Engine v2.3 inspects global surface defects and position-aware structural defects together on OpenVINO CPU. Public MVTec AD reference benchmarks show P50 of about 80–116 ms on high-resolution images (700×700 to 1024×1024), 9–12× faster than Engine v1. No NVIDIA discrete GPU is required.',
       },
     },
     {
       title: {
-        'zh-TW': 'Powered by BSeq™ 多尺度前處理',
-        ja: 'Powered by BSeq™ マルチスケール前処理',
-        en: 'Powered by BSeq™ multi-scale pre-processing',
+        'zh-TW': 'Powered by BSeq™ 高解析前處理',
+        ja: 'Powered by BSeq™ 高解像前処理',
+        en: 'Powered by BSeq™ high-resolution pre-processing',
       },
       body: {
         'zh-TW':
-          'BSeq™ 提供精確變異、零振鈴的多尺度 CPU 前處理，讓刮傷、缺角與細微髒污在無需昂貴 GPU 的管線中仍保有清楚輪廓，利於後續異常熱力圖定位。',
-        ja: 'BSeq™ は正確な分散とリンギングのないマルチスケール CPU 前処理により、高価な GPU なしでもキズ・欠け・微細な汚れの輪郭を鮮明に保ち、異常ヒートマップの位置特定を助けます。',
-        en: 'BSeq™ applies exact-variance, zero-ringing multi-scale CPU pre-processing so scratches, chips, and fine contamination keep a clear outline without an expensive GPU, aiding heatmap localization.',
+          'Powered by BSeq™ 在高解析度縮小過程中保留細微表面細節，讓刮傷、缺角與細微髒污更容易被檢出，並利於後續異常熱力圖定位。無需獨立顯示卡。',
+        ja: 'Powered by BSeq™ は高解像度の縮小処理でも微細な表面ディテールを残し、キズ・欠け・微細な汚れを検出しやすくし、異常ヒートマップの位置特定も助けます。専用 GPU は不要です。',
+        en: 'Powered by BSeq™ preserves fine micro-surface details during high-resolution downscaling so scratches, chips, and fine contamination stay easier to detect and easier to locate on the anomaly heatmap. No discrete GPU is required.',
       },
     },
     {
       title: {
-        'zh-TW': '10 張良品、約 30 秒開始檢查',
-        ja: '良品 10 枚、約 30 秒で検査開始',
-        en: '10 OK images, inspecting in about 30 seconds',
+        'zh-TW': '僅良品學習，約 7 秒完成品種',
+        ja: '良品のみ学習、約 7 秒で品種完成',
+        en: 'OK-only learning, recipe ready in about 7 seconds',
       },
       body: {
         'zh-TW':
-          '只需拍攝良品。建議 8–15 張並微移工件，系統以標準 9 倍自動擴增模擬輕微位移與光線變化，現場人員不必準備大量不良品資料集。',
-        ja: '撮影するのは良品だけで十分です。8〜15 枚を数 mm ずつずらして撮り、標準の 9 倍自動水増しでわずかな位置ずれと明るさ変化を学習します。大量の NG データセットは不要です。',
-        en: 'Capture OK parts only. Eight to fifteen shots with a few millimetres of shift are typical; standard 9× augmentation covers small pose and lighting changes, so you do not need a large NG dataset to start.',
+          '只需拍攝良品。建議 8–15 張並微移工件。公開 MVTec AD 參考基準（每類 30 張良品）顯示，標準 CPU 上品種學習約 6.7–8.8 秒，比 Engine v1 快 60–150 倍。現場不必準備大量不良品資料集。',
+        ja: '撮影するのは良品だけで十分です。8〜15 枚を数 mm ずつずらして撮ります。公開 MVTec AD 参照ベンチマーク（カテゴリあたり良品 30 枚）では、標準 CPU 上の品種学習は約 6.7–8.8 秒で、Engine v1 より 60–150 倍高速です。大量の NG データセットは不要です。',
+        en: 'Capture OK parts only. Eight to fifteen shots with a few millimetres of shift are typical. Public MVTec AD reference benchmarks (30 OK training samples per category) show recipe learning in about 6.7–8.8 seconds on a standard CPU, 60–150× faster than Engine v1. You do not need a large NG dataset to start.',
       },
     },
     {
@@ -436,21 +436,129 @@ export const productCopy = {
       n: '03',
       title: { 'zh-TW': '一鍵學習', ja: 'ワンクリック学習', en: 'One-click train' },
       body: {
-        'zh-TW': '保留標準 9 倍擴增，約 2–5 秒完成直覺式 AI 學習。',
-        ja: '標準の 9 倍水増しのまま、約 2〜5 秒で直感 AI 学習が完了します。',
-        en: 'Keep standard 9× augmentation; intuitive AI training finishes in about 2–5 seconds.',
+        'zh-TW': '保留標準 9 倍擴增。公開參考基準顯示，標準 CPU 上僅良品學習約 6.7–8.8 秒。',
+        ja: '標準の 9 倍水増しのまま学習します。公開参照ベンチマークでは、標準 CPU 上の良品のみ学習は約 6.7–8.8 秒です。',
+        en: 'Keep standard 9× augmentation. Public reference benchmarks show OK-only learning in about 6.7–8.8 seconds on a standard CPU.',
       },
     },
     {
       n: '04',
       title: { 'zh-TW': '調整嚴格度', ja: '厳格度を調整', en: 'Tune strictness' },
       body: {
-        'zh-TW': '以滑桿在誤報與漏檢之間取捨，儲存後即可上線。',
-        ja: 'スライダーで過検出と見逃しのバランスを取り、保存して運用開始します。',
-        en: 'Use the slider to balance false calls and misses, then save and go live.',
+        'zh-TW': '以 kensaeye-bench 依產品選定嚴格度：高對比缺陷可用預設 50；細微結構或旋轉金屬件可評估 70–80。確認後儲存上線。',
+        ja: 'kensaeye-bench で品種ごとの厳格度を選びます。高コントラスト欠陥は初期値 50、微細な構造や回転する金属部品は 70–80 を検討します。確認後に保存して運用開始します。',
+        en: 'Use kensaeye-bench to pick per-product strictness: default 50 for high-contrast defects, and 70–80 for fine structural or rotated metal parts. Save and go live after confirmation.',
       },
     },
   ],
+  engineTitle: {
+    'zh-TW': 'KensaEye Engine v2.3',
+    ja: 'KensaEye Engine v2.3',
+    en: 'KensaEye Engine v2.3',
+  } satisfies Localized,
+  engineLead: {
+    'zh-TW':
+      'Engine v2.3 以 OpenVINO 雙分支架構在 CPU 上檢查：一側看全域表面缺陷，一側看位置感知的結構缺陷。高解析影像由 Powered by BSeq™ 直接前處理，無需獨立顯示卡。',
+    ja: 'Engine v2.3 は OpenVINO のデュアルブランチ構成で CPU 検査します。一方は大域的な表面欠陥、もう一方は位置を考慮した構造欠陥です。高解像度画像は Powered by BSeq™ で直接前処理し、専用 GPU は不要です。',
+    en: 'Engine v2.3 inspects on OpenVINO CPU with a dual-branch architecture: one branch for global surface defects, and one for position-aware structural defects. High-resolution images are pre-processed directly with Powered by BSeq™, without a discrete GPU.',
+  } satisfies Localized,
+  enginePoints: [
+    {
+      title: {
+        'zh-TW': '雙分支異常檢查',
+        ja: 'デュアルブランチ異常検査',
+        en: 'Dual-branch anomaly inspection',
+      },
+      body: {
+        'zh-TW':
+          '全域表面分支抓刮傷、髒污與大面積外觀異常；位置感知結構分支抓缺件、錯位與細微結構缺陷。兩路結果合成為現場 OK／NG。',
+        ja: '大域表面ブランチはキズ、汚れ、広い外観異常を捉え、位置考慮の構造ブランチは欠品、ずれ、微細な構造欠陥を捉えます。両結果を現場の OK／NG へ合成します。',
+        en: 'The global surface branch catches scratches, dirt, and large appearance anomalies. The position-aware structural branch catches missing features, misalignment, and fine structural defects. Both results combine into the shop-floor OK / NG verdict.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': 'OpenVINO CPU，無需獨立 GPU',
+        ja: 'OpenVINO CPU、専用 GPU 不要',
+        en: 'OpenVINO on CPU, no discrete GPU',
+      },
+      body: {
+        'zh-TW':
+          '推論走 Intel OpenVINO，可在現代 x64／Intel Core Ultra CPU 上完成。公開參考基準使用 Intel Core Ultra 9 185H、僅 CPU。',
+        ja: '推論は Intel OpenVINO で、現行の x64／Intel Core Ultra CPU 上で完結します。公開参照ベンチマークは Intel Core Ultra 9 185H の CPU のみです。',
+        en: 'Inference runs on Intel OpenVINO and completes on modern x64 / Intel Core Ultra CPUs. The public reference benchmarks used an Intel Core Ultra 9 185H, CPU-only.',
+      },
+    },
+  ],
+  benchTitle: {
+    'zh-TW': 'Engine v2.3 已驗證 CPU 基準',
+    ja: 'Engine v2.3 検証済み CPU ベンチマーク',
+    en: 'Engine v2.3 verified CPU benchmark',
+  } satisfies Localized,
+  benchLead: {
+    'zh-TW':
+      '以下為公開 MVTec AD 工業資料集參考基準，不是客戶產線保證值。測試條件：Engine v2.3（b115b07）、CIC_NB、Intel Core Ultra 9 185H、僅 CPU、OpenVINO、Powered by BSeq™、每類 30 張良品訓練。',
+    ja: '以下は公開 MVTec AD 産業データセットの参照ベンチマークであり、顧客ラインの保証値ではありません。条件：Engine v2.3（b115b07）、CIC_NB、Intel Core Ultra 9 185H、CPU のみ、OpenVINO、Powered by BSeq™、カテゴリあたり良品 30 枚で学習。',
+    en: 'These are public MVTec AD industrial dataset reference benchmarks, not a guarantee for a customer line. Conditions: Engine v2.3 (b115b07), CIC_NB, Intel Core Ultra 9 185H, CPU-only, OpenVINO, Powered by BSeq™, 30 OK training samples per category.',
+  } satisfies Localized,
+  benchProgress: {
+    'zh-TW': '相對 Engine v1：推論快 9–12 倍，學習快 60–150 倍。',
+    ja: 'Engine v1 比：推論は 9–12 倍、学習は 60–150 倍高速。',
+    en: 'Versus Engine v1: 9–12× faster inference and 60–150× faster learning.',
+  } satisfies Localized,
+  benchHeaders: {
+    dataset: { 'zh-TW': '資料集', ja: 'データセット', en: 'Dataset' },
+    resolution: { 'zh-TW': '解析度', ja: '解像度', en: 'Resolution' },
+    accuracy: { 'zh-TW': '準確率／漏檢', ja: '精度／見逃し', en: 'Accuracy / miss rate' },
+    p50: { 'zh-TW': 'P50', ja: 'P50', en: 'P50' },
+    train: { 'zh-TW': '學習時間', ja: '学習時間', en: 'Train time' },
+  },
+  benchRows: [
+    {
+      dataset: 'bottle',
+      resolution: '900×900',
+      accuracy: {
+        'zh-TW': '預設嚴格度 50：98.0%（漏檢 0%，誤殺 5%）',
+        ja: '初期厳格度 50：98.0%（見逃し 0%、過検出 5%）',
+        en: 'Default strictness 50: 98.0% (0% miss, 5% false reject)',
+      },
+      p50: '116 ms',
+      train: { 'zh-TW': '8.8 秒', ja: '8.8 秒', en: '8.8 s' },
+    },
+    {
+      dataset: 'transistor',
+      resolution: '1024×1024',
+      accuracy: {
+        'zh-TW': '預設 50：77.1%；校正嚴格度 80：89.6%（漏檢 3.6%）',
+        ja: '初期値 50：77.1%；校正厳格度 80：89.6%（見逃し 3.6%）',
+        en: 'Default 50: 77.1%; calibrated strictness 80: 89.6% (3.6% miss)',
+      },
+      p50: '106 ms',
+      train: { 'zh-TW': '6.7 秒', ja: '6.7 秒', en: '6.7 s' },
+    },
+    {
+      dataset: 'metal_nut',
+      resolution: '700×700',
+      accuracy: {
+        'zh-TW': '預設 50：78.0%；校正嚴格度 70：84.0%（漏檢 10.0%）',
+        ja: '初期値 50：78.0%；校正厳格度 70：84.0%（見逃し 10.0%）',
+        en: 'Default 50: 78.0%; calibrated strictness 70: 84.0% (10.0% miss)',
+      },
+      p50: '80 ms',
+      train: { 'zh-TW': '7.1 秒', ja: '7.1 秒', en: '7.1 s' },
+    },
+  ],
+  benchScrollHint: {
+    'zh-TW': '左右滑動可查看完整基準表。',
+    ja: '表は左右にスクロールして全体を確認できます。',
+    en: 'Swipe sideways to see the full benchmark table.',
+  } satisfies Localized,
+  benchNote: {
+    'zh-TW':
+      '實際量產準確率取決於打光、光學與各產品嚴格度校正。請用內建 kensaeye-bench 驗收工具，依客戶允收標準選定每產品嚴格度後再上線。',
+    ja: '実際の量産精度は照明、光学、品種ごとの厳格度校正に依存します。内蔵の kensaeye-bench 受入ツールで、顧客の受入基準に合わせて品種ごとの厳格度を決めてから本番運用してください。',
+    en: 'Actual production accuracy depends on lighting, optics, and per-product strictness calibration. Use the built-in kensaeye-bench acceptance tool to pick per-product strictness against the customer acceptance criteria before go-live.',
+  } satisfies Localized,
   tableHeaders: {
     feature: { 'zh-TW': '功能', ja: '機能', en: 'Capability' },
     standard: { 'zh-TW': 'KensaEye', ja: 'KensaEye', en: 'KensaEye' },

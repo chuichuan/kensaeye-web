@@ -51,6 +51,54 @@ export function ProductPage() {
       </section>
 
       <section className="section">
+        <h2>{t(productCopy.engineTitle)}</h2>
+        <p className="section-lead">{t(productCopy.engineLead)}</p>
+        <div className="grid-2">
+          {productCopy.enginePoints.map((item) => (
+            <article className="card" key={t(item.title)}>
+              <h3>{t(item.title)}</h3>
+              <p>{t(item.body)}</p>
+            </article>
+          ))}
+        </div>
+        <article className="card bench-card">
+          <h3>{t(productCopy.benchTitle)}</h3>
+          <p>{t(productCopy.benchLead)}</p>
+          <p>
+            <strong>{t(productCopy.benchProgress)}</strong>
+          </p>
+          <p className="muted bench-scroll-hint">{t(productCopy.benchScrollHint)}</p>
+          <div className="table-wrap">
+            <table className="bench-table">
+              <thead>
+                <tr>
+                  <th>{t(productCopy.benchHeaders.dataset)}</th>
+                  <th>{t(productCopy.benchHeaders.resolution)}</th>
+                  <th>{t(productCopy.benchHeaders.accuracy)}</th>
+                  <th>{t(productCopy.benchHeaders.p50)}</th>
+                  <th>{t(productCopy.benchHeaders.train)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {productCopy.benchRows.map((row) => (
+                  <tr key={row.dataset}>
+                    <td>
+                      <code>{row.dataset}</code>
+                    </td>
+                    <td>{row.resolution}</td>
+                    <td>{t(row.accuracy)}</td>
+                    <td>{row.p50}</td>
+                    <td>{t(row.train)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note">{t(productCopy.benchNote)}</p>
+        </article>
+      </section>
+
+      <section className="section">
         <h2>{t(productCopy.advantagesTitle)}</h2>
         <div className="grid-3">
           {productCopy.advantages.map((item) => (
