@@ -19,9 +19,9 @@ export const docsIntro = {
   title: { 'zh-TW': '操作文件與快速上手', ja: '操作ドキュメントとクイックスタート', en: 'Manual and quickstart' },
   lead: {
     'zh-TW':
-      '本文件依現場操作流程整理，涵蓋首次上手精靈、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯，以及 SPC 漂移預警、品種版本回滾與三班交接報告。內容提供繁中、日文與英文。',
-    ja: '現場手順に沿って整理し、初回オンボーディング、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡に加え、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎまで扱います。繁体中文・日本語・英語に対応します。',
-    en: 'This guide follows the operator workflow and now covers the first-run wizard, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, plus SPC drift early warning, recipe rollback, and 3-shift handover reports. Content is available in Traditional Chinese, Japanese, and English.',
+      '本文件依現場操作流程整理，涵蓋首次上手精靈、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20、異常熱力圖疊加、Pilot SOP 與 FAT／SAT 交付。內容提供繁中、日文與英文。',
+    ja: '現場手順に沿って整理し、初回オンボーディング、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション／複数カメラ同期検査、NG 欠陥分類と Pareto 80/20、異常ヒートマップ重ね表示、Pilot SOP と FAT／SAT 納入まで扱います。繁体中文・日本語・英語に対応します。',
+    en: 'This guide follows the operator workflow and now covers the first-run wizard, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC drift early warning, recipe rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20, anomaly heatmap overlay, and Pilot SOP / FAT-SAT delivery. Content is available in Traditional Chinese, Japanese, and English.',
   },
 }
 
@@ -86,14 +86,14 @@ export const docSections: DocSection[] = [
     id: 'inspect',
     title: { 'zh-TW': '分頁一：開始檢查', ja: 'タブ1：検査実行', en: 'Tab 1: Inspect' },
     summary: {
-      'zh-TW': '單次／連續檢查、OK/NG、熱力圖、USB HID 條碼與序號。',
-      ja: '単発／連続検査、OK/NG、ヒートマップ、USB HID バーコードとシリアル。',
-      en: 'Single/continuous inspect, OK/NG, heatmap, USB HID barcode and serial.',
+      'zh-TW': '單次／連續檢查、OK/NG、可開關熱力圖與透明度、多工位合成判定、USB HID 條碼與序號。',
+      ja: '単発／連続検査、OK/NG、切替可能なヒートマップと透明度、複数ステーション合成判定、USB HID バーコードとシリアル。',
+      en: 'Single/continuous inspect, OK/NG, toggleable heatmap and opacity, combined multi-station verdict, USB HID barcode and serial.',
     },
     tags: {
-      'zh-TW': ['檢查', 'OK', 'NG', '熱力圖', '條碼', '序號'],
-      ja: ['検査', 'OK', 'NG', 'ヒートマップ', 'バーコード', 'シリアル'],
-      en: ['inspect', 'OK', 'NG', 'heatmap', 'barcode', 'serial'],
+      'zh-TW': ['檢查', 'OK', 'NG', '熱力圖', '多工位', '條碼', '序號'],
+      ja: ['検査', 'OK', 'NG', 'ヒートマップ', '複数ステーション', 'バーコード', 'シリアル'],
+      en: ['inspect', 'OK', 'NG', 'heatmap', 'multi-station', 'barcode', 'serial'],
     },
     blocks: [
       {
@@ -102,23 +102,26 @@ export const docSections: DocSection[] = [
           'zh-TW': [
             '單次檢查：按綠色「執行檢查」，或按鍵盤空白鍵 Space。',
             '連續檢查：按「開始連續檢查」，系統持續判定並播放 OK / NG 提示音。',
-            '綠色大字 OK 代表良品；紅色大字 NG 代表不良。紅色熱力圖標示刮傷、缺件、燒焦或髒污位置。',
+            '綠色大字 OK 代表良品；紅色大字 NG 代表不良。異常熱力圖可開關，並以透明度滑桿調整疊加強度，標示刮傷、缺件、燒焦或髒污位置。',
             '若授權包含自動對位，工件歪斜約 ±15° 或位置偏移時，系統會先轉正再檢查。',
             '檢查頁可接收 USB HID 條碼槍。掃描或輸入批號、序號或工單後按 Enter 即可記錄；可選擇「掃描後自動檢查」。具對應授權時亦可依工單條碼切換品種。',
+            '啟用多工位時，同一工件會同步檢查各站畫面。任一工位 NG 或 Fail-Safe，工件即判定為 NG／FAIL-SAFE。',
           ],
           ja: [
             '単発検査：緑の「検査実行」、またはキーボードの Space。',
             '連続検査：「連続検査開始」で自動判定し、OK / NG 音を出力します。',
-            '緑の大きな OK は良品、赤の大きな NG は不良です。赤色ヒートマップがキズ、欠品、焼け、汚れの位置を示します。',
+            '緑の大きな OK は良品、赤の大きな NG は不良です。異常ヒートマップは切り替えでき、透明度スライダーで重ね具合を調整してキズ、欠品、焼け、汚れの位置を示します。',
             '自動位置補正がライセンスに含まれる場合、約 ±15° の傾きや位置ずれを補正してから検査します。',
             '検査画面は USB HID バーコードスキャナに対応します。ロット、シリアル、作業指示を読み取るか入力して Enter すると記録します。「スキャン後に自動検査」も選べます。対応ライセンスでは作業バーコードで品種切替もできます。',
+            '複数ステーションを有効にすると、同一ワークの各ステーション画面を同期検査します。いずれかが NG または Fail-Safe なら、ワークは NG／FAIL-SAFE と判定されます。',
           ],
           en: [
             'Single shot: press the green Inspect button or the Space bar.',
             'Continuous: Start continuous inspection to judge repeatedly and play OK / NG tones.',
-            'Large green OK means accept; large red NG means reject. The red heatmap marks scratches, missing parts, burns, or dirt.',
+            'Large green OK means accept; large red NG means reject. The anomaly heatmap can be toggled, and an opacity slider adjusts overlay strength while marking scratches, missing parts, burns, or dirt.',
             'When alignment is licensed, parts skewed about ±15° or shifted in position are rectified before inspection.',
             'The Inspect page accepts a USB HID barcode scanner. Scan or type a lot, serial, or work order and press Enter to record it; optional Scan & Auto-Inspect is available. Licensed editions can also switch recipes from a work-order barcode.',
+            'When multi-station inspection is enabled, each station view of the same workpiece is inspected in sync. If any station is NG or Fail-Safe, the workpiece is judged NG / FAIL-SAFE.',
           ],
         },
       },
@@ -234,14 +237,14 @@ export const docSections: DocSection[] = [
       en: 'Tab 3: History and reports',
     },
     summary: {
-      'zh-TW': '依批號／序號／工單篩選、一鍵補學、CSV、PDF 成績書與三班交接。',
-      ja: 'ロット／シリアル／作業指示での絞り込み、ワンクリック補習、CSV、PDF 成績書、3 交代引き継ぎ。',
-      en: 'Lot / serial / work-order filters, one-click re-learn, CSV, PDF reports, and 3-shift handover.',
+      'zh-TW': '依批號／序號／工單篩選、熱力圖回看、缺陷分類、Pareto、一鍵補學、CSV、PDF 成績書與三班交接。',
+      ja: 'ロット／シリアル／作業指示での絞り込み、ヒートマップ再確認、欠陥分類、Pareto、ワンクリック補習、CSV、PDF 成績書、3 交代引き継ぎ。',
+      en: 'Lot / serial / work-order filters, heatmap review, defect classification, Pareto, one-click re-learn, CSV, PDF reports, and 3-shift handover.',
     },
     tags: {
-      'zh-TW': ['紀錄', '補學', 'CSV', 'PDF', '序號', '工單', '交接'],
-      ja: ['履歴', '補習', 'CSV', 'PDF', 'シリアル', '作業指示', '引き継ぎ'],
-      en: ['history', 'relearn', 'CSV', 'PDF', 'serial', 'work order', 'handover'],
+      'zh-TW': ['紀錄', '補學', 'CSV', 'PDF', '序號', '工單', '交接', 'Pareto', '熱力圖'],
+      ja: ['履歴', '補習', 'CSV', 'PDF', 'シリアル', '作業指示', '引き継ぎ', 'Pareto', 'ヒートマップ'],
+      en: ['history', 'relearn', 'CSV', 'PDF', 'serial', 'work order', 'handover', 'Pareto', 'heatmap'],
     },
     blocks: [
       {
@@ -251,22 +254,25 @@ export const docSections: DocSection[] = [
             '可用品種、只看 NG、批號、序號或工單快速篩選。',
             '誤判修正：點選該筆紀錄，選擇正確標籤（例如將誤判 NG 的良品改為 OK），再按「加入這張照片並立刻重新學習」。',
             '匯出 CSV 內建 UTF-8 BOM，並帶出批號、序號與工單欄，以中文或日文 Excel 開啟不易亂碼。',
-            '出貨檢驗成績書可產生含 NG 實拍照、條碼／序號與「檢驗／覆核／承認」蓋章欄的 A4 報告，以瀏覽器列印成 PDF。',
-            '三班交接報告可依早班／中班／晚班彙整當班件數、良率、主要 NG、停線與 SPC 事件，並列印 A4 交接單或匯出 UTF-8 BOM CSV。',
+            '出貨檢驗成績書可產生含 NG 實拍照、缺陷分類、Pareto 前段原因、條碼／序號與「檢驗／覆核／承認」蓋章欄的 A4 報告，以瀏覽器列印成 PDF。',
+            '三班交接報告可依早班／中班／晚班彙整當班件數、良率、主要 NG、Pareto 前段缺陷、停線與 SPC 事件，並列印 A4 交接單或匯出 UTF-8 BOM CSV。',
+            '檢查紀錄畫面同樣可開關異常熱力圖並調整透明度，方便覆核缺陷位置。',
           ],
           ja: [
             '品種、NG のみ、ロット、シリアル、作業指示で絞り込めます。',
             '誤判定の修正：該当行を開き、正しいラベル（誤って NG になった良品なら OK）を選び、「この画像を再学習に追加して更新」を押します。',
             'CSV は UTF-8 BOM 付きで、ロット、シリアル、作業指示の列を含み、中国語／日本語 Excel でも文字化けしにくい形式です。',
-            '出荷検査成績書は NG 実写、バーコード／シリアル、検印欄（検査／照査／承認）付き A4 帳票を生成し、ブラウザ印刷で PDF 化できます。',
-            '3 交代の引き継ぎ帳票は朝番／中番／夜番ごとに件数、歩留まり、主な NG、停止と SPC イベントをまとめ、A4 票の印刷または UTF-8 BOM CSV の書き出しができます。',
+            '出荷検査成績書は NG 実写、欠陥分類、Pareto 上位原因、バーコード／シリアル、検印欄（検査／照査／承認）付き A4 帳票を生成し、ブラウザ印刷で PDF 化できます。',
+            '3 交代の引き継ぎ帳票は朝番／中番／夜番ごとに件数、歩留まり、主な NG、Pareto 上位欠陥、停止と SPC イベントをまとめ、A4 票の印刷または UTF-8 BOM CSV の書き出しができます。',
+            '検査履歴画面でも異常ヒートマップを切り替え、透明度を調整して欠陥位置を再確認できます。',
           ],
           en: [
             'Filter by recipe, NG only, lot, serial, or work order.',
             'To correct a miss: open the record, choose the true label (for example OK for a false NG), then add the image and re-learn immediately.',
             'CSV export includes a UTF-8 BOM plus lot, serial, and work-order columns so Chinese and Japanese Excel open it cleanly.',
-            'The shipping inspection report builds an A4 sheet with NG photos, barcode / serial values, and inspection / review / approval stamp fields; print to PDF from the browser.',
-            '3-shift handover reports summarize Morning / Swing / Night totals, yield, top NG causes, and stop-line plus SPC events, then print an A4 sheet or export a UTF-8 BOM CSV.',
+            'The shipping inspection report builds an A4 sheet with NG photos, defect classes, leading Pareto causes, barcode / serial values, and inspection / review / approval stamp fields; print to PDF from the browser.',
+            '3-shift handover reports summarize Morning / Swing / Night totals, yield, top NG causes, leading Pareto defects, and stop-line plus SPC events, then print an A4 sheet or export a UTF-8 BOM CSV.',
+            'History can also toggle the anomaly heatmap and adjust opacity so reviewers can re-check defect location.',
           ],
         },
       },
@@ -290,19 +296,19 @@ export const docSections: DocSection[] = [
         type: 'ul',
         items: {
           'zh-TW': [
-            '設定 USB / 工業相機來源、解析度與觸發方式。',
+            '設定 USB / 工業相機來源、解析度與觸發方式。多工位導入時，請依授權上限連接對應數量的相機或工位：標準版 1 站、KensaEye+／TEXT 最多 2 站、Pro 最多 4 站。',
             '產品方案（KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro）以授權金鑰解鎖，請在授權欄位輸入有效金鑰後啟用對應功能。',
             '可執行系統自我檢測，在不寫入正式檢查紀錄的前提下驗證示範流程、校正、備份與成績書。',
             '設定 LINE WORKS 等通知通道，以及產線輸出對應。KensaEye Pro 的 PLC / Modbus TCP、OPC-UA 與 MES 寫入設定僅限管理員；工程師可執行連線測試。',
           ],
           ja: [
-            'USB / 産業カメラの入力、解像度、トリガ方式を設定します。',
+            'USB / 産業カメラの入力、解像度、トリガ方式を設定します。複数ステーション導入では、ライセンス上限に合わせてカメラまたはステーション数を接続します：標準 1、KensaEye+／TEXT は最大 2、Pro は最大 4。',
             '製品グレード（KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro）はライセンスキーで解除します。有効なキーを入力して機能を有効化してください。',
             'システムセルフテストは、正式な検査履歴を汚さずにデモ、校正、バックアップ、成績書を確認できます。',
             'LINE WORKS などの通知と、ライン出力の対応を設定します。KensaEye Pro の PLC / Modbus TCP、OPC-UA、MES の書き込み設定は管理者のみで、エンジニアは接続試験を実行できます。',
           ],
           en: [
-            'Configure USB / industrial camera source, resolution, and trigger mode.',
+            'Configure USB / industrial camera source, resolution, and trigger mode. For multi-station rollout, connect cameras or stations up to the licensed limit: 1 on Standard, up to 2 on KensaEye+ / TEXT, and up to 4 on Pro.',
             'Editions (KensaEye / KensaEye+ / KensaEye TEXT / KensaEye Pro) unlock with a license key. Enter a valid key to enable the purchased features.',
             'Run the system self-test to exercise demo flows, calibration, backup, and reports without writing production history.',
             'Configure LINE WORKS or other notifications and line outputs. On KensaEye Pro, PLC / Modbus TCP, OPC-UA, and MES write settings are Admin-only; Engineers can run connection tests.',
@@ -546,19 +552,19 @@ export const docSections: DocSection[] = [
           'zh-TW': [
             '操作員：執行檢查、查看當班結果與必要的批號輸入。不可變更品種模型、授權或系統備份。',
             '工程師：建立與調整品種、嚴格度、驗收測試、相機與產線參數。可查看 SPC、標記 Verified Golden、執行一鍵回滾，以及 PLC / OPC-UA / MES 連線測試與模擬觸發，但不可寫入這些整合設定。',
-            '管理員：帳號與角色、授權、全系統備份還原、稽核匯出、支援包、品種一鍵回滾，以及 PLC / OPC-UA / MES 寫入設定。',
+            '管理員：帳號與角色、授權、全系統備份還原、稽核匯出、支援包、品種一鍵回滾、自訂缺陷標籤，以及 PLC / OPC-UA / MES 寫入設定。',
             'ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV，記錄誰在何時變更設定、品種、授權、工廠整合參數，或執行 recipe_rollback 等關鍵操作。',
           ],
           ja: [
             'オペレータ：検査実行、当番結果の確認、必要なロット入力。品種モデル、ライセンス、システムバックアップは変更できません。',
             'エンジニア：品種作成と調整、厳格度、受入試験、カメラとラインパラメータ。SPC の確認、Verified Golden の指定、ワンクリックロールバック、PLC / OPC-UA / MES の接続試験と模擬トリガは実行できますが、書き込み設定はできません。',
-            '管理者：アカウントと役割、ライセンス、システム全体のバックアップ／復元、監査書き出し、サポートバンドル、品種のワンクリックロールバック、および PLC / OPC-UA / MES の書き込み設定。',
+            '管理者：アカウントと役割、ライセンス、システム全体のバックアップ／復元、監査書き出し、サポートバンドル、品種のワンクリックロールバック、カスタム欠陥タグ、および PLC / OPC-UA / MES の書き込み設定。',
             'ISO 9001 / IATF 16949 運用では監査証跡 CSV を書き出し、誰がいつ設定・品種・ライセンス・工場連携パラメータを変更したか、recipe_rollback などの重要操作を実行したかを残せます。',
           ],
           en: [
             'Operator: run inspections, review the shift result, and enter required lot codes. Operators cannot change recipe models, licenses, or system backups.',
             'Engineer: create and tune recipes, strictness, acceptance tests, camera, and line parameters. Engineers can review SPC, tag a Verified Golden, run one-click rollback, and run PLC / OPC-UA / MES connection tests and simulate triggers, but cannot write those integration settings.',
-            'Admin: accounts and roles, licensing, full-system backup and restore, audit export, the support bundle, recipe one-click rollback, and PLC / OPC-UA / MES write settings.',
+            'Admin: accounts and roles, licensing, full-system backup and restore, audit export, the support bundle, recipe one-click rollback, custom defect tags, and PLC / OPC-UA / MES write settings.',
             'ISO 9001 / IATF 16949 operations can export an audit-trail CSV showing who changed settings, recipes, licenses, or factory-integration parameters, and when key actions such as recipe_rollback ran.',
           ],
         },
@@ -599,18 +605,21 @@ export const docSections: DocSection[] = [
             '在 Web UI 或執行 kensaeye-bench，載入測試集與目前品種、嚴格度。',
             '檢視漏檢率、誤殺率、混淆矩陣、嚴格度掃描，以及 CPU P50 / P95 / P99 延遲。',
             '依客戶允收標準選定嚴格度門檻，匯出可列印的 HTML / PDF 驗收報告，交品保與客戶簽核。',
+            '商用交付時，請把此量化驗收結果一併填入雙語 FAT／SAT 清單。工廠驗收（FAT）確認系統與測試集；現場驗收（SAT）確認實際工位、相機、PLC／MES 與停線回路。',
           ],
           ja: [
             'エンジニアが独立した OK と NG のテストセットを用意し、学習用の良品写真と混ぜないでください。NG は顧客受入で拾うべき代表欠陥を含めます。',
             'Web UI または kensaeye-bench で、テストセットと現行品種・厳格度を読み込みます。',
             '見逃し率、過検出率、混同行列、厳格度スイープ、CPU P50 / P95 / P99 遅延を確認します。',
             '顧客の受入基準に合わせて厳格度しきい値を決め、印刷可能な HTML / PDF 受入帳票を書き出し、品質と顧客の承認に使います。',
+            '商用納入では、この定量受入結果を二言語の FAT／SAT チェックリストへ転記します。工場受入（FAT）はシステムとテストセットを確認し、現地受入（SAT）は実ステーション、カメラ、PLC／MES、停止回路を確認します。',
           ],
           en: [
             'Have an engineer prepare independent OK and NG test sets, kept separate from training OK photos. NG samples should cover the defect types the customer acceptance plan must catch.',
             'In the Web UI or with kensaeye-bench, load the test sets plus the current recipe and strictness.',
             'Review miss rate, false reject rate, confusion matrix, strictness sweep, and CPU P50 / P95 / P99 latency.',
             'Pick the strictness threshold against the customer acceptance criteria, then export a printable HTML / PDF acceptance report for QA and customer sign-off.',
+            'For commercial delivery, copy this quantitative result into the bilingual FAT / SAT checklist. FAT confirms the system and test sets; SAT confirms the live stations, cameras, PLC / MES, and stop-line circuit.',
           ],
         },
       },
@@ -642,18 +651,21 @@ export const docSections: DocSection[] = [
             '連續 NG 停線預設為連續 3 件 NG。工程師可依製程調整次數，但上線前應與品保確認。',
             '停線或連續 NG 可送出 HTTP Webhook、LINE WORKS、Slack 或 Teams 通知。請把通知通道設在受控的內網或核准的對外服務。',
             'PLC 剔除回路應把 Fail-Safe NG 與一般 NG 同樣視為剔除，不可因畫面逾時而放行。',
+            '多工位檢查時，任一工位 NG 或 Fail-Safe 都會合成工件 NG／FAIL-SAFE，並自動送到停線警報、PLC 與 MES。不可只看單一工位 OK 就放行。',
           ],
           ja: [
             'カメラ・ウォッチドッグが取り込み状態を監視し、切断後は自動再接続します。再接続中および判定タイムアウト 5000 ms では Fail-Safe NG を出し、未完了検査のワークを OK として流しません。',
             '連続 NG 停止の初期値は連続 3 件です。エンジニアが工程に合わせて回数を変えられますが、本番前に品質と確認してください。',
             '停止や連続 NG は HTTP Webhook、LINE WORKS、Slack、Teams へ通知できます。通知先は管理された社内 LAN か承認済みサービスに限定します。',
             'PLC の排出回路は Fail-Safe NG を通常 NG と同じく排出とし、画面タイムアウトを理由に通過させないでください。',
+            '複数ステーション検査では、いずれかのステーションが NG または Fail-Safe になるとワーク NG／FAIL-SAFE へ合成され、停止アラーム、PLC、MES へ自動伝達されます。1 ステーションの OK だけを見て通過させないでください。',
           ],
           en: [
             'Camera watchdog monitors capture and auto-reconnects after a drop. During reconnect, and when judgment exceeds the 5000 ms timeout, the system emits Fail-Safe NG so an unfinished part is not passed as OK.',
             'Consecutive-NG stop-line defaults to 3 NG results in a row. An engineer may change the count for the process, but QA should confirm it before go-live.',
             'Stop-line or consecutive NG can notify HTTP Webhook, LINE WORKS, Slack, or Teams. Keep those channels on a controlled LAN or an approved outbound service.',
             'The PLC reject circuit should treat Fail-Safe NG the same as a normal NG. Do not pass a part because the screen timed out.',
+            'In multi-station inspection, any station NG or Fail-Safe becomes a combined workpiece NG / FAIL-SAFE verdict and is propagated automatically to stop-line alerts, PLC, and MES. Do not pass a part because one station looked OK.',
           ],
         },
       },
@@ -724,20 +736,20 @@ export const docSections: DocSection[] = [
         type: 'ul',
         items: {
           'zh-TW': [
-            '在檢查紀錄依批號、序號或工單篩選後，產生 A4 批號檢驗成績書。報告含 NG 縮圖、條碼／序號，以及擔當／確認／承認簽核蓋章欄。',
-            '每日或每批可匯出品保 CSV，查看良率與 Top-NG 不良類型，並帶出批號、序號與工單，供班會與客戶追溯。',
+            '在檢查紀錄依批號、序號或工單篩選後，產生 A4 批號檢驗成績書。報告含 NG 縮圖、缺陷分類、Pareto 前段原因、條碼／序號，以及擔當／確認／承認簽核蓋章欄。',
+            '每日或每批可匯出品保 CSV，查看良率、缺陷分類與 Pareto 80/20 前段不良，並帶出批號、序號與工單，供班會與客戶追溯。',
             'CSV 維持 UTF-8 BOM，方便繁中或日文 Excel 開啟。',
             '成績書與 CSV 屬品質紀錄，請依文件管制流程歸檔，不要只留在操作電腦桌面。',
           ],
           ja: [
-            '検査履歴をロット、シリアル、作業指示で絞り込み、A4 ロット検査成績書を作成します。NG サムネイル、バーコード／シリアル、担当／確認／承認の押印欄があります。',
-            '日次またはロット単位で品質 CSV を書き出し、歩留まりと Top-NG 不良種別、ロット、シリアル、作業指示を朝会や顧客トレーサビリティに使います。',
+            '検査履歴をロット、シリアル、作業指示で絞り込み、A4 ロット検査成績書を作成します。NG サムネイル、欠陥分類、Pareto 上位原因、バーコード／シリアル、担当／確認／承認の押印欄があります。',
+            '日次またはロット単位で品質 CSV を書き出し、歩留まり、欠陥分類、Pareto 80/20 の上位不良、ロット、シリアル、作業指示を朝会や顧客トレーサビリティに使います。',
             'CSV は UTF-8 BOM 付きで、繁体中文／日本語 Excel でも開きやすい形式です。',
             '成績書と CSV は品質記録です。文書管理手順で保管し、操作 PC のデスクトップだけに残さないでください。',
           ],
           en: [
-            'Filter History by lot, serial, or work order, then generate the A4 lot certificate of inspection. The sheet includes NG thumbnails, barcode / serial values, and 擔當／確認／承認 sign-off stamp fields.',
-            'Export a daily or lot QA CSV for yield and Top-NG defect types, including lot, serial, and work-order columns, for shift meetings and customer traceability.',
+            'Filter History by lot, serial, or work order, then generate the A4 lot certificate of inspection. The sheet includes NG thumbnails, defect classes, leading Pareto causes, barcode / serial values, and 擔當／確認／承認 sign-off stamp fields.',
+            'Export a daily or lot QA CSV for yield, defect classes, and leading Pareto 80/20 defects, including lot, serial, and work-order columns, for shift meetings and customer traceability.',
             'CSV files keep a UTF-8 BOM so Traditional Chinese and Japanese Excel open them cleanly.',
             'Certificates and CSV files are quality records. File them under document control instead of leaving them only on the operator desktop.',
           ],
@@ -1071,25 +1083,245 @@ export const docSections: DocSection[] = [
         items: {
           'zh-TW': [
             '可自訂早班、中班、晚班的起迄時間，讓報告依現場班表切換，而不是固定日曆日。',
-            '每班報告彙整檢查總件數、良率、主要 NG 原因，以及當班發生的停線與 SPC 事件。',
+            '每班報告彙整檢查總件數、良率、主要 NG 原因、Pareto 前段缺陷，以及當班發生的停線與 SPC 事件。',
             '可列印 A4 交接單，含班長與品保簽核欄，方便紙本交接與歸檔。',
             '可匯出 UTF-8 BOM CSV，以繁中或日文 Excel 開啟不易亂碼。',
             '交接單與 CSV 屬品質紀錄，請依文件管制流程歸檔，並把未結的 SPC 預警或停線原因寫進下一班注意事項。',
           ],
           ja: [
             '朝番、中番、夜番の開始／終了時刻を設定でき、暦日固定ではなく現場の勤務表に合わせて帳票を切り替えます。',
-            '各番の帳票は検査総数、歩留まり、主な NG 原因、当番中の停止と SPC イベントをまとめます。',
+            '各番の帳票は検査総数、歩留まり、主な NG 原因、Pareto 上位欠陥、当番中の停止と SPC イベントをまとめます。',
             '班長と品質の押印欄付き A4 引き継ぎ票を印刷でき、紙での引き継ぎと保管に使えます。',
             'UTF-8 BOM 付き CSV を書き出せるため、繁体中文や日本語の Excel でも文字化けしにくいです。',
             '引き継ぎ票と CSV は品質記録です。文書管理手順で保管し、未完了の SPC 警報や停止理由を次番の注意事項へ書いてください。',
           ],
           en: [
             'Configure Morning, Swing, and Night start and end times so reports follow the shop-floor roster instead of a fixed calendar day.',
-            'Each shift report summarizes inspection totals, yield %, top NG causes, and the stop-line plus SPC events that occurred on that shift.',
+            'Each shift report summarizes inspection totals, yield %, top NG causes, leading Pareto defects, and the stop-line plus SPC events that occurred on that shift.',
             'Print an A4 Shift Handover Sheet with shift-lead and QA sign-off boxes for paper handover and filing.',
             'Export a UTF-8 BOM CSV so Traditional Chinese and Japanese Excel open it cleanly.',
             'Handover sheets and CSV files are quality records. File them under document control, and write any open SPC warning or stop-line cause into the next shift’s notes.',
           ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'multi-station',
+    title: {
+      'zh-TW': '多工位／多相機同步檢查',
+      ja: '複数ステーション／複数カメラの同期検査',
+      en: 'Multi-station / multi-camera synchronized inspection',
+    },
+    summary: {
+      'zh-TW': '同一台工控機同步檢查多角度／多工位；任一站 NG 或 Fail-Safe 即合成工件判定。',
+      ja: '1 台の産業 PC で複数角度／複数ステーションを同期検査し、いずれかの NG または Fail-Safe でワーク判定を合成します。',
+      en: 'One industrial PC inspects multiple angles or stations in sync; any station NG or Fail-Safe becomes the combined workpiece verdict.',
+    },
+    tags: {
+      'zh-TW': ['多工位', '多相機', '同步', 'Fail-Safe', '授權'],
+      ja: ['複数ステーション', '複数カメラ', '同期', 'Fail-Safe', 'ライセンス'],
+      en: ['multi-station', 'multi-camera', 'sync', 'Fail-Safe', 'license'],
+    },
+    blocks: [
+      {
+        type: 'p',
+        text: {
+          'zh-TW':
+            '多工位檢查讓同一台工控機同時看多個角度或工位。公開說明只列授權上限與合成判定規則，不含內部排程或演算法細節。',
+          ja: '複数ステーション検査では、1 台の産業 PC が複数の角度やステーションを同時に見ます。公開説明はライセンス上限と合成判定の規則に留め、内部のスケジューリングやアルゴリズム詳細は含みません。',
+          en: 'Multi-station inspection lets one industrial PC watch multiple angles or stations at once. Public notes list the license limits and combined-verdict rule only, and omit internal scheduling or algorithm detail.',
+        },
+      },
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '授權上限：標準版 1 站、KensaEye+ 與 KensaEye TEXT 最多 2 站、KensaEye Pro 最多 4 站。超過上限的工位不會因切換畫面選項而開啟。',
+            '各工位可對應不同相機或角度。請先確認各站光學健康條、ROI 與觸發時機一致，再開始連續檢查。',
+            '同一工件的各站結果會合成一筆工件判定。任一工位 NG，工件即為 NG；任一工位 Fail-Safe，工件即為 FAIL-SAFE。',
+            '合成後的 NG／FAIL-SAFE 會自動傳送到停線警報、PLC 與 MES。電控回路應以合成判定為準，不可只採用單一工位 OK。',
+            '上線前用實物跑過：全站 OK、單站 NG、單站相機斷線或逾時，確認停線、剔除與紀錄都跟著合成判定走。',
+          ],
+          ja: [
+            'ライセンス上限は標準 1 ステーション、KensaEye+ と KensaEye TEXT は最大 2 ステーション、KensaEye Pro は最大 4 ステーションです。上限を超えるステーションは画面オプションの切替だけでは開きません。',
+            '各ステーションは異なるカメラや角度に対応できます。連続検査の前に、各ステーションの光学ヘルスバー、ROI、トリガタイミングが揃っていることを確認します。',
+            '同一ワークの各ステーション結果は 1 件のワーク判定へ合成されます。いずれかが NG ならワークは NG、いずれかが Fail-Safe ならワークは FAIL-SAFE です。',
+            '合成後の NG／FAIL-SAFE は停止アラーム、PLC、MES へ自動伝達されます。電装回路は合成判定に従い、1 ステーションの OK だけを採用しないでください。',
+            '本番前に実物で、全ステーション OK、1 ステーション NG、1 ステーションのカメラ切断またはタイムアウトを流し、停止、排出、履歴が合成判定に従うことを確認します。',
+          ],
+          en: [
+            'License limits are 1 station on Standard, up to 2 stations on KensaEye+ and KensaEye TEXT, and up to 4 stations on KensaEye Pro. Stations above the limit do not open by switching a UI option.',
+            'Each station can map to a different camera or angle. Confirm that optical health, ROI, and trigger timing match across stations before continuous inspection.',
+            'Station results for the same workpiece combine into one workpiece verdict. Any station NG makes the workpiece NG; any station Fail-Safe makes the workpiece FAIL-SAFE.',
+            'The combined NG / FAIL-SAFE verdict is propagated automatically to stop-line alerts, PLC, and MES. Controls logic should follow the combined verdict, not a single-station OK.',
+            'Before go-live, run real parts through all-stations OK, one-station NG, and one-station camera drop or timeout, and confirm stop-line, reject, and history follow the combined verdict.',
+          ],
+        },
+      },
+      {
+        type: 'note',
+        text: {
+          'zh-TW':
+            '工位數量以授權金鑰為準。升級到更多工位時更換金鑰即可，既有品種與檢查紀錄可保留；升級後請再跑一輪多工位實物確認。',
+          ja: 'ステーション数はライセンスキーに従います。ステーション数を増やす場合はキーを更新すれば、既存の品種と検査履歴を残せます。更新後は複数ステーションの実物確認をもう一度行ってください。',
+          en: 'Station count follows the license key. To add stations, refresh the key; existing recipes and history can remain. After the upgrade, rerun a multi-station check with real parts.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'defect-pareto',
+    title: {
+      'zh-TW': 'NG 缺陷分類與 Pareto 80/20 分析',
+      ja: 'NG 欠陥分類と Pareto 80/20 分析',
+      en: 'NG defect classification and Pareto 80/20 analytics',
+    },
+    summary: {
+      'zh-TW': '三語內建缺陷類別、管理員自訂標籤，以及帶入交接報告與 A4 成績書的 Pareto 圖。',
+      ja: '三言語の内蔵欠陥分類、管理者カスタムタグ、引き継ぎ帳票と A4 成績書へ反映する Pareto 図。',
+      en: 'Trilingual built-in defect categories, admin-customizable tags, and a Pareto chart that feeds handover reports and A4 certificates.',
+    },
+    tags: {
+      'zh-TW': ['缺陷分類', 'Pareto', '80/20', '刮傷', '自訂標籤'],
+      ja: ['欠陥分類', 'Pareto', '80/20', 'キズ', 'カスタムタグ'],
+      en: ['defect class', 'Pareto', '80/20', 'scratch', 'custom tag'],
+    },
+    blocks: [
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '內建三語缺陷類別：刮傷 Scratch、污漬 Stain、缺料 Missing、變形 Deform、異物 Foreign Matter、其他 Other。介面語言切換後，類別名稱會跟著顯示。',
+            '管理員可新增現場專用標籤，例如特定製程的毛邊或組裝偏移。請先統一命名，避免同一缺陷出現多個近義標籤。',
+            'Pareto 畫面以長條圖顯示各缺陷件數，並疊加累積百分比，方便看出約 80% 不良集中在哪些前段原因。',
+            'Pareto 前段缺陷會帶入三班交接報告與 A4 批號檢驗成績書，班會與客訴追溯不必再手工重算。',
+            '分類用於品質分析與報告，不改變 OK／NG 判定本身。若熱力圖位置與所選類別不符，先覆核影像再更正標籤。',
+          ],
+          ja: [
+            '内蔵の三言語欠陥分類は、キズ Scratch、汚れ Stain、欠品 Missing、変形 Deform、異物 Foreign Matter、その他 Other です。画面言語を切り替えると分類名も合わせて表示されます。',
+            '管理者は現場専用タグ（特定工程のバリや組立ずれなど）を追加できます。同じ欠陥に近い名前が複数できないよう、先に命名を揃えてください。',
+            'Pareto 画面は欠陥件数を棒グラフで示し、累積％を重ねて、不良の約 80% がどの上位原因に集中しているかを見やすくします。',
+            'Pareto 上位欠陥は 3 交代引き継ぎ帳票と A4 ロット検査成績書へ反映され、朝会やクレーム追跡で手計算し直す必要がありません。',
+            '分類は品質分析と帳票用であり、OK／NG 判定そのものは変えません。ヒートマップ位置と選んだ分類が合わない場合は、画像を再確認してからラベルを直します。',
+          ],
+          en: [
+            'Built-in trilingual defect categories are Scratch 刮傷, Stain 污漬, Missing 缺料, Deform 變形, Foreign Matter 異物, and Other 其他. Category names follow the UI language.',
+            'An Admin can add shop-specific tags such as a process burr or assembly shift. Agree the names first so the same defect does not collect several near-synonym tags.',
+            'The Pareto view shows defect counts as bars and overlays cumulative %, so teams can see which leading causes account for about 80% of defects.',
+            'Leading Pareto defects feed into 3-shift handover reports and A4 lot certificates, so shift meetings and complaint tracing do not need a manual recount.',
+            'Classification supports QA analysis and reports; it does not change the OK / NG judgment itself. If the heatmap location does not match the chosen class, review the image before correcting the tag.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'heatmap-overlay',
+    title: {
+      'zh-TW': '異常熱力圖疊加',
+      ja: '異常ヒートマップ重ね表示',
+      en: 'Anomaly heatmap overlay',
+    },
+    summary: {
+      'zh-TW': '即時檢查與檢查紀錄都可開關熱力圖，並以透明度滑桿調整疊加。',
+      ja: 'ライブ検査と検査履歴の両方でヒートマップを切り替え、透明度スライダーで重ね具合を調整します。',
+      en: 'Live inspection and History can both toggle the heatmap and adjust overlay with an opacity slider.',
+    },
+    tags: {
+      'zh-TW': ['熱力圖', '透明度', '疊加', '即時檢查', '紀錄'],
+      ja: ['ヒートマップ', '透明度', '重ね表示', 'ライブ検査', '履歴'],
+      en: ['heatmap', 'opacity', 'overlay', 'live inspect', 'history'],
+    },
+    blocks: [
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '在即時檢查畫面可開關異常熱力圖。開啟後，缺陷位置會疊在工件影像上，方便操作員立刻對位。',
+            '透明度滑桿可調整疊加強弱。熱力圖太濃會遮住原圖細節；太淡則不易看出刮傷或污漬。請依現場光線調到能同時看清輪廓與熱區。',
+            '檢查紀錄畫面使用同一組開關與滑桿，覆核舊件時不必只靠縮圖猜測位置。',
+            '熱力圖用於定位，不取代 OK／NG 判定。若熱區落在反光、治具邊緣或背景，先修光學與 ROI，再考慮嚴格度或補學。',
+            '多工位檢查時，請逐站查看熱力圖，確認是哪一個角度先出現異常，再寫入缺陷分類。',
+          ],
+          ja: [
+            'ライブ検査画面で異常ヒートマップを切り替えられます。オンにすると欠陥位置がワーク画像へ重なり、オペレータがすぐ位置を合わせられます。',
+            '透明度スライダーで重ね具合を調整します。濃すぎると原画像の細部が隠れ、薄すぎるとキズや汚れが見えにくくなります。輪郭とホットスポットが同時に見える明るさへ合わせてください。',
+            '検査履歴画面でも同じ切替とスライダーを使い、過去ワークの位置をサムネイルだけで推測しないようにします。',
+            'ヒートマップは位置特定用であり、OK／NG 判定の代わりにはなりません。ホットスポットが反射、治具エッジ、背景に乗る場合は、厳格度や補習より先に光学と ROI を直します。',
+            '複数ステーション検査では、ステーションごとにヒートマップを見て、どの角度で先に異常が出たかを確認してから欠陥分類を付けます。',
+          ],
+          en: [
+            'On the live Inspect view, the anomaly heatmap can be toggled. When it is on, defect locations overlay the part image so the operator can align immediately.',
+            'The opacity slider sets overlay strength. Too much opacity hides original detail; too little makes scratches or stains hard to see. Tune it to the station lighting so both the outline and the hotspots stay readable.',
+            'History uses the same toggle and slider, so a later review does not have to guess location from a thumbnail alone.',
+            'The heatmap is for localization and does not replace the OK / NG judgment. If hotspots sit on glare, fixture edges, or background, fix optics and ROI before changing strictness or re-learning.',
+            'In multi-station inspection, review the heatmap on each station and note which angle showed the anomaly first before assigning a defect class.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'pilot-fat-sat',
+    title: {
+      'zh-TW': '商用 Pilot SOP 與 FAT／SAT 交付',
+      ja: '商用 Pilot SOP と FAT／SAT 納入',
+      en: 'Commercial Pilot SOP and FAT / SAT delivery',
+    },
+    summary: {
+      'zh-TW': '結構化試產步驟、雙語 FAT／SAT 清單，以及對齊四階授權的方案對照。',
+      ja: '構造化した試作手順、二言語の FAT／SAT チェックリスト、4 グレードライセンスに合わせた対照。',
+      en: 'Structured pilot steps, a bilingual FAT / SAT checklist, and an edition matrix aligned with the four licenses.',
+    },
+    tags: {
+      'zh-TW': ['Pilot', 'SOP', 'FAT', 'SAT', '驗收', '授權'],
+      ja: ['Pilot', 'SOP', 'FAT', 'SAT', '受入', 'ライセンス'],
+      en: ['Pilot', 'SOP', 'FAT', 'SAT', 'acceptance', 'license'],
+    },
+    blocks: [
+      {
+        type: 'p',
+        text: {
+          'zh-TW':
+            '商用導入依 Pilot → FAT → SAT 推進。公開清單只列現場應核對的項目，不含內部實作或未公開介面。',
+          ja: '商用導入は Pilot → FAT → SAT の順で進めます。公開チェックリストは現場で照合すべき項目に留め、内部実装や非公開インターフェースは含みません。',
+          en: 'Commercial rollout proceeds Pilot → FAT → SAT. The public checklist lists the shop-floor items to verify and omits internal implementation or unpublished interfaces.',
+        },
+      },
+      {
+        type: 'ol',
+        items: {
+          'zh-TW': [
+            'Pilot SOP：確認授權方案與工位上限、安裝與首次登入、光學與 A4 校正、建立品種、嚴格度試測、Fail-Safe 與停線通知，以及熱力圖與缺陷分類是否可用。',
+            'FAT（工廠驗收）：在出貨或上線前，以獨立 OK/NG 測試集跑量化驗收，核對漏檢率、誤殺率、報告簽核，以及授權對照表中的方案功能。多工位方案需覆蓋各站 OK、單站 NG 與單站 Fail-Safe。',
+            'SAT（現場驗收）：在實際產線確認相機、治具、觸發、PLC／MES、停線回路、條碼追溯、Pareto 報告與三班交接。雙語清單供客戶與導入窗口共同勾選。',
+            '四階方案對照以授權為準：標準版 1 站；KensaEye+／TEXT 最多 2 站；Pro 最多 4 站，並含 PLC、OPC-UA 與 MES。未購買功能不會因畫面切換而開啟。',
+            'FAT 與 SAT 都通過後，凍結品種、嚴格度、光學與工位對應，並把簽核清單、驗收報告與成績書歸檔。',
+          ],
+          ja: [
+            'Pilot SOP：ライセンスグレードとステーション上限、導入と初回ログイン、光学と A4 校正、品種作成、厳格度の試検、Fail-Safe と停止通知、ヒートマップと欠陥分類が使えることを確認します。',
+            'FAT（工場受入）：出荷または本番前に、独立した OK/NG テストセットで定量受入を行い、見逃し率、過検出率、帳票承認、ライセンス対照表の機能を確認します。複数ステーションでは各ステーション OK、1 ステーション NG、1 ステーション Fail-Safe を含めます。',
+            'SAT（現地受入）：実ラインでカメラ、治具、トリガ、PLC／MES、停止回路、バーコード追跡、Pareto 帳票、3 交代引き継ぎを確認します。二言語チェックリストを顧客と導入窓口が共同で確認します。',
+            '4 グレード対照はライセンスに従います。標準は 1 ステーション、KensaEye+／TEXT は最大 2 ステーション、Pro は最大 4 ステーションで PLC、OPC-UA、MES を含みます。未購入機能は画面切替だけでは開きません。',
+            'FAT と SAT の合格後、品種、厳格度、光学、ステーション対応を凍結し、承認済みチェックリスト、受入帳票、成績書を保管します。',
+          ],
+          en: [
+            'Pilot SOP: confirm licensed edition and station limit, installation and first login, optics and A4 calibration, recipe creation, strictness trials, Fail-Safe and stop-line notify, and that heatmap plus defect classification are usable.',
+            'FAT (factory acceptance): before shipment or go-live, run quantitative acceptance on independent OK/NG sets, then check miss rate, false reject rate, report sign-off, and the features on the license matrix. Multi-station editions should cover all-stations OK, one-station NG, and one-station Fail-Safe.',
+            'SAT (site acceptance): on the live line, confirm cameras, fixtures, triggers, PLC / MES, the stop-line circuit, barcode tracing, Pareto reports, and 3-shift handover. The bilingual checklist is ticked jointly by the customer and the rollout desk.',
+            'The 4-edition matrix follows licensing: Standard has 1 station; KensaEye+ / TEXT have up to 2 stations; Pro has up to 4 stations and includes PLC, OPC-UA, and MES. Unpurchased features do not open by switching a UI option.',
+            'After FAT and SAT both pass, freeze recipe, strictness, optics, and station mapping, then file the signed checklist, acceptance report, and certificates.',
+          ],
+        },
+      },
+      {
+        type: 'note',
+        text: {
+          'zh-TW':
+            'FAT 證明系統在約定測試條件下達標；SAT 證明同一套標準在客戶現場仍成立。兩者都未完成前，不要把試產結果當成量產放行依據。',
+          ja: 'FAT は合意した試験条件でシステムが基準を満たすことを示し、SAT は同じ基準が顧客現場でも成り立つことを示します。両方が終わる前に、試作結果を量産の通過根拠にしないでください。',
+          en: 'FAT shows the system meets the agreed test conditions; SAT shows the same standard still holds on the customer line. Do not treat a pilot result as production release before both are complete.',
         },
       },
     ],

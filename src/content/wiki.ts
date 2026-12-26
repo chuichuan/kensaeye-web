@@ -12,6 +12,7 @@ export type WikiCategory =
   | 'maintenance'
   | 'compliance'
   | 'process'
+  | 'delivery'
   | 'faq'
 
 export type WikiArticle = {
@@ -27,9 +28,9 @@ export const wikiIntro = {
   title: { 'zh-TW': '工業外觀檢查知識庫', ja: '産業外観検査ナレッジ', en: 'Industrial visual inspection wiki' },
   lead: {
     'zh-TW':
-      '給現場導入與日常維運使用的實務筆記，涵蓋光學、驗收、Fail-Safe、離線維運、ISO 追溯、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯，以及 SPC 漂移預警、品種版本回滾與三班交接。可用關鍵字搜尋，並以分類標籤篩選。',
-    ja: '導入と日常運用のための実務メモです。光学、受入、Fail-Safe、オフライン保守、ISO トレーサビリティ、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡に加え、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎを扱い、キーワード検索と分類タグで絞り込めます。',
-    en: 'Practical notes for rollout and daily operation, including optics, acceptance, Fail-Safe, air-gapped maintenance, ISO traceability, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial tracing, plus SPC drift early warning, recipe rollback, and 3-shift handover. Search by keyword and filter by category tags.',
+      '給現場導入與日常維運使用的實務筆記，涵蓋光學、驗收、Fail-Safe、離線維運、ISO 追溯、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。可用關鍵字搜尋，並以分類標籤篩選。',
+    ja: '導入と日常運用のための実務メモです。光学、受入、Fail-Safe、オフライン保守、ISO トレーサビリティ、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を扱い、キーワード検索と分類タグで絞り込めます。',
+    en: 'Practical notes for rollout and daily operation, including optics, acceptance, Fail-Safe, air-gapped maintenance, ISO traceability, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial tracing, SPC drift early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT. Search by keyword and filter by category tags.',
   },
 }
 
@@ -46,6 +47,7 @@ export const wikiCategories: Array<{ id: WikiCategory | 'all'; label: Localized 
   { id: 'maintenance', label: { 'zh-TW': '離線維運', ja: 'オフライン保守', en: 'Air-gapped maintenance' } },
   { id: 'compliance', label: { 'zh-TW': 'ISO 追溯', ja: 'ISO トレーサビリティ', en: 'ISO traceability' } },
   { id: 'process', label: { 'zh-TW': '製程管制與交接', ja: '工程管理と引き継ぎ', en: 'Process control and handover' } },
+  { id: 'delivery', label: { 'zh-TW': '商用導入與交付', ja: '商用導入と納入', en: 'Commercial rollout and delivery' } },
   { id: 'faq', label: { 'zh-TW': '疑難排解', ja: 'トラブルシュート', en: 'Troubleshooting' } },
 ]
 
@@ -812,24 +814,192 @@ export const wikiArticles: WikiArticle[] = [
     body: {
       'zh-TW': [
         '先把早班、中班、晚班的起迄時間設成現場班表。跨午夜的晚班應落在同一班次，不要被切成兩個日曆日。',
-        '交接時核對當班檢查件數、良率、主要 NG 原因，以及停線與 SPC 事件。良率突然下降時，先看是單一品種還是光學漂移。',
+        '交接時核對當班檢查件數、良率、主要 NG 原因、Pareto 前段缺陷，以及停線與 SPC 事件。良率突然下降時，先看是單一品種還是光學漂移。',
         '列印 A4 交接單，由班長與品保在簽核欄確認。未結的 SPC 預警、待回滾品種或未排除的停線原因，要寫進下一班注意事項。',
         '同步匯出 UTF-8 BOM CSV，方便品保用 Excel 彙整。紙本與 CSV 都要依文件管制歸檔。',
-        '交接報告不能取代批號成績書。批號結束仍要另出 A4 檢驗成績書；交接單負責班與班之間的狀態傳遞。',
+        '交接報告不能取代批號成績書。批號結束仍要另出 A4 檢驗成績書；交接單負責班與班之間的狀態傳遞。交接時一併核對 Pareto 前段缺陷，讓下一班知道該先盯哪幾類不良。',
       ],
       ja: [
         'まず朝番、中番、夜番の開始／終了を現場の勤務表に合わせます。日付をまたぐ夜番は同じ番に残し、暦日で二つに割らないでください。',
-        '引き継ぎでは当番の検査件数、歩留まり、主な NG 原因、停止と SPC イベントを照合します。歩留まりが急に落ちたら、単一品種か光学ドリフトかを先に見ます。',
+        '引き継ぎでは当番の検査件数、歩留まり、主な NG 原因、Pareto 上位欠陥、停止と SPC イベントを照合します。歩留まりが急に落ちたら、単一品種か光学ドリフトかを先に見ます。',
         'A4 引き継ぎ票を印刷し、班長と品質が押印欄で確認します。未完了の SPC 警報、ロールバック待ちの品種、未解消の停止理由は次番の注意事項へ書きます。',
         '同時に UTF-8 BOM 付き CSV を書き出し、品質が Excel で集計できるようにします。紙も CSV も文書管理で保管します。',
-        '引き継ぎ帳票はロット成績書の代わりにはなりません。ロット終了時は別途 A4 検査成績書を出し、引き継ぎ票は番と番の状態受け渡しに使います。',
+        '引き継ぎ帳票はロット成績書の代わりにはなりません。ロット終了時は別途 A4 検査成績書を出し、引き継ぎ票は番と番の状態受け渡しに使います。引き継ぎでは Pareto 上位欠陥も照合し、次番がどの不良を先に見るべきか分かるようにします。',
       ],
       en: [
         'First set Morning, Swing, and Night start and end times to the shop-floor roster. A night shift that crosses midnight should stay one shift, not split across two calendar days.',
-        'At handover, check shift inspection totals, yield %, top NG causes, and stop-line plus SPC events. If yield drops suddenly, first tell a single-recipe issue from optical drift.',
+        'At handover, check shift inspection totals, yield %, top NG causes, leading Pareto defects, and stop-line plus SPC events. If yield drops suddenly, first tell a single-recipe issue from optical drift.',
         'Print the A4 handover sheet and have the shift lead and QA confirm the sign-off boxes. Write any open SPC warning, recipe waiting for rollback, or unresolved stop-line cause into the next shift’s notes.',
         'Export the UTF-8 BOM CSV at the same time so QA can total it in Excel. File both the paper sheet and the CSV under document control.',
-        'A handover report does not replace the lot certificate. Still issue the A4 certificate of inspection at lot close; the handover sheet carries state from one shift to the next.',
+        'A handover report does not replace the lot certificate. Still issue the A4 certificate of inspection at lot close; the handover sheet carries state from one shift to the next. Also check leading Pareto defects so the next crew knows which defect classes to watch first.',
+      ],
+    },
+  },
+  {
+    id: 'multi-station-sync',
+    category: 'reliability',
+    title: {
+      'zh-TW': '多工位同步檢查時，任一站 NG 為什麼要整件剔除',
+      ja: '複数ステーション同期検査で、1 ステーション NG ならワーク全体を排出する理由',
+      en: 'Why any station NG must reject the whole workpiece in multi-station inspection',
+    },
+    summary: {
+      'zh-TW': '合成判定保護的是整件工件；單站 OK 不能蓋過另一站的 NG 或 Fail-Safe。',
+      ja: '合成判定が守るのはワーク全体です。1 ステーションの OK が、別ステーションの NG や Fail-Safe を打ち消すことはできません。',
+      en: 'The combined verdict protects the whole workpiece; one station OK cannot override another station’s NG or Fail-Safe.',
+    },
+    tags: {
+      'zh-TW': ['多工位', '多相機', '同步', 'Fail-Safe', '剔除', '授權'],
+      ja: ['複数ステーション', '複数カメラ', '同期', 'Fail-Safe', '排出', 'ライセンス'],
+      en: ['multi-station', 'multi-camera', 'sync', 'Fail-Safe', 'reject', 'license'],
+    },
+    body: {
+      'zh-TW': [
+        '同一台工控機可同步檢查多個角度或工位。授權上限是標準版 1 站、KensaEye+／TEXT 最多 2 站、Pro 最多 4 站。現場不要為了趕產能，把未授權工位當成可任意加開的相機。',
+        '各站看的是同一工件的不同面。正面 OK、背面刮傷，整件仍是不良。因此任一工位 NG，合成判定就是工件 NG。',
+        '任一工位相機斷線、取像失敗或逾時，該站會出 Fail-Safe。合成後工件為 FAIL-SAFE，必須剔除或停線，不可因為其他站畫面正常就放行。',
+        '合成 NG／FAIL-SAFE 會自動送到停線警報、PLC 與 MES。電控對點時請以合成判定為準，並實測單站 NG 與單站斷線。',
+        '上線後若只有某一站常 NG，先查該站光源、焦距與治具，不要先放寬其他站的嚴格度來「平衡」良率。',
+      ],
+      ja: [
+        '1 台の産業 PC で複数の角度やステーションを同期検査できます。ライセンス上限は標準 1 ステーション、KensaEye+／TEXT は最大 2、Pro は最大 4 です。能力を上げるために、未ライセンスのステーションを自由に増やせるカメラとして扱わないでください。',
+        '各ステーションは同じワークの異なる面を見ます。表面が OK でも裏面にキズがあれば、ワーク全体は不良です。そのため、いずれかのステーションが NG なら合成判定はワーク NG です。',
+        'いずれかのステーションでカメラ切断、撮像失敗、タイムアウトが起きると、そのステーションは Fail-Safe になります。合成後のワークは FAIL-SAFE であり、他ステーションの画面が正常でも通過させず、排出または停止します。',
+        '合成 NG／FAIL-SAFE は停止アラーム、PLC、MES へ自動伝達されます。電装照合では合成判定を基準にし、1 ステーション NG と 1 ステーション切断を実測します。',
+        '本番後に特定ステーションだけ NG が多い場合は、まずそのステーションの照明、ピント、治具を見ます。歩留まりを均すために他ステーションの厳格度を緩めないでください。',
+      ],
+      en: [
+        'One industrial PC can inspect multiple angles or stations in sync. License limits are 1 station on Standard, up to 2 on KensaEye+ / TEXT, and up to 4 on Pro. Do not treat unlicensed stations as cameras that can be opened freely to chase throughput.',
+        'Each station sees a different face of the same workpiece. A clean front with a scratched back is still a defective part. That is why any station NG makes the combined verdict a workpiece NG.',
+        'If any station has a camera drop, capture failure, or timeout, that station returns Fail-Safe. The combined workpiece result is FAIL-SAFE and must reject or stop; do not pass it because the other stations still show a live image.',
+        'The combined NG / FAIL-SAFE verdict is sent automatically to stop-line alerts, PLC, and MES. During controls checkout, use the combined verdict as the authority and physically test one-station NG plus one-station camera drop.',
+        'After go-live, if only one station keeps failing, check that station’s lighting, focus, and fixture first. Do not loosen the other stations’ strictness just to “balance” yield.',
+      ],
+    },
+  },
+  {
+    id: 'pareto-defects',
+    category: 'process',
+    title: {
+      'zh-TW': '用缺陷分類與 Pareto 80/20 找出真正該先改的不良',
+      ja: '欠陥分類と Pareto 80/20 で、先に直すべき不良を見つける',
+      en: 'Using defect classes and Pareto 80/20 to find the defects worth fixing first',
+    },
+    summary: {
+      'zh-TW': '先統一三語類別與自訂標籤，再看長條與累積百分比，並把前段原因寫進交接與成績書。',
+      ja: 'まず三言語分類とカスタムタグを揃え、棒グラフと累積％を見て、上位原因を引き継ぎと成績書へ残します。',
+      en: 'Align the trilingual classes and custom tags first, then read bars plus cumulative %, and write the leading causes into handover and certificates.',
+    },
+    tags: {
+      'zh-TW': ['Pareto', '80/20', '缺陷分類', '刮傷', '污漬', '缺料', '變形', '異物'],
+      ja: ['Pareto', '80/20', '欠陥分類', 'キズ', '汚れ', '欠品', '変形', '異物'],
+      en: ['Pareto', '80/20', 'defect class', 'scratch', 'stain', 'missing', 'deform', 'foreign matter'],
+    },
+    body: {
+      'zh-TW': [
+        '內建類別為刮傷 Scratch、污漬 Stain、缺料 Missing、變形 Deform、異物 Foreign Matter、其他 Other。班會討論時請用同一套名稱，不要同一刮傷有人寫刮痕、有人寫擦傷。',
+        '現場若有製程專用缺陷，由管理員新增自訂標籤。標籤宜少而穩，避免每天新增近義詞，否則 Pareto 會被拆散。',
+        'Pareto 長條圖看件數高低，累積百分比看前幾類是否已涵蓋約八成不良。先處理前段原因，通常比同時追所有零星缺陷有效。',
+        '前段缺陷會進入三班交接報告與 A4 批號成績書。交接時寫下當班第一名缺陷與已做處置，下一班才接得上。',
+        '分類錯誤會讓 Pareto 失真。覆核時打開熱力圖，確認熱區位置與所選類別一致；不一致就更正標籤，不要改判定結果來遷就報表。',
+      ],
+      ja: [
+        '内蔵分類はキズ Scratch、汚れ Stain、欠品 Missing、変形 Deform、異物 Foreign Matter、その他 Other です。朝会では同じ名称を使い、同じキズを人によって別名で書かないでください。',
+        '工程固有の欠陥がある場合は、管理者がカスタムタグを追加します。タグは少なく安定させ、毎日近い言い換えを増やさないでください。増やすと Pareto が分散します。',
+        'Pareto の棒グラフは件数の高低、累積％は上位何分類で不良の約 8 割を占めるかを見ます。上位原因から直す方が、細かな不良を同時に追うより効果的です。',
+        '上位欠陥は 3 交代引き継ぎ帳票と A4 ロット成績書へ入ります。引き継ぎでは当番の第 1 位欠陥と実施した処置を書き、次番が続けられるようにします。',
+        '分類ミスは Pareto を歪めます。再確認ではヒートマップを開き、ホットスポット位置と選んだ分類が一致するか見ます。不一致ならラベルを直し、帳票合わせのために判定結果を変えないでください。',
+      ],
+      en: [
+        'The built-in classes are Scratch 刮傷, Stain 污漬, Missing 缺料, Deform 變形, Foreign Matter 異物, and Other 其他. Use the same names in shift meetings so one scratch is not written three different ways.',
+        'If the process has a unique defect, an Admin can add a custom tag. Keep the tag list small and stable; adding near-synonyms every day splits the Pareto bars.',
+        'Pareto bars show which classes are largest; cumulative % shows whether the first few classes already cover about 80% of defects. Fixing the leading causes is usually more effective than chasing every rare defect at once.',
+        'Leading defects flow into 3-shift handover reports and A4 lot certificates. At handover, write the shift’s top defect and the action already taken so the next crew can continue.',
+        'Wrong classes distort Pareto. During review, open the heatmap and confirm the hotspot matches the chosen class. If it does not, correct the tag; do not change the judgment just to tidy the report.',
+      ],
+    },
+  },
+  {
+    id: 'heatmap-opacity',
+    category: 'tuning',
+    title: {
+      'zh-TW': '熱力圖開關與透明度：怎樣才看得清缺陷又不遮住原圖',
+      ja: 'ヒートマップの切替と透明度：欠陥を見やすくし、原画像を隠さない',
+      en: 'Heatmap toggle and opacity: seeing the defect without hiding the original image',
+    },
+    summary: {
+      'zh-TW': '即時檢查與紀錄都能開關疊加；透明度依光線調整，熱區落在反光時先修光學。',
+      ja: 'ライブ検査と履歴の両方で重ね表示を切り替え、照明に合わせて透明度を調整し、反射に乗る場合は先に光学を直します。',
+      en: 'Live inspection and History can both toggle the overlay; set opacity to the lighting, and fix optics first if hotspots sit on glare.',
+    },
+    tags: {
+      'zh-TW': ['熱力圖', '透明度', '疊加', '反光', 'ROI'],
+      ja: ['ヒートマップ', '透明度', '重ね表示', '反射', 'ROI'],
+      en: ['heatmap', 'opacity', 'overlay', 'glare', 'ROI'],
+    },
+    body: {
+      'zh-TW': [
+        '即時檢查與檢查紀錄都可以開關異常熱力圖。需要看原圖紋理時關掉；需要立刻指出刮傷或污漬位置時再開。',
+        '透明度滑桿用來避免兩種極端：太濃會把工件輪廓蓋掉，太淡則現場看不出熱區。請在該站實際燈光下調一次，並寫進作業指導。',
+        '若熱區總是落在反光點、治具邊緣或背景字，問題多半在光學或 ROI，不是透明度。先調燈、遮光與檢查框。',
+        '多工位時逐站看熱力圖，找出最先出現異常的角度，再選缺陷分類。不要只看合成 NG 而不回看各站畫面。',
+        '熱力圖協助定位與覆核，最終剔除仍以 OK／NG 與 Fail-Safe 合成判定為準。',
+      ],
+      ja: [
+        'ライブ検査と検査履歴の両方で異常ヒートマップを切り替えられます。原画像の質感を見たいときはオフ、キズや汚れの位置をすぐ示したいときはオンにします。',
+        '透明度スライダーは両極端を避けるためのものです。濃すぎると輪郭が隠れ、薄すぎるとホットスポットが見えません。そのステーションの実照明で一度合わせ、作業指導へ書いてください。',
+        'ホットスポットがいつも反射点、治具エッジ、背景文字に乗るなら、原因は透明度ではなく光学か ROI であることが多いです。先に照明、遮光、検査枠を直します。',
+        '複数ステーションではステーションごとにヒートマップを見て、最初に異常が出た角度を特定してから欠陥分類を選びます。合成 NG だけを見て各ステーション画面を戻さない運用は避けます。',
+        'ヒートマップは位置特定と再確認を助けますが、最終排出は OK／NG と Fail-Safe の合成判定に従います。',
+      ],
+      en: [
+        'Live inspection and History can both toggle the anomaly heatmap. Turn it off when you need the original texture; turn it on when you need to point at a scratch or stain immediately.',
+        'The opacity slider avoids two extremes: too strong hides the part outline, too weak hides the hotspot. Set it once under that station’s real lighting and write the value into the work instruction.',
+        'If hotspots always sit on glare, fixture edges, or background text, the problem is usually optics or ROI, not opacity. Fix lighting, shrouding, and the inspection box first.',
+        'On a multi-station job, review the heatmap station by station, find the angle that showed the anomaly first, then choose the defect class. Do not stop at the combined NG without looking back at each station view.',
+        'The heatmap helps localization and review; final reject still follows the combined OK / NG and Fail-Safe verdict.',
+      ],
+    },
+  },
+  {
+    id: 'pilot-fat-sat',
+    category: 'delivery',
+    title: {
+      'zh-TW': 'Pilot SOP、FAT 與 SAT 要分開簽，不要一次混在試產裡',
+      ja: 'Pilot SOP、FAT、SAT は分けて承認し、試作に混ぜない',
+      en: 'Sign Pilot SOP, FAT, and SAT separately instead of mixing them into one trial',
+    },
+    summary: {
+      'zh-TW': '試產確認能跑；FAT 用量測報告證明；SAT 在客戶現場把同一套標準再走一次。',
+      ja: '試作は動くことの確認、FAT は測定帳票での証明、SAT は顧客現場で同じ基準をもう一度通すことです。',
+      en: 'Pilot proves the line can run; FAT proves it with measured reports; SAT repeats the same standard on the customer site.',
+    },
+    tags: {
+      'zh-TW': ['Pilot', 'SOP', 'FAT', 'SAT', '雙語清單', '授權對照'],
+      ja: ['Pilot', 'SOP', 'FAT', 'SAT', '二言語リスト', 'ライセンス対照'],
+      en: ['Pilot', 'SOP', 'FAT', 'SAT', 'bilingual checklist', 'license matrix'],
+    },
+    body: {
+      'zh-TW': [
+        'Pilot SOP 用來把系統跑起來：授權與工位上限、首次登入、光學、品種、嚴格度、Fail-Safe、熱力圖與缺陷分類。這一步證明流程走得通，還不是量產放行。',
+        'FAT 在工廠或約定測試環境執行。用獨立 OK/NG 測試集產出漏檢率、誤殺率與可列印報告。多工位方案要加測各站 OK、單站 NG、單站 Fail-Safe，以及合成判定是否送到停線、PLC 與 MES。',
+        'SAT 在客戶現場執行。核對實際相機、治具、觸發、網路、PLC／MES、條碼、Pareto 報告與三班交接。雙語清單讓雙方用同一套勾選項目。',
+        '四階方案對照以授權為準：標準 1 站、Plus／TEXT 最多 2 站、Pro 最多 4 站且含工廠整合。SAT 時不要驗收未購買的工位或介面。',
+        'FAT 與 SAT 都簽核後才凍結品種與光學。只完成試產、沒有量化報告或現場回路測試，不應當成交付完成。',
+      ],
+      ja: [
+        'Pilot SOP はシステムを立ち上げるための手順です。ライセンスとステーション上限、初回ログイン、光学、品種、厳格度、Fail-Safe、ヒートマップ、欠陥分類を確認します。この段階は手順が通ることの確認であり、量産の通過ではありません。',
+        'FAT は工場または合意した試験環境で行います。独立した OK/NG テストセットで見逃し率、過検出率、印刷可能な帳票を出します。複数ステーションでは各ステーション OK、1 ステーション NG、1 ステーション Fail-Safe、および合成判定が停止、PLC、MES へ届くことも追加します。',
+        'SAT は顧客現場で行います。実カメラ、治具、トリガ、ネットワーク、PLC／MES、バーコード、Pareto 帳票、3 交代引き継ぎを確認します。二言語チェックリストで双方が同じ項目を確認します。',
+        '4 グレード対照はライセンスに従います。標準 1 ステーション、Plus／TEXT は最大 2、Pro は最大 4 で工場連携を含みます。SAT で未購入のステーションやインターフェースを受入対象にしないでください。',
+        'FAT と SAT の両方に承認が出てから品種と光学を凍結します。試作だけ終わり、定量帳票や現場回路試験がない状態を納入完了としないでください。',
+      ],
+      en: [
+        'The Pilot SOP is how the system is brought up: license and station limit, first login, optics, recipe, strictness, Fail-Safe, heatmap, and defect classification. This step proves the flow can run; it is not production release.',
+        'FAT runs in the factory or an agreed test environment. Independent OK/NG sets produce miss rate, false reject rate, and a printable report. Multi-station editions should add all-stations OK, one-station NG, one-station Fail-Safe, and a check that the combined verdict reaches stop-line, PLC, and MES.',
+        'SAT runs on the customer line. Check the real cameras, fixtures, triggers, network, PLC / MES, barcodes, Pareto reports, and 3-shift handover. The bilingual checklist lets both sides tick the same items.',
+        'The 4-edition matrix follows licensing: Standard has 1 station, Plus / TEXT have up to 2, and Pro has up to 4 plus factory integration. Do not accept unpurchased stations or interfaces during SAT.',
+        'Freeze recipe and optics only after both FAT and SAT are signed. A finished pilot without a quantitative report or a live-circuit test is not a completed delivery.',
       ],
     },
   },

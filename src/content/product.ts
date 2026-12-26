@@ -13,9 +13,9 @@ export const productCopy = {
   } satisfies Localized,
   subtitle: {
     'zh-TW':
-      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯，以及 SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告。',
-    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡に加え、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票まで備えています。',
-    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, plus SPC process-drift early warning, recipe versioning with one-click rollback, and 3-shift handover reports.',
+      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。用良品照片就能在約 30 秒內建立第一個檢查品種，並在 Intel CPU 上完成高速判定。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯、SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20 分析、異常熱力圖疊加，並提供商用 Pilot SOP 與 FAT／SAT 交付。',
+    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。良品写真だけで約 30 秒で最初の品種を立ち上げ、Intel CPU 上で高速判定します。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票に加え、複数ステーション／複数カメラの同期検査、NG 欠陥分類と Pareto 80/20 分析、異常ヒートマップ重ね表示、商用 Pilot SOP と FAT／SAT 納入まで備えています。',
+    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. Teach a recipe from OK photos in about 30 seconds, then inspect at high speed on an Intel CPU. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC process-drift early warning, recipe versioning with one-click rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20 analytics, anomaly heatmap overlay, and commercial Pilot SOP / FAT-SAT delivery.',
   } satisfies Localized,
   ctaDocs: { 'zh-TW': '閱讀快速上手', ja: 'クイックスタート', en: 'Read the quickstart' },
   ctaDl: { 'zh-TW': '前往下載', ja: 'ダウンロードへ', en: 'Go to downloads' },
@@ -59,9 +59,9 @@ export const productCopy = {
   } satisfies Localized,
   factoryLead: {
     'zh-TW':
-      'KensaEye 已從快速建品種，擴充為可驗收、可追溯、可離線維運，能與 PLC、OPC-UA、MES 及條碼工單整合，並以 SPC 預警、品種版本回滾與三班交接支援日常品保。以下能力以公開產品層級說明，不含內部實作細節。',
-    ja: 'KensaEye は品種の素早い立ち上げに加え、受入・トレーサビリティ・オフライン保守、PLC、OPC-UA、MES、バーコード作業指示との連携、さらに SPC 早期警報、品種バージョンのロールバック、3 交代引き継ぎまで担う工場向け検査システムです。以下は公開製品レベルの説明であり、内部実装の詳細は含みません。',
-    en: 'KensaEye now covers more than fast recipe setup: factory acceptance, traceability, air-gapped maintenance, integration with PLC, OPC-UA, MES, and barcode work orders, plus SPC early warning, recipe rollback, and 3-shift handover for daily QA. The notes below stay at the public product level and omit internal implementation detail.',
+      'KensaEye 已從快速建品種，擴充為可驗收、可追溯、可離線維運，能與 PLC、OPC-UA、MES 及條碼工單整合，並以 SPC 預警、品種版本回滾、三班交接、多工位同步檢查、缺陷 Pareto 分析、熱力圖疊加，以及 Pilot SOP／FAT-SAT 支援日常品保與商用交付。以下能力以公開產品層級說明，不含內部實作細節。',
+    ja: 'KensaEye は品種の素早い立ち上げに加え、受入・トレーサビリティ・オフライン保守、PLC、OPC-UA、MES、バーコード作業指示との連携、さらに SPC 早期警報、品種バージョンのロールバック、3 交代引き継ぎ、複数ステーション同期検査、欠陥 Pareto 分析、ヒートマップ重ね表示、Pilot SOP／FAT-SAT まで担う工場向け検査システムです。以下は公開製品レベルの説明であり、内部実装の詳細は含みません。',
+    en: 'KensaEye now covers more than fast recipe setup: factory acceptance, traceability, air-gapped maintenance, integration with PLC, OPC-UA, MES, and barcode work orders, plus SPC early warning, recipe rollback, 3-shift handover, multi-station synchronized inspection, defect Pareto analytics, heatmap overlay, and Pilot SOP / FAT-SAT for daily QA and commercial delivery. The notes below stay at the public product level and omit internal implementation detail.',
   } satisfies Localized,
   factory: [
     {
@@ -124,9 +124,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '角色權限分為操作員／工程師／管理員。ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV。每日／批號良率與 Top-NG 分析，以及含 NG 縮圖與擔當／確認／承認蓋章欄的 A4 批號檢驗成績書，支援現場簽核。',
-        ja: '役割はオペレータ／エンジニア／管理者。ISO 9001 / IATF 16949 運用向けに監査証跡 CSV を書き出せます。日次／ロット歩留まりと Top-NG 分析、NG サムネイルと担当／確認／承認の押印欄付き A4 ロット検査成績書で現場承認を残せます。',
-        en: 'Roles are Operator / Engineer / Admin. ISO 9001 / IATF 16949 operations can export an audit-trail CSV. Daily and lot yield analytics, Top-NG breakdown, and an A4 lot certificate with NG thumbnails plus 擔當／確認／承認 sign-off stamps support shop-floor approval.',
+          '角色權限分為操作員／工程師／管理員。ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV。每日／批號良率、NG 缺陷分類與 Pareto 80/20 分析，以及含 NG 縮圖、前段缺陷與擔當／確認／承認蓋章欄的 A4 批號檢驗成績書，支援現場簽核。',
+        ja: '役割はオペレータ／エンジニア／管理者。ISO 9001 / IATF 16949 運用向けに監査証跡 CSV を書き出せます。日次／ロット歩留まり、NG 欠陥分類と Pareto 80/20 分析、NG サムネイル、上位欠陥、担当／確認／承認の押印欄付き A4 ロット検査成績書で現場承認を残せます。',
+        en: 'Roles are Operator / Engineer / Admin. ISO 9001 / IATF 16949 operations can export an audit-trail CSV. Daily and lot yield analytics, NG defect classification with Pareto 80/20, and an A4 lot certificate with NG thumbnails, leading defects, and 擔當／確認／承認 sign-off stamps support shop-floor approval.',
       },
     },
     {
@@ -241,9 +241,61 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '可自訂早班／中班／晚班時段，彙整當班檢查件數、良率、主要 NG 原因，以及停線與 SPC 事件。可列印含班長／品保簽核欄的 A4 交接單，並匯出 UTF-8 BOM CSV。',
-        ja: '朝番／中番／夜番の時間帯を設定でき、当番の検査件数、歩留まり、主な NG 原因、停止と SPC イベントをまとめます。班長／品質の押印欄付き A4 引き継ぎ票を印刷でき、UTF-8 BOM 付き CSV も書き出せます。',
-        en: 'Configure Morning / Swing / Night windows to summarize shift inspection totals, yield %, top NG causes, and stop-line plus SPC events. Print an A4 Shift Handover Sheet with shift-lead / QA sign-off boxes, and export a UTF-8 BOM CSV.',
+          '可自訂早班／中班／晚班時段，彙整當班檢查件數、良率、主要 NG 原因、Pareto 前段缺陷，以及停線與 SPC 事件。可列印含班長／品保簽核欄的 A4 交接單，並匯出 UTF-8 BOM CSV。',
+        ja: '朝番／中番／夜番の時間帯を設定でき、当番の検査件数、歩留まり、主な NG 原因、Pareto 上位欠陥、停止と SPC イベントをまとめます。班長／品質の押印欄付き A4 引き継ぎ票を印刷でき、UTF-8 BOM 付き CSV も書き出せます。',
+        en: 'Configure Morning / Swing / Night windows to summarize shift inspection totals, yield %, top NG causes, leading Pareto defects, and stop-line plus SPC events. Print an A4 Shift Handover Sheet with shift-lead / QA sign-off boxes, and export a UTF-8 BOM CSV.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '多工位／多相機同步檢查',
+        ja: '複数ステーション／複数カメラの同期検査',
+        en: 'Multi-station / multi-camera synchronized inspection',
+      },
+      body: {
+        'zh-TW':
+          '同一台工控機可同時檢查多個角度或工位。授權上限為：標準版 1 站、KensaEye+／KensaEye TEXT 最多 2 站、KensaEye Pro 最多 4 站。任一工位 NG 或 Fail-Safe，會合成工件 NG／FAIL-SAFE 判定，並自動傳送到停線警報、PLC 與 MES。',
+        ja: '1 台の産業 PC で複数の角度やステーションを同時に検査できます。ライセンス上限は標準 1 ステーション、KensaEye+／KensaEye TEXT は最大 2 ステーション、KensaEye Pro は最大 4 ステーションです。いずれかのステーションが NG または Fail-Safe になると、ワークの NG／FAIL-SAFE 判定へ合成され、停止アラーム、PLC、MES へ自動伝達されます。',
+        en: 'One industrial PC can inspect multiple angles or stations at the same time. License limits are 1 station on Standard, up to 2 stations on KensaEye+ / KensaEye TEXT, and up to 4 stations on KensaEye Pro. Any station NG or Fail-Safe becomes a combined workpiece NG / FAIL-SAFE verdict and is propagated automatically to stop-line alerts, PLC, and MES.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': 'NG 缺陷分類與 Pareto 80/20 分析',
+        ja: 'NG 欠陥分類と Pareto 80/20 分析',
+        en: 'NG defect classification and Pareto 80/20 analytics',
+      },
+      body: {
+        'zh-TW':
+          '內建三語缺陷類別：刮傷 Scratch、污漬 Stain、缺料 Missing、變形 Deform、異物 Foreign Matter、其他 Other，並可由管理員新增自訂標籤。Pareto 長條圖與累積百分比標出前段缺陷，並直接帶入三班交接報告與 A4 批號檢驗成績書。',
+        ja: '三言語の欠陥分類を内蔵します：キズ Scratch、汚れ Stain、欠品 Missing、変形 Deform、異物 Foreign Matter、その他 Other。管理者は独自タグを追加できます。Pareto 棒グラフと累積％が上位欠陥を示し、3 交代引き継ぎ帳票と A4 ロット検査成績書へ直接反映されます。',
+        en: 'Built-in trilingual defect categories are Scratch 刮傷, Stain 污漬, Missing 缺料, Deform 變形, Foreign Matter 異物, and Other 其他, plus admin-customizable tags. A Pareto bar chart with cumulative % highlights the leading defects and feeds directly into 3-shift handover reports and A4 lot certificates.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '異常熱力圖疊加',
+        ja: '異常ヒートマップ重ね表示',
+        en: 'Anomaly heatmap overlay',
+      },
+      body: {
+        'zh-TW':
+          '即時檢查與檢查紀錄畫面都可開關異常熱力圖，並以透明度滑桿調整疊加強度，方便現場立刻定位刮傷、污漬、缺料或其他缺陷位置。',
+        ja: 'ライブ検査画面と履歴画面の両方で異常ヒートマップを切り替え、透明度スライダーで重ね具合を調整できます。キズ、汚れ、欠品などの位置を現場ですぐ特定できます。',
+        en: 'Live inspection and History views can toggle the anomaly heatmap and adjust overlay strength with an opacity slider, so operators can locate scratches, stains, missing features, or other defects at a glance.',
+      },
+    },
+    {
+      title: {
+        'zh-TW': '商用現場交付：Pilot SOP 與 FAT／SAT',
+        ja: '商用現場納入：Pilot SOP と FAT／SAT',
+        en: 'Commercial field delivery: Pilot SOP and FAT / SAT',
+      },
+      body: {
+        'zh-TW':
+          '導入流程提供結構化 Pilot SOP、雙語 FAT／SAT 驗收清單，以及與 KensaEye 授權對齊的四階方案對照，方便試產、工廠驗收與現場驗收依同一套標準簽核。',
+        ja: '導入手順として、構造化した Pilot SOP、二言語の FAT／SAT 受入チェックリスト、KensaEye ライセンスに合わせた 4 グレード対照を用意し、試作、工場受入、現地受入を同じ基準で承認できます。',
+        en: 'Rollout includes a structured Pilot SOP, a bilingual FAT / SAT acceptance checklist, and a 4-edition matrix aligned with KensaEye licensing, so pilot, factory acceptance, and site acceptance can sign off against the same standard.',
       },
     },
   ],
@@ -342,9 +394,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '檢查執行、品種與 AI 學習、檢查紀錄、設備設定。大字 OK／NG、紅色熱力圖、空白鍵單次檢查，適合非工程背景的品管人員。',
-        ja: '検査実行、品種・AI学習、検査履歴、機器設定。大きな OK/NG 表示、赤色ヒートマップ、Space キーでの単発検査に対応し、非エンジニアの現場担当者でも扱えます。',
-        en: 'Inspect, Recipes & AI Training, History & Reports, and Device Settings. Large OK/NG type, red heatmaps, and Space-bar single shots are designed for QC staff without an engineering background.',
+          '檢查執行、品種與 AI 學習、檢查紀錄、設備設定。大字 OK／NG、可開關並調整透明度的異常熱力圖、空白鍵單次檢查，適合非工程背景的品管人員。',
+        ja: '検査実行、品種・AI学習、検査履歴、機器設定。大きな OK/NG 表示、切替と透明度調整ができる異常ヒートマップ、Space キーでの単発検査に対応し、非エンジニアの現場担当者でも扱えます。',
+        en: 'Inspect, Recipes & AI Training, History & Reports, and Device Settings. Large OK/NG type, a toggleable anomaly heatmap with opacity control, and Space-bar single shots are designed for QC staff without an engineering background.',
       },
     },
     {
@@ -355,9 +407,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '可產出含 NG 實拍照、條碼／序號與檢驗／覆核／承認蓋章欄的 A4 PDF，以及三班 A4 交接單。KensaEye Pro 可整合三菱 SLMP、Omron FINS、Modbus TCP 雙模式、OPC-UA 遙測（含 spcStatus）、MES 暫存轉送與 LINE WORKS；外部 HTTP 觸發需通過操作員或 API 權杖驗證。',
-        ja: 'NG 実写、バーコード／シリアル、検印欄（検査／照査／承認）付きの A4 PDF と、3 交代の A4 引き継ぎ票を出力できます。KensaEye Pro は三菱 SLMP、オムロン FINS、Modbus TCP デュアルモード、OPC-UA テレメトリ（spcStatus を含む）、MES 蓄積転送、LINE WORKS に対応。外部 HTTP トリガはオペレータまたは API トークン認証が必要です。',
-        en: 'Export an A4 PDF with NG photos, barcode / serial values, and inspection / review / approval stamp fields, plus a 3-shift A4 handover sheet. KensaEye Pro integrates Mitsubishi SLMP, Omron FINS, Modbus TCP dual mode, OPC-UA telemetry including spcStatus, MES store-and-forward, and LINE WORKS. External HTTP triggers require an authenticated operator or API token.',
+          '可產出含 NG 實拍照、缺陷分類、Pareto 前段原因、條碼／序號與檢驗／覆核／承認蓋章欄的 A4 PDF，以及三班 A4 交接單。KensaEye Pro 可整合三菱 SLMP、Omron FINS、Modbus TCP 雙模式、OPC-UA 遙測（含 spcStatus）、MES 暫存轉送與 LINE WORKS；多工位合成 NG／FAIL-SAFE 會一併送到停線警報、PLC 與 MES。外部 HTTP 觸發需通過操作員或 API 權杖驗證。',
+        ja: 'NG 実写、欠陥分類、Pareto 上位原因、バーコード／シリアル、検印欄（検査／照査／承認）付きの A4 PDF と、3 交代の A4 引き継ぎ票を出力できます。KensaEye Pro は三菱 SLMP、オムロン FINS、Modbus TCP デュアルモード、OPC-UA テレメトリ（spcStatus を含む）、MES 蓄積転送、LINE WORKS に対応。複数ステーションの合成 NG／FAIL-SAFE は停止アラーム、PLC、MES へも送られます。外部 HTTP トリガはオペレータまたは API トークン認証が必要です。',
+        en: 'Export an A4 PDF with NG photos, defect classes, leading Pareto causes, barcode / serial values, and inspection / review / approval stamp fields, plus a 3-shift A4 handover sheet. KensaEye Pro integrates Mitsubishi SLMP, Omron FINS, Modbus TCP dual mode, OPC-UA telemetry including spcStatus, MES store-and-forward, and LINE WORKS. A combined multi-station NG / FAIL-SAFE verdict is also sent to stop-line alerts, PLC, and MES. External HTTP triggers require an authenticated operator or API token.',
       },
     },
   ],
@@ -410,33 +462,33 @@ export const productCopy = {
     {
       name: 'KensaEye',
       role: {
-        'zh-TW': '標準版 · 外觀與防呆',
-        ja: '標準版 · 外観とポカヨケ',
-        en: 'Standard · appearance and poka-yoke',
+        'zh-TW': '標準版 · 外觀、防呆與 1 站檢查',
+        ja: '標準版 · 外観、ポカヨケ、1 ステーション検査',
+        en: 'Standard · appearance, poka-yoke, and 1-station inspection',
       },
     },
     {
       name: 'KensaEye+',
       role: {
-        'zh-TW': '形狀尺寸版 · 對位與實寸',
-        ja: '形状寸法版 · 位置補正と実寸',
-        en: 'Metrology · alignment and millimetres',
+        'zh-TW': '形狀尺寸版 · 對位、實寸與最多 2 站',
+        ja: '形状寸法版 · 位置補正、実寸、最大 2 ステーション',
+        en: 'Metrology · alignment, millimetres, and up to 2 stations',
       },
     },
     {
       name: 'KensaEye TEXT',
       role: {
-        'zh-TW': '文字版 · 印字與效期',
-        ja: '文字版 · 印字と賞味期限',
-        en: 'Text · print and date codes',
+        'zh-TW': '文字版 · 印字、效期與最多 2 站',
+        ja: '文字版 · 印字、賞味期限、最大 2 ステーション',
+        en: 'Text · print, date codes, and up to 2 stations',
       },
     },
     {
       name: 'KensaEye Pro',
       role: {
-        'zh-TW': '產線旗艦 · 複合判定、PLC、OPC-UA、MES 與 SPC 狀態',
-        ja: 'ライン旗艦 · 複合判定、PLC、OPC-UA、MES、SPC 状態',
-        en: 'Line flagship · multi-stage AI, PLC, OPC-UA, MES, and SPC status',
+        'zh-TW': '產線旗艦 · 最多 4 站同步、複合判定、PLC、OPC-UA、MES 與 SPC 狀態',
+        ja: 'ライン旗艦 · 最大 4 ステーション同期、複合判定、PLC、OPC-UA、MES、SPC 状態',
+        en: 'Line flagship · up to 4-station sync, multi-stage AI, PLC, OPC-UA, MES, and SPC status',
       },
     },
   ],
@@ -633,6 +685,94 @@ export const productCopy = {
         'zh-TW': '出荷檢驗成績書 PDF／Excel',
         ja: '出荷検査成績書 PDF／Excel',
         en: 'Shipping inspection report PDF / Excel',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '多工位／多相機同步檢查（標準 1 站）',
+        ja: '複数ステーション／複数カメラ同期検査（標準 1 ステーション）',
+        en: 'Multi-station / multi-camera synchronized inspection (Standard: 1 station)',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '最多 2 站同步檢查',
+        ja: '最大 2 ステーションの同期検査',
+        en: 'Synchronized inspection on up to 2 stations',
+      },
+      standard: false,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '最多 4 站同步檢查',
+        ja: '最大 4 ステーションの同期検査',
+        en: 'Synchronized inspection on up to 4 stations',
+      },
+      standard: false,
+      plus: false,
+      text: false,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '任一工位 NG／Fail-Safe 合成工件判定，並傳送停線、PLC 與 MES',
+        ja: 'いずれかのステーション NG／Fail-Safe をワーク判定へ合成し、停止・PLC・MES へ伝達',
+        en: 'Any-station NG / Fail-Safe combined into the workpiece verdict and sent to stop-line, PLC, and MES',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': 'NG 缺陷分類（三語內建類別與管理員自訂標籤）',
+        ja: 'NG 欠陥分類（三言語の内蔵分類と管理者カスタムタグ）',
+        en: 'NG defect classification (trilingual built-in categories and admin tags)',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': 'Pareto 80/20 長條圖與累積百分比，帶入交接報告與 A4 成績書',
+        ja: 'Pareto 80/20 棒グラフと累積％、引き継ぎ帳票と A4 成績書へ反映',
+        en: 'Pareto 80/20 bar + cumulative % chart, fed into handover reports and A4 certificates',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '即時檢查與紀錄畫面可開關熱力圖並調整透明度',
+        ja: 'ライブ検査と履歴画面でヒートマップ切替と透明度調整',
+        en: 'Toggleable heatmap with opacity slider on live inspection and History',
+      },
+      standard: true,
+      plus: true,
+      text: true,
+      pro: true,
+    },
+    {
+      feature: {
+        'zh-TW': '商用 Pilot SOP 與雙語 FAT／SAT 驗收清單',
+        ja: '商用 Pilot SOP と二言語 FAT／SAT 受入チェックリスト',
+        en: 'Commercial Pilot SOP and bilingual FAT / SAT acceptance checklist',
       },
       standard: true,
       plus: true,
