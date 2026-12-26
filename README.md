@@ -29,11 +29,11 @@ The production preview is served under the same `/kensaeye-web/` base path used 
 
 | Route | Purpose |
 | --- | --- |
-| `/product` | Product overview, BSeq™, factory capabilities, 4-edition comparison |
-| `/docs` | Operator manual, onboarding, RBAC, acceptance, Fail-Safe, backup, certificates, PLC / Modbus TCP, OPC-UA, MES, barcode traceability, SPC, recipe rollback, 3-shift handover, multi-station sync, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT |
-| `/wiki` | Shop-floor knowledge base, including acceptance, Fail-Safe, air-gap, ISO, factory system integration, process control / handover, and commercial rollout / delivery |
-| `/support` | Checklist, licensing, support bundle, SHA-256 updates, factory-integration FAQ, SPC / rollback / handover FAQ, multi-station / Pareto / FAT-SAT FAQ, contact |
-| `/dl` | Packages, sales decks, A4 sheet, manuals, requirements, Phase 1–7 changelog |
+| `/product` | Product overview, Engine v2.3, verified CPU benchmarks, BSeq™, factory capabilities, 4-edition comparison |
+| `/docs` | Operator manual, Engine v2.3 / OpenVINO backbone, onboarding, RBAC, acceptance, Fail-Safe, backup, certificates, PLC / Modbus TCP, OPC-UA, MES, barcode traceability, SPC, recipe rollback, 3-shift handover, multi-station sync, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT |
+| `/wiki` | Shop-floor knowledge base, including kensaeye-bench strictness, CPU / OpenVINO notes, acceptance, Fail-Safe, air-gap, ISO, factory system integration, process control / handover, and commercial rollout / delivery |
+| `/support` | Checklist, licensing, support bundle, SHA-256 updates, CPU hardware FAQ, acceptance FAQ, factory-integration FAQ, SPC / rollback / handover FAQ, multi-station / Pareto / FAT-SAT FAQ, contact |
+| `/dl` | Packages, sales decks, A4 sheet, manuals, requirements, Engine v2.3 notes, Phase 1–7 changelog |
 
 UI languages: 繁體中文 (default), 日本語, English. The choice is stored in `localStorage` key `kensaeye-locale`.
 
@@ -73,4 +73,6 @@ Refresh-safe routes are produced by copying `index.html` into `dist/product`, `d
 - Phase 5 factory integration (Modbus TCP dual mode, OPC-UA telemetry, MES store-and-forward, barcode / serial traceability, MES token redaction) is documented at the public product level for KensaEye Pro where noted.
 - Phase 6 process control (SPC drift early warning, recipe versioning / one-click rollback, 3-shift handover reports, OPC-UA `spcStatus`) is documented at the public product level.
 - Phase 7 commercial inspection (multi-station / multi-camera synchronized inspection with edition station limits, NG defect classification and Pareto 80/20 analytics, anomaly heatmap overlay with opacity, Pilot SOP and bilingual FAT/SAT delivery) is documented at the public product level.
-- The CPU pipeline is described as **Powered by BSeq™** at the commercial level only. Do not add formulas, kernel weights, or implementation details to this site.
+- The CPU pipeline is described as **Powered by BSeq™** at the commercial level only: it preserves fine micro-surface details during high-resolution downscaling for sharper defect detection without a discrete GPU. Do not add formulas, kernel weights, or implementation details to this site.
+- Public Engine v2.3 figures on this site are MVTec AD reference benchmarks (CIC_NB, Intel Core Ultra 9 185H, CPU-only, OpenVINO, 30 OK training samples per category). Production accuracy depends on lighting, optics, and per-product `kensaeye-bench` calibration.
+- Keep `src/config/site.ts` download URL and SHA-256 placeholders empty until the official signed packages are published.

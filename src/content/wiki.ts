@@ -28,9 +28,9 @@ export const wikiIntro = {
   title: { 'zh-TW': '工業外觀檢查知識庫', ja: '産業外観検査ナレッジ', en: 'Industrial visual inspection wiki' },
   lead: {
     'zh-TW':
-      '給現場導入與日常維運使用的實務筆記，涵蓋光學、驗收、Fail-Safe、離線維運、ISO 追溯、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。可用關鍵字搜尋，並以分類標籤篩選。',
-    ja: '導入と日常運用のための実務メモです。光学、受入、Fail-Safe、オフライン保守、ISO トレーサビリティ、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を扱い、キーワード検索と分類タグで絞り込めます。',
-    en: 'Practical notes for rollout and daily operation, including optics, acceptance, Fail-Safe, air-gapped maintenance, ISO traceability, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial tracing, SPC drift early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT. Search by keyword and filter by category tags.',
+      '給現場導入與日常維運使用的實務筆記，涵蓋光學、Engine v2.3 嚴格度校正、免獨立 GPU 的 OpenVINO 檢查、驗收、Fail-Safe、離線維運、ISO 追溯、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。可用關鍵字搜尋，並以分類標籤篩選。',
+    ja: '導入と日常運用のための実務メモです。光学、Engine v2.3 の厳格度校正、専用 GPU 不要の OpenVINO 検査、受入、Fail-Safe、オフライン保守、ISO トレーサビリティ、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を扱い、キーワード検索と分類タグで絞り込めます。',
+    en: 'Practical notes for rollout and daily operation, including optics, Engine v2.3 strictness calibration, GPU-free OpenVINO inspection, acceptance, Fail-Safe, air-gapped maintenance, ISO traceability, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial tracing, SPC drift early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT. Search by keyword and filter by category tags.',
   },
 }
 
@@ -217,6 +217,90 @@ export const wikiArticles: WikiArticle[] = [
         'Re-learn is for specific cases, not for hiding a systematic optical problem. If the same spot false-calls every day, inspect lighting, fixture, and whether the ROI includes background.',
         'After a strictness change or re-learn, rerun the original NG samples and confirm required defects are still caught.',
         'After a major process change, retrain the recipe instead of endlessly patching an old model.',
+      ],
+    },
+  },
+  {
+    id: 'kensaeye-bench-strictness',
+    category: 'tuning',
+    title: {
+      'zh-TW': '用 kensaeye-bench 選定每產品嚴格度',
+      ja: 'kensaeye-bench で品種ごとの厳格度を選ぶ',
+      en: 'Choosing per-product strictness with kensaeye-bench',
+    },
+    summary: {
+      'zh-TW': '預設 50 適合高對比缺陷；細微結構或旋轉金屬件要用驗收掃描校正到 70–80。',
+      ja: '初期値 50 は高コントラスト欠陥向け。微細な構造や回転する金属部品は受入スイープで 70–80 へ校正します。',
+      en: 'Default 50 fits high-contrast defects; fine structural or rotated metal parts need an acceptance sweep toward 70–80.',
+    },
+    tags: {
+      'zh-TW': ['嚴格度', 'kensaeye-bench', 'Engine v2.3', '驗收', 'MVTec AD'],
+      ja: ['厳格度', 'kensaeye-bench', 'Engine v2.3', '受入', 'MVTec AD'],
+      en: ['strictness', 'kensaeye-bench', 'Engine v2.3', 'acceptance', 'MVTec AD'],
+    },
+    body: {
+      'zh-TW': [
+        '嚴格度是每產品設定，不是全廠共用一個數字。先用獨立 OK／NG 測試集跑 kensaeye-bench，檢視漏檢率、誤殺率與嚴格度掃描，再儲存該品種門檻。',
+        '高對比缺陷可從預設嚴格度 50 開始。公開 MVTec AD 參考基準中，bottle（900×900）在預設 50 的準確率為 98.0%，漏檢 0%，誤殺 5%。',
+        '細微結構或旋轉金屬件通常需要較高校正。同一公開基準中，transistor（1024×1024）在預設 50 為 77.1%，校正到 80 後為 89.6%（漏檢 3.6%）；metal_nut（700×700）在預設 50 為 78.0%，校正到 70 後為 84.0%（漏檢 10.0%）。',
+        '這些數字是公開工業資料集參考值，每類 30 張良品訓練，測試機為 Intel Core Ultra 9 185H、僅 CPU、OpenVINO。實際量產準確率取決於打光、光學與每產品嚴格度校正。',
+        '選定門檻時先滿足客戶漏檢上限，再把誤殺控制在可接受範圍。光學或材料變更後重跑同一套測試，不要只憑目視抽樣。',
+      ],
+      ja: [
+        '厳格度は品種ごとの設定であり、工場全体で一つの数字を使い回しません。まず独立した OK／NG テストセットで kensaeye-bench を実行し、見逃し率、過検出率、厳格度スイープを確認してから、その品種のしきい値を保存します。',
+        '高コントラスト欠陥は初期厳格度 50 から始められます。公開 MVTec AD 参照ベンチマークでは、bottle（900×900）が初期値 50 で精度 98.0%、見逃し 0%、過検出 5% です。',
+        '微細な構造や回転する金属部品は、より高い校正が必要なことがあります。同じ公開基準では、transistor（1024×1024）が初期値 50 で 77.1%、80 へ校正すると 89.6%（見逃し 3.6%）、metal_nut（700×700）が初期値 50 で 78.0%、70 へ校正すると 84.0%（見逃し 10.0%）です。',
+        'これらの数字は公開産業データセットの参照値で、カテゴリあたり良品 30 枚で学習し、試験機は Intel Core Ultra 9 185H、CPU のみ、OpenVINO です。実際の量産精度は照明、光学、品種ごとの厳格度校正に依存します。',
+        'しきい値はまず顧客の見逃し上限を満たし、過検出を許容範囲に収めます。光学や材料が変わったら同じ試験を再実行し、目視抜き取りだけで判断しないでください。',
+      ],
+      en: [
+        'Strictness is a per-product setting, not one number for the whole plant. Run kensaeye-bench on independent OK / NG sets, review miss rate, false reject rate, and the strictness sweep, then save that recipe threshold.',
+        'High-contrast defects can start at default strictness 50. On the public MVTec AD reference benchmark, bottle (900×900) at default 50 is 98.0% accuracy, 0% miss rate, and 5% false reject.',
+        'Fine structural or rotated metal parts often need a higher calibrated value. On the same public benchmark, transistor (1024×1024) is 77.1% at default 50 and 89.6% at calibrated 80 (3.6% miss); metal_nut (700×700) is 78.0% at default 50 and 84.0% at calibrated 70 (10.0% miss).',
+        'These figures are public industrial dataset reference values, trained with 30 OK samples per category on an Intel Core Ultra 9 185H, CPU-only, OpenVINO. Actual production accuracy depends on lighting, optics, and per-product strictness calibration.',
+        'When picking a threshold, first meet the customer miss-rate limit, then keep false rejects inside the allowed band. After an optics or material change, rerun the same sets instead of relying on a visual spot check.',
+      ],
+    },
+  },
+  {
+    id: 'cpu-openvino-bseq',
+    category: 'faq',
+    title: {
+      'zh-TW': '為什麼 KensaEye 不必獨立顯示卡也能跑得快',
+      ja: 'KensaEye が専用 GPU なしでも速い理由',
+      en: 'Why KensaEye runs fast without a discrete GPU',
+    },
+    summary: {
+      'zh-TW': 'Engine v2.3 以 OpenVINO 在 CPU 上檢查，並以 Powered by BSeq™ 保留高解析縮小後的細微表面細節。',
+      ja: 'Engine v2.3 は OpenVINO で CPU 検査し、Powered by BSeq™ が高解像度縮小後も微細な表面ディテールを残します。',
+      en: 'Engine v2.3 inspects on CPU with OpenVINO, and Powered by BSeq™ keeps fine micro-surface details after high-resolution downscaling.',
+    },
+    tags: {
+      'zh-TW': ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.3', '免 GPU'],
+      ja: ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.3', 'GPU 不要'],
+      en: ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.3', 'no GPU'],
+    },
+    body: {
+      'zh-TW': [
+        'KensaEye Engine v2.3 使用 OpenVINO 雙分支架構：一路檢查全域表面缺陷，一路檢查位置感知的結構缺陷。推論可在現代 x64／Intel Core Ultra CPU 上完成，不必加裝 NVIDIA 獨立顯示卡。',
+        '安裝包內建 models\\kensaeye_backbone.onnx（約 11 MB）。系統會自動使用 CPU 或 Intel GPU 加速；若 OpenVINO 無法啟用，則改走純 Go 備援。',
+        'Powered by BSeq™ 在高解析度縮小過程中保留細微表面細節，讓缺陷檢測更銳利。公開說明只描述這項商業價值，不含內部實作。',
+        '公開 MVTec AD 參考基準（CIC_NB、Intel Core Ultra 9 185H、僅 CPU、每類 30 張良品）顯示：僅良品學習約 6.7–8.8 秒；高解析影像（700×700 至 1024×1024）P50 約 80–116 ms，比 Engine v1 快 9–12 倍。',
+        '若現場覺得變慢，先確認光學健康、相機解析度與是否誤開過多工位，再用 kensaeye-bench 查看該品種的 CPU P50／P95／P99。公開基準不能取代現場量測。',
+      ],
+      ja: [
+        'KensaEye Engine v2.3 は OpenVINO のデュアルブランチ構成です。一方は大域的な表面欠陥、もう一方は位置を考慮した構造欠陥を検査します。推論は現行の x64／Intel Core Ultra CPU で完結し、NVIDIA 専用 GPU は不要です。',
+        'インストール一式に models\\kensaeye_backbone.onnx（約 11 MB）が含まれます。CPU または Intel GPU 加速を自動選択し、OpenVINO を使えない場合は純 Go のフォールバックへ切り替わります。',
+        'Powered by BSeq™ は高解像度の縮小処理でも微細な表面ディテールを残し、欠陥検出をより鮮明にします。公開説明はこの商業価値に留め、内部実装は含みません。',
+        '公開 MVTec AD 参照ベンチマーク（CIC_NB、Intel Core Ultra 9 185H、CPU のみ、カテゴリあたり良品 30 枚）では、良品のみ学習は約 6.7–8.8 秒、高解像度画像（700×700〜1024×1024）の P50 は約 80–116 ms で、Engine v1 より 9–12 倍高速です。',
+        '現場で遅く感じる場合は、まず光学ヘルス、カメラ解像度、ステーションの開き過ぎを確認し、kensaeye-bench でその品種の CPU P50／P95／P99 を見ます。公開ベンチマークは現場測定の代わりにはなりません。',
+      ],
+      en: [
+        'KensaEye Engine v2.3 uses an OpenVINO dual-branch architecture: one branch for global surface defects, and one for position-aware structural defects. Inference completes on modern x64 / Intel Core Ultra CPUs, with no NVIDIA discrete GPU required.',
+        'The package bundles models\\kensaeye_backbone.onnx (about 11 MB). The runtime automatically uses CPU or Intel GPU acceleration, and falls back to the pure-Go path if OpenVINO cannot start.',
+        'Powered by BSeq™ preserves fine micro-surface details during high-resolution downscaling for sharper defect detection. Public notes describe this commercial value only and omit internal implementation.',
+        'Public MVTec AD reference benchmarks (CIC_NB, Intel Core Ultra 9 185H, CPU-only, 30 OK training samples per category) show OK-only learning in about 6.7–8.8 seconds and P50 of about 80–116 ms on high-resolution images (700×700 to 1024×1024), 9–12× faster than Engine v1.',
+        'If the line feels slow, first check optical health, camera resolution, and whether too many stations are open, then use kensaeye-bench to read that recipe’s CPU P50 / P95 / P99. Public benchmarks do not replace a shop-floor measurement.',
       ],
     },
   },

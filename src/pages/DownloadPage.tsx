@@ -159,7 +159,10 @@ export function DownloadPage() {
         {downloadCopy.notes.map((note) => (
           <article className="card" key={`${note.version}-${note.date}`}>
             <h3>
-              {note.version === 'Website' ? note.version : `v${note.version}`} · {note.date}
+              {note.version === 'Website' || note.version.startsWith('Engine')
+                ? note.version
+                : `v${note.version}`}{' '}
+              · {note.date}
             </h3>
             <ul>
               {t(note.items).map((item) => (

@@ -19,9 +19,9 @@ export const docsIntro = {
   title: { 'zh-TW': '操作文件與快速上手', ja: '操作ドキュメントとクイックスタート', en: 'Manual and quickstart' },
   lead: {
     'zh-TW':
-      '本文件依現場操作流程整理，涵蓋首次上手精靈、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20、異常熱力圖疊加、Pilot SOP 與 FAT／SAT 交付。內容提供繁中、日文與英文。',
-    ja: '現場手順に沿って整理し、初回オンボーディング、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション／複数カメラ同期検査、NG 欠陥分類と Pareto 80/20、異常ヒートマップ重ね表示、Pilot SOP と FAT／SAT 納入まで扱います。繁体中文・日本語・英語に対応します。',
-    en: 'This guide follows the operator workflow and now covers the first-run wizard, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC drift early warning, recipe rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20, anomaly heatmap overlay, and Pilot SOP / FAT-SAT delivery. Content is available in Traditional Chinese, Japanese, and English.',
+      '本文件依現場操作流程整理，涵蓋首次上手精靈、KensaEye Engine v2.3、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20、異常熱力圖疊加、Pilot SOP 與 FAT／SAT 交付。內容提供繁中、日文與英文。',
+    ja: '現場手順に沿って整理し、初回オンボーディング、KensaEye Engine v2.3、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション／複数カメラ同期検査、NG 欠陥分類と Pareto 80/20、異常ヒートマップ重ね表示、Pilot SOP と FAT／SAT 納入まで扱います。繁体中文・日本語・英語に対応します。',
+    en: 'This guide follows the operator workflow and now covers the first-run wizard, KensaEye Engine v2.3, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC drift early warning, recipe rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20, anomaly heatmap overlay, and Pilot SOP / FAT-SAT delivery. Content is available in Traditional Chinese, Japanese, and English.',
   },
 }
 
@@ -196,9 +196,10 @@ export const docSections: DocSection[] = [
       {
         type: 'p',
         text: {
-          'zh-TW': '保留預設「標準（9 倍自動擴增）」，按開始學習，約 2–5 秒出現完成報告。',
-          ja: '初期値の「標準（9 倍自動水増し）」のまま学習を開始し、約 2〜5 秒で完了レポートを確認します。',
-          en: 'Leave the default “Standard (9× automatic augmentation)” setting, start training, and wait about 2–5 seconds for the completion report.',
+          'zh-TW':
+            '保留預設「標準（9 倍自動擴增）」，按開始學習。公開 MVTec AD 參考基準（每類 30 張良品、標準 CPU）顯示，僅良品學習約 6.7–8.8 秒。',
+          ja: '初期値の「標準（9 倍自動水増し）」のまま学習を開始します。公開 MVTec AD 参照ベンチマーク（カテゴリあたり良品 30 枚、標準 CPU）では、良品のみ学習は約 6.7–8.8 秒です。',
+          en: 'Leave the default “Standard (9× automatic augmentation)” setting and start training. Public MVTec AD reference benchmarks (30 OK training samples per category, standard CPU) show OK-only learning in about 6.7–8.8 seconds.',
         },
       },
       {
@@ -213,9 +214,9 @@ export const docSections: DocSection[] = [
         type: 'p',
         text: {
           'zh-TW':
-            '放入不良品或載入電腦照片，左右拖曳嚴格度：往左較寬鬆以減少誤報，往右較嚴格以抓出細微刮傷。確認後儲存。',
-          ja: 'NG 品を置くか写真を読み込み、スライダーを動かします。左は緩め（過検出減）、右は厳しめ（微細キズ検出）。確認後に保存します。',
-          en: 'Place an NG part or load a photo, then move the strictness slider: left is looser to reduce false calls, right is stricter for fine scratches. Save when satisfied.',
+            '放入不良品或載入電腦照片，左右拖曳嚴格度：往左較寬鬆以減少誤報，往右較嚴格以抓出細微刮傷。高對比缺陷可先用預設 50；細微結構或旋轉金屬件請用 kensaeye-bench 評估 70–80。確認後儲存。',
+          ja: 'NG 品を置くか写真を読み込み、スライダーを動かします。左は緩め（過検出減）、右は厳しめ（微細キズ検出）。高コントラスト欠陥はまず初期値 50、微細な構造や回転する金属部品は kensaeye-bench で 70–80 を評価します。確認後に保存します。',
+          en: 'Place an NG part or load a photo, then move the strictness slider: left is looser to reduce false calls, right is stricter for fine scratches. Start at default 50 for high-contrast defects; use kensaeye-bench to evaluate 70–80 for fine structural or rotated metal parts. Save when satisfied.',
         },
       },
       {
@@ -225,6 +226,134 @@ export const docSections: DocSection[] = [
             '建立品種、調整門檻／ROI／嚴格度，或重新學習後，系統會自動留下不可竄改的版本快照。詳細差異比對與一鍵回滾請見「品種版本、差異比對與一鍵回滾」。',
           ja: '品種作成、しきい値／ROI／厳格度の変更、再学習のあと、システムは改ざんできないバージョンスナップショットを自動保存します。差分とワンクリックロールバックは「品種バージョン、差分、ワンクリックロールバック」を参照してください。',
           en: 'After recipe creation, a threshold / ROI / strictness edit, or a retrain, the system automatically stores an immutable version snapshot. See “Recipe versioning, diff, and one-click rollback” for the diff view and rollback steps.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'engine-model',
+    title: {
+      'zh-TW': 'Engine v2.3 與模型',
+      ja: 'Engine v2.3 とモデル',
+      en: 'Engine v2.3 and model',
+    },
+    summary: {
+      'zh-TW': 'OpenVINO 特徵骨幹、約 7 秒僅良品學習，以及用 kensaeye-bench 選定每產品嚴格度。',
+      ja: 'OpenVINO 特徴バックボーン、約 7 秒の良品のみ学習、kensaeye-bench による品種ごとの厳格度選定。',
+      en: 'OpenVINO feature backbone, about 7-second OK-only training, and kensaeye-bench for per-product strictness.',
+    },
+    tags: {
+      'zh-TW': ['Engine v2.3', 'OpenVINO', '學習', '嚴格度', 'kensaeye-bench'],
+      ja: ['Engine v2.3', 'OpenVINO', '学習', '厳格度', 'kensaeye-bench'],
+      en: ['Engine v2.3', 'OpenVINO', 'training', 'strictness', 'kensaeye-bench'],
+    },
+    blocks: [
+      {
+        type: 'p',
+        text: {
+          'zh-TW':
+            'KensaEye Engine v2.3 以 OpenVINO 雙分支架構在 CPU 上檢查：全域表面缺陷，以及位置感知的結構缺陷。高解析影像由 Powered by BSeq™ 直接前處理，在縮小過程中保留細微表面細節，無需獨立顯示卡。',
+          ja: 'KensaEye Engine v2.3 は OpenVINO のデュアルブランチ構成で CPU 検査します。大域的な表面欠陥と、位置を考慮した構造欠陥です。高解像度画像は Powered by BSeq™ で直接前処理し、縮小しても微細な表面ディテールを残します。専用 GPU は不要です。',
+          en: 'KensaEye Engine v2.3 inspects on OpenVINO CPU with a dual-branch architecture: global surface defects, plus position-aware structural defects. High-resolution images are pre-processed directly with Powered by BSeq™, which preserves fine micro-surface details during downscaling. No discrete GPU is required.',
+        },
+      },
+      {
+        type: 'h',
+        text: {
+          'zh-TW': '內建 OpenVINO 特徵骨幹',
+          ja: '内蔵 OpenVINO 特徴バックボーン',
+          en: 'Bundled OpenVINO feature backbone',
+        },
+      },
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '安裝包內建特徵骨幹 models\\kensaeye_backbone.onnx，約 11 MB。',
+            '系統會自動使用 CPU 或 Intel GPU 加速；若 OpenVINO 無法啟用，則改走純 Go 備援路徑。',
+            '產線工控機不必安裝 NVIDIA 獨立顯示卡。公開參考基準在 Intel Core Ultra 9 185H、僅 CPU 上完成。',
+          ],
+          ja: [
+            'インストール一式に特徴バックボーン models\\kensaeye_backbone.onnx（約 11 MB）が含まれます。',
+            'CPU または Intel GPU 加速を自動選択します。OpenVINO を使えない場合は純 Go のフォールバックへ切り替わります。',
+            'ライン PC に NVIDIA 専用 GPU は不要です。公開参照ベンチマークは Intel Core Ultra 9 185H の CPU のみで実施しました。',
+          ],
+          en: [
+            'The package bundles the feature backbone models\\kensaeye_backbone.onnx, about 11 MB.',
+            'The runtime automatically uses CPU or Intel GPU acceleration. If OpenVINO cannot start, it falls back to the pure-Go path.',
+            'Line PCs do not need an NVIDIA discrete GPU. The public reference benchmarks ran on an Intel Core Ultra 9 185H, CPU-only.',
+          ],
+        },
+      },
+      {
+        type: 'h',
+        text: {
+          'zh-TW': '約 7 秒僅良品學習',
+          ja: '約 7 秒の良品のみ学習',
+          en: 'About 7-second OK-only training',
+        },
+      },
+      {
+        type: 'ol',
+        items: {
+          'zh-TW': [
+            '只拍攝良品。現場建議 8–15 張，並微移工件。',
+            '保留標準 9 倍自動擴增後開始學習。',
+            '公開 MVTec AD 參考基準（每類 30 張良品、Intel Core Ultra 9 185H、僅 CPU）顯示，品種學習約 6.7–8.8 秒，無需 GPU。',
+            '學習完成後，用獨立 OK／NG 樣品試測，再進入嚴格度校正。',
+          ],
+          ja: [
+            '良品だけを撮影します。現場では 8〜15 枚を目安に、ワークを少しずらします。',
+            '標準の 9 倍自動水増しのまま学習を開始します。',
+            '公開 MVTec AD 参照ベンチマーク（カテゴリあたり良品 30 枚、Intel Core Ultra 9 185H、CPU のみ）では、品種学習は約 6.7–8.8 秒で、GPU は不要です。',
+            '学習後は独立した OK／NG 見本で試検し、その後に厳格度を校正します。',
+          ],
+          en: [
+            'Photograph OK parts only. On the floor, 8–15 shots with a small part shift are typical.',
+            'Keep standard 9× automatic augmentation and start training.',
+            'Public MVTec AD reference benchmarks (30 OK training samples per category, Intel Core Ultra 9 185H, CPU-only) show recipe learning in about 6.7–8.8 seconds, with no GPU required.',
+            'After training, trial independent OK / NG samples, then calibrate strictness.',
+          ],
+        },
+      },
+      {
+        type: 'h',
+        text: {
+          'zh-TW': '用 kensaeye-bench 選定每產品嚴格度',
+          ja: 'kensaeye-bench で品種ごとの厳格度を選ぶ',
+          en: 'Pick per-product strictness with kensaeye-bench',
+        },
+      },
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '高對比缺陷可先用預設嚴格度 50。公開 bottle 參考基準在此設定下準確率 98.0%，漏檢 0%，誤殺 5%。',
+            '細微結構或旋轉金屬件通常需要較高校正值。公開 transistor 在嚴格度 80 為 89.6%（漏檢 3.6%）；metal_nut 在嚴格度 70 為 84.0%（漏檢 10.0%）。',
+            '請用獨立 OK／NG 測試集跑 kensaeye-bench 嚴格度掃描，先滿足客戶漏檢上限，再在可接受誤殺範圍內選定門檻。',
+            '實際量產準確率取決於打光、光學與每產品嚴格度校正，不能直接套用公開資料集數字。',
+          ],
+          ja: [
+            '高コントラスト欠陥はまず初期厳格度 50 を使えます。公開 bottle 参照ではこの設定で精度 98.0%、見逃し 0%、過検出 5% です。',
+            '微細な構造や回転する金属部品は、より高い校正値が必要なことがあります。公開 transistor は厳格度 80 で 89.6%（見逃し 3.6%）、metal_nut は厳格度 70 で 84.0%（見逃し 10.0%）です。',
+            '独立した OK／NG テストセットで kensaeye-bench の厳格度スイープを行い、まず顧客の見逃し上限を満たし、許容できる過検出の範囲でしきい値を選びます。',
+            '実際の量産精度は照明、光学、品種ごとの厳格度校正に依存し、公開データセットの数字をそのまま当てはめてはいけません。',
+          ],
+          en: [
+            'High-contrast defects can start at default strictness 50. The public bottle reference at this setting is 98.0% accuracy, 0% miss rate, and 5% false reject.',
+            'Fine structural or rotated metal parts often need a higher calibrated value. Public transistor at strictness 80 is 89.6% (3.6% miss); metal_nut at strictness 70 is 84.0% (10.0% miss).',
+            'Run a kensaeye-bench strictness sweep on independent OK / NG sets. First meet the customer miss-rate limit, then pick a threshold inside the allowed false-reject band.',
+            'Actual production accuracy depends on lighting, optics, and per-product strictness calibration. Do not copy public-dataset numbers onto a customer line.',
+          ],
+        },
+      },
+      {
+        type: 'note',
+        text: {
+          'zh-TW':
+            '公開 MVTec AD 參考基準僅供對照。上線前請用內建 kensaeye-bench 驗收工具，依實際光學與客戶允收標準完成每產品校正。',
+          ja: '公開 MVTec AD 参照ベンチマークは対照用です。本番前に内蔵の kensaeye-bench 受入ツールで、実際の光学と顧客受入基準に合わせて品種ごとの校正を完了してください。',
+          en: 'Public MVTec AD reference benchmarks are for comparison only. Before go-live, use the built-in kensaeye-bench acceptance tool to calibrate each product against the real optics and customer acceptance criteria.',
         },
       },
     ],
@@ -604,21 +733,21 @@ export const docSections: DocSection[] = [
             '由工程師準備獨立的 OK 與 NG 測試集，勿與訓練用良品照片混用。NG 應涵蓋客戶允收要抓的典型缺陷。',
             '在 Web UI 或執行 kensaeye-bench，載入測試集與目前品種、嚴格度。',
             '檢視漏檢率、誤殺率、混淆矩陣、嚴格度掃描，以及 CPU P50 / P95 / P99 延遲。',
-            '依客戶允收標準選定嚴格度門檻，匯出可列印的 HTML / PDF 驗收報告，交品保與客戶簽核。',
+            '依客戶允收標準選定每產品嚴格度：高對比缺陷可從預設 50 起算，細微結構或旋轉金屬件再評估 70–80。匯出可列印的 HTML / PDF 驗收報告，交品保與客戶簽核。',
             '商用交付時，請把此量化驗收結果一併填入雙語 FAT／SAT 清單。工廠驗收（FAT）確認系統與測試集；現場驗收（SAT）確認實際工位、相機、PLC／MES 與停線回路。',
           ],
           ja: [
             'エンジニアが独立した OK と NG のテストセットを用意し、学習用の良品写真と混ぜないでください。NG は顧客受入で拾うべき代表欠陥を含めます。',
             'Web UI または kensaeye-bench で、テストセットと現行品種・厳格度を読み込みます。',
             '見逃し率、過検出率、混同行列、厳格度スイープ、CPU P50 / P95 / P99 遅延を確認します。',
-            '顧客の受入基準に合わせて厳格度しきい値を決め、印刷可能な HTML / PDF 受入帳票を書き出し、品質と顧客の承認に使います。',
+            '顧客の受入基準に合わせて品種ごとの厳格度を決めます。高コントラスト欠陥は初期値 50 から始め、微細な構造や回転する金属部品は 70–80 を評価します。印刷可能な HTML / PDF 受入帳票を書き出し、品質と顧客の承認に使います。',
             '商用納入では、この定量受入結果を二言語の FAT／SAT チェックリストへ転記します。工場受入（FAT）はシステムとテストセットを確認し、現地受入（SAT）は実ステーション、カメラ、PLC／MES、停止回路を確認します。',
           ],
           en: [
             'Have an engineer prepare independent OK and NG test sets, kept separate from training OK photos. NG samples should cover the defect types the customer acceptance plan must catch.',
             'In the Web UI or with kensaeye-bench, load the test sets plus the current recipe and strictness.',
             'Review miss rate, false reject rate, confusion matrix, strictness sweep, and CPU P50 / P95 / P99 latency.',
-            'Pick the strictness threshold against the customer acceptance criteria, then export a printable HTML / PDF acceptance report for QA and customer sign-off.',
+            'Pick per-product strictness against the customer acceptance criteria: start at default 50 for high-contrast defects, and evaluate 70–80 for fine structural or rotated metal parts. Then export a printable HTML / PDF acceptance report for QA and customer sign-off.',
             'For commercial delivery, copy this quantitative result into the bilingual FAT / SAT checklist. FAT confirms the system and test sets; SAT confirms the live stations, cameras, PLC / MES, and stop-line circuit.',
           ],
         },
