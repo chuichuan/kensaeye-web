@@ -33,7 +33,7 @@ The production preview is served under the same `/kensaeye-web/` base path used 
 | `/docs` | Operator manual, Engine v2.3 / OpenVINO backbone, onboarding, RBAC, acceptance, Fail-Safe, backup, certificates, PLC / Modbus TCP, OPC-UA, MES, barcode traceability, SPC, recipe rollback, 3-shift handover, multi-station sync, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT |
 | `/wiki` | Shop-floor knowledge base, including kensaeye-bench strictness, CPU / OpenVINO notes, acceptance, Fail-Safe, air-gap, ISO, factory system integration, process control / handover, and commercial rollout / delivery |
 | `/support` | Checklist, licensing, support bundle, SHA-256 updates, CPU hardware FAQ, acceptance FAQ, factory-integration FAQ, SPC / rollback / handover FAQ, multi-station / Pareto / FAT-SAT FAQ, contact |
-| `/dl` | Packages, A4 sheet, manuals, requirements, Engine v2.3 notes, Phase 1–7 changelog |
+| `/dl` | Packages, sales decks, A4 sheet, manuals, requirements, Engine v2.3 notes, Phase 1–7 changelog |
 
 UI languages: 繁體中文 (default), 日本語, English. The choice is stored in `localStorage` key `kensaeye-locale`.
 
@@ -47,7 +47,13 @@ Edit **`src/config/site.ts`**:
   - set `sha256` after hashing the signed package
   - leave `url` empty until the file exists; the Download page will not emit a 404 link
 
-Hosted manuals and the A4 sheet live in `public/manuals/` and `public/calibration/`.
+Hosted manuals, the A4 sheet, and the trilingual sales decks live in `public/manuals/`, `public/calibration/`, and `public/downloads/`.
+
+Sales deck PDFs (served under the GitHub Pages base path `/kensaeye-web/`):
+
+- [https://chuichuan.github.io/kensaeye-web/downloads/KensaEye_Sales_Deck_zh-TW.pdf](https://chuichuan.github.io/kensaeye-web/downloads/KensaEye_Sales_Deck_zh-TW.pdf)
+- [https://chuichuan.github.io/kensaeye-web/downloads/KensaEye_Sales_Deck_EN.pdf](https://chuichuan.github.io/kensaeye-web/downloads/KensaEye_Sales_Deck_EN.pdf)
+- [https://chuichuan.github.io/kensaeye-web/downloads/KensaEye_Sales_Deck_JA.pdf](https://chuichuan.github.io/kensaeye-web/downloads/KensaEye_Sales_Deck_JA.pdf)
 
 ## GitHub Pages
 
