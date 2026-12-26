@@ -297,6 +297,11 @@ th:first-child, td:first-child { text-align: left; font-weight: 600; }
 thead th { background: #f8fafc; font-size: 13px; }
 td.yes { color: var(--ok); font-weight: 800; }
 td.no { color: #94a3b8; }
+.bench-card { margin-top: 16px; }
+.bench-card .table-wrap { margin: 14px 0; }
+.bench-table { min-width: 720px; }
+.bench-table td:nth-child(3) { text-align: left; }
+.bench-table code { font-size: 13px; }
 
 .toolbar {
   display: flex;
