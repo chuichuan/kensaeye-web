@@ -4,9 +4,9 @@ export const supportCopy = {
   title: { 'zh-TW': '技術支援中心', ja: 'テクニカルサポート', en: 'Technical support' },
   lead: {
     'zh-TW':
-      '導入前請先核對硬體與作業系統。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）、SPC 預警、品種回滾、三班交接與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
-    ja: '導入前にハードウェアと OS を確認してください。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、SPC 早期警報、品種ロールバック、3 交代引き継ぎ、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
-    en: 'Check hardware and OS before rollout. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), SPC early warning, recipe rollback, 3-shift handover, and FAQ are below. Contact details are maintained in one site config file.',
+      '導入前請先核對硬體與作業系統。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）、SPC 預警、品種回滾、三班交接、多工位同步檢查、缺陷 Pareto、熱力圖疊加、Pilot SOP／FAT-SAT 與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
+    ja: '導入前にハードウェアと OS を確認してください。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、SPC 早期警報、品種ロールバック、3 交代引き継ぎ、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
+    en: 'Check hardware and OS before rollout. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), SPC early warning, recipe rollback, 3-shift handover, multi-station synchronized inspection, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT, and FAQ are below. Contact details are maintained in one site config file.',
   },
   checklistTitle: {
     'zh-TW': '導入前硬體與環境檢查表',
@@ -41,50 +41,53 @@ export const supportCopy = {
       '處理器：Intel Core 系列，需支援 AVX2；建議具備 AVX-VNNI 以發揮 OpenVINO CPU 推論。',
       '記憶體：建議 16 GB RAM；系統碟建議 512 GB NVMe，並預留檢查影像與備份空間。',
       '顯示與操作：可使用本機瀏覽器開啟操作介面；產線工控機可不裝獨立顯示卡。',
-      '相機：USB 攝影機、USB 3.0 工業相機或 RTSP。移動工件建議全域快門。若要追溯批號／序號，請準備 USB HID 條碼槍。',
+      '相機：USB 攝影機、USB 3.0 工業相機或 RTSP。移動工件建議全域快門。若要追溯批號／序號，請準備 USB HID 條碼槍。多工位導入時，相機數量不可超過授權上限：標準版 1 站、KensaEye+／TEXT 最多 2 站、Pro 最多 4 站。',
       '網路：可完全離線運行。若使用 LINE WORKS 或遠端維護，再規劃內網或對外通道。KensaEye Pro 的 PLC / Modbus TCP、OPC-UA 與 MES 請走工廠內網；MES 可用 REST 或氣隙 Watch-Folder。',
       '光學：固定機架、穩定光源、可列印的 A4 校正底紙。避免日光直射與強烈頻閃。',
       '權限：安裝帳號需能寫入程式資料目錄，以便保存初始密碼檔、品種、版本快照與檢查紀錄。',
       '品保作業：確認早班／中班／晚班時段、A4 交接單列印，以及工程師／管理員可執行品種回滾。',
+      '商用交付：準備 Pilot SOP、雙語 FAT／SAT 清單，並確認缺陷分類、Pareto 報告與熱力圖透明度可在現場使用。',
     ],
     ja: [
       'OS：Windows 10 / 11（x64）または Ubuntu Linux（x64）。',
       'CPU：Intel Core 系で AVX2 必須。OpenVINO の CPU 推論には AVX-VNNI を推奨します。',
       'メモリ：16 GB RAM 推奨。システムディスクは 512 GB NVMe を推奨し、検査画像とバックアップ容量を確保します。',
       '表示と操作：ローカルブラウザで操作画面を開けます。ライン PC に専用 GPU は不要です。',
-      'カメラ：USB カメラ、USB 3.0 産業カメラ、または RTSP。移動ワークはグローバルシャッタを推奨します。ロット／シリアル追跡には USB HID バーコードスキャナを用意します。',
+      'カメラ：USB カメラ、USB 3.0 産業カメラ、または RTSP。移動ワークはグローバルシャッタを推奨します。ロット／シリアル追跡には USB HID バーコードスキャナを用意します。複数ステーション導入では、カメラ台数がライセンス上限を超えないようにします：標準 1、KensaEye+／TEXT は最大 2、Pro は最大 4。',
       'ネットワーク：完全オフライン稼働が可能です。LINE WORKS や遠隔保守を使う場合のみ経路を設計します。KensaEye Pro の PLC / Modbus TCP、OPC-UA、MES は工場 LAN に置き、MES は REST またはエアギャップの Watch-Folder を使えます。',
       '光学：固定架台、安定照明、印刷可能な A4 校正シート。直射日光と強いフリッカを避けます。',
       '権限：初期パスワードファイル、品種、バージョンスナップショット、検査履歴を保存できるよう、データディレクトリへ書き込めること。',
       '品質運用：朝番／中番／夜番の時間帯、A4 引き継ぎ票の印刷、エンジニア／管理者による品種ロールバックを確認します。',
+      '商用納入：Pilot SOP と二言語の FAT／SAT チェックリストを用意し、欠陥分類、Pareto 帳票、ヒートマップ透明度が現場で使えることを確認します。',
     ],
     en: [
       'OS: Windows 10 / 11 (x64) or Ubuntu Linux (x64).',
       'CPU: Intel Core with AVX2 required; AVX-VNNI recommended for OpenVINO CPU inference.',
       'Memory: 16 GB RAM recommended; 512 GB NVMe system disk with room for inspection images and backups.',
       'Display: the operator UI runs in a local browser. Line PCs do not need a discrete GPU.',
-      'Camera: USB webcam, USB 3.0 industrial camera, or RTSP. Prefer global shutter for moving parts. For lot / serial tracing, prepare a USB HID barcode scanner.',
+      'Camera: USB webcam, USB 3.0 industrial camera, or RTSP. Prefer global shutter for moving parts. For lot / serial tracing, prepare a USB HID barcode scanner. For multi-station rollout, camera count must stay within the license limit: 1 station on Standard, up to 2 on KensaEye+ / TEXT, and up to 4 on Pro.',
       'Network: fully offline operation is supported. Plan LAN or outbound access only if you use LINE WORKS or remote maintenance. Keep KensaEye Pro PLC / Modbus TCP, OPC-UA, and MES on the factory LAN; MES can use REST or an air-gapped Watch-Folder.',
       'Optics: a rigid stand, stable lighting, and a printable A4 calibration sheet. Avoid direct sun and heavy flicker.',
       'Permissions: the install account must write to the data directory for the initial password file, recipes, version snapshots, and history.',
       'QA operations: confirm Morning / Swing / Night windows, A4 handover-sheet printing, and that Engineers / Admins can roll back a recipe.',
+      'Commercial delivery: prepare the Pilot SOP and bilingual FAT / SAT checklist, and confirm defect classification, Pareto reports, and heatmap opacity can be used on the floor.',
     ],
   } satisfies Localized<string[]>,
   license: {
     'zh-TW': [
-      'KensaEye 以硬體綁定的 Ed25519 授權金鑰啟用方案：標準版、KensaEye+、KensaEye TEXT、KensaEye Pro。首次導入可啟用 30 天 Pro 試用。',
+      'KensaEye 以硬體綁定的 Ed25519 授權金鑰啟用方案：標準版、KensaEye+、KensaEye TEXT、KensaEye Pro。首次導入可啟用 30 天 Pro 試用。多工位上限隨方案而定：標準版 1 站、Plus／TEXT 最多 2 站、Pro 最多 4 站。',
       '請向山宏有限公司 / AI-TigerSTOR 授權窗口取得金鑰，並在設備設定中輸入。未授權功能不會因切換畫面選項而開啟。',
       '升級方案時更換或更新金鑰即可，品種與檢查紀錄可保留；升級後請用自我檢測與實物再確認新功能。',
       '授權與安裝媒體請存放於受控位置。不要把授權檔、API 權杖、MES 權杖或 data 目錄放到公開下載區。PLC / OPC-UA / MES 寫入設定僅限管理員，工程師可執行連線測試。',
     ],
     ja: [
-      'KensaEye はハードウェア紐付けの Ed25519 ライセンスキーでグレードを有効化します：標準、KensaEye+、KensaEye TEXT、KensaEye Pro。導入時は 30 日間の Pro 試用を開始できます。',
+      'KensaEye はハードウェア紐付けの Ed25519 ライセンスキーでグレードを有効化します：標準、KensaEye+、KensaEye TEXT、KensaEye Pro。導入時は 30 日間の Pro 試用を開始できます。複数ステーション上限はグレードに従います：標準 1、Plus／TEXT は最大 2、Pro は最大 4。',
       '山宏有限公司 / AI-TigerSTOR の窓口でキーを入手し、機器設定へ入力します。未ライセンス機能は画面オプションの切替だけでは開きません。',
       'アップグレード時はキーを更新すれば、品種と検査履歴を残せます。更新後はセルフテストと実物で新機能を再確認します。',
       'ライセンスとインストール媒体は管理された場所に保管します。ライセンスファイル、API トークン、MES トークン、data ディレクトリを公開ダウンロードへ置かないでください。PLC / OPC-UA / MES の書き込み設定は管理者のみで、エンジニアは接続試験を実行できます。',
     ],
     en: [
-      'KensaEye editions unlock with a hardware-bound Ed25519 license key: Standard, KensaEye+, KensaEye TEXT, and KensaEye Pro. Rollout can start with a 30-day Pro trial.',
+      'KensaEye editions unlock with a hardware-bound Ed25519 license key: Standard, KensaEye+, KensaEye TEXT, and KensaEye Pro. Rollout can start with a 30-day Pro trial. Multi-station limits follow the edition: 1 station on Standard, up to 2 on Plus / TEXT, and up to 4 on Pro.',
       'Obtain the key from 山宏有限公司 / AI-TigerSTOR and enter it in Device Settings. Unlicensed features do not open by switching a UI option.',
       'For an upgrade, replace or refresh the key; recipes and history can remain. After upgrading, rerun self-test and real parts to confirm new features.',
       'Store licenses and install media in a controlled location. Do not place license files, API tokens, MES tokens, or the data directory on a public download share. PLC / OPC-UA / MES write settings are Admin-only; Engineers can run connection tests.',
@@ -286,9 +289,74 @@ export const supportCopy = {
       },
       a: {
         'zh-TW':
-          '先設定早班／中班／晚班時段。班後可查看當班件數、良率、主要 NG、停線與 SPC 事件，列印含班長／品保簽核欄的 A4 交接單，並匯出 UTF-8 BOM CSV。',
-        ja: 'まず朝番／中番／夜番の時間帯を設定します。交代後は当番の件数、歩留まり、主な NG、停止と SPC イベントを確認し、班長／品質の押印欄付き A4 票を印刷し、UTF-8 BOM 付き CSV を書き出せます。',
-        en: 'Set the Morning / Swing / Night windows first. After the shift you can review totals, yield, top NG causes, and stop-line plus SPC events, print an A4 sheet with shift-lead / QA sign-off boxes, and export a UTF-8 BOM CSV.',
+          '先設定早班／中班／晚班時段。班後可查看當班件數、良率、主要 NG、Pareto 前段缺陷、停線與 SPC 事件，列印含班長／品保簽核欄的 A4 交接單，並匯出 UTF-8 BOM CSV。',
+        ja: 'まず朝番／中番／夜番の時間帯を設定します。交代後は当番の件数、歩留まり、主な NG、Pareto 上位欠陥、停止と SPC イベントを確認し、班長／品質の押印欄付き A4 票を印刷し、UTF-8 BOM 付き CSV を書き出せます。',
+        en: 'Set the Morning / Swing / Night windows first. After the shift you can review totals, yield, top NG causes, leading Pareto defects, and stop-line plus SPC events, print an A4 sheet with shift-lead / QA sign-off boxes, and export a UTF-8 BOM CSV.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': '各方案最多可以接幾站同步檢查？',
+        ja: '各グレードで同期検査できるステーション数は？',
+        en: 'How many stations can each edition inspect in sync?',
+      },
+      a: {
+        'zh-TW':
+          '標準版 1 站，KensaEye+ 與 KensaEye TEXT 最多 2 站，KensaEye Pro 最多 4 站。上限以授權金鑰為準，不能在設定畫面任意加開未授權工位。',
+        ja: '標準は 1 ステーション、KensaEye+ と KensaEye TEXT は最大 2 ステーション、KensaEye Pro は最大 4 ステーションです。上限はライセンスキーに従い、設定画面で未ライセンスのステーションを自由に増やすことはできません。',
+        en: 'Standard supports 1 station, KensaEye+ and KensaEye TEXT support up to 2 stations, and KensaEye Pro supports up to 4 stations. The limit follows the license key; unlicensed stations cannot be opened by switching a settings option.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': '多工位時，只有一站 NG 會怎樣？',
+        ja: '複数ステーションで 1 ステーションだけ NG になるとどうなりますか？',
+        en: 'What happens if only one station is NG in multi-station inspection?',
+      },
+      a: {
+        'zh-TW':
+          '任一工位 NG 或 Fail-Safe，都會合成工件 NG／FAIL-SAFE，並自動傳送到停線警報、PLC 與 MES。不可因其他站 OK 而放行整件工件。',
+        ja: 'いずれかのステーションが NG または Fail-Safe になると、ワーク NG／FAIL-SAFE へ合成され、停止アラーム、PLC、MES へ自動伝達されます。他ステーションが OK でもワーク全体を通過させないでください。',
+        en: 'Any station NG or Fail-Safe becomes a combined workpiece NG / FAIL-SAFE verdict and is propagated automatically to stop-line alerts, PLC, and MES. Do not pass the workpiece because the other stations were OK.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': 'Pareto 分析會用哪些缺陷類別？',
+        ja: 'Pareto 分析ではどの欠陥分類を使いますか？',
+        en: 'Which defect categories does Pareto analytics use?',
+      },
+      a: {
+        'zh-TW':
+          '內建三語類別為刮傷 Scratch、污漬 Stain、缺料 Missing、變形 Deform、異物 Foreign Matter、其他 Other。管理員可新增自訂標籤。Pareto 長條圖與累積百分比會帶入三班交接報告與 A4 批號成績書。',
+        ja: '内蔵の三言語分類はキズ Scratch、汚れ Stain、欠品 Missing、変形 Deform、異物 Foreign Matter、その他 Other です。管理者はカスタムタグを追加できます。Pareto 棒グラフと累積％は 3 交代引き継ぎ帳票と A4 ロット成績書へ反映されます。',
+        en: 'Built-in trilingual categories are Scratch 刮傷, Stain 污漬, Missing 缺料, Deform 變形, Foreign Matter 異物, and Other 其他. Admins can add custom tags. The Pareto bar chart and cumulative % feed into 3-shift handover reports and A4 lot certificates.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': '熱力圖可以關掉或調淡嗎？',
+        ja: 'ヒートマップをオフにしたり薄くしたりできますか？',
+        en: 'Can the heatmap be turned off or made lighter?',
+      },
+      a: {
+        'zh-TW':
+          '可以。即時檢查與檢查紀錄畫面都能開關異常熱力圖，並用透明度滑桿調整疊加強度，方便同時看清原圖與缺陷位置。',
+        ja: 'できます。ライブ検査画面と検査履歴画面の両方で異常ヒートマップを切り替え、透明度スライダーで重ね具合を調整し、原画像と欠陥位置を同時に確認できます。',
+        en: 'Yes. Live inspection and History can both toggle the anomaly heatmap and use an opacity slider to set overlay strength, so the original image and defect location stay readable together.',
+      },
+    },
+    {
+      q: {
+        'zh-TW': 'FAT 和 SAT 有什麼不同？',
+        ja: 'FAT と SAT はどう違いますか？',
+        en: 'How is FAT different from SAT?',
+      },
+      a: {
+        'zh-TW':
+          'FAT 是工廠驗收，用獨立 OK/NG 測試集與量化報告確認系統達標。SAT 是現場驗收，在客戶產線確認相機、工位、PLC／MES 與停線回路。兩者都應使用雙語清單，並對齊四階授權與工位上限。Pilot SOP 則用於試產導入，不能取代 FAT 或 SAT。',
+        ja: 'FAT は工場受入で、独立した OK/NG テストセットと定量帳票によりシステムが基準を満たすことを確認します。SAT は現地受入で、顧客ラインのカメラ、ステーション、PLC／MES、停止回路を確認します。どちらも二言語チェックリストを使い、4 グレードとステーション上限に合わせます。Pilot SOP は試作導入用であり、FAT や SAT の代わりにはなりません。',
+        en: 'FAT is factory acceptance: independent OK/NG sets and a quantitative report confirm the system meets the standard. SAT is site acceptance: the customer line confirms cameras, stations, PLC / MES, and the stop-line circuit. Both should use the bilingual checklist and follow the 4-edition matrix and station limits. The Pilot SOP is for trial rollout and does not replace FAT or SAT.',
       },
     },
   ],
