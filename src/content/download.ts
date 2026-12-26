@@ -4,9 +4,9 @@ export const downloadCopy = {
   title: { 'zh-TW': '下載中心', ja: 'ダウンロードセンター', en: 'Download hub' },
   lead: {
     'zh-TW':
-      '軟體套件、A4 校正底紙、操作手冊與系統需求。發行通道為 v1.0.0；正式套件簽署後會公布下載網址與 SHA-256。',
-    ja: 'ソフトウェア、A4 校正シート、操作マニュアル、システム要件。リリースチャネルは v1.0.0 です。正式パッケージの署名後にダウンロード URL と SHA-256 を公開します。',
-    en: 'Software packages, the A4 calibration sheet, operator manuals, and system requirements. The release channel is v1.0.0; download URLs and SHA-256 values will be published after packages are signed.',
+      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。發行通道為 v1.0.0；正式套件簽署後會公布下載網址與 SHA-256。',
+    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。リリースチャネルは v1.0.0 です。正式パッケージの署名後にダウンロード URL と SHA-256 を公開します。',
+    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The release channel is v1.0.0; download URLs and SHA-256 values will be published after packages are signed.',
   },
   channel: {
     'zh-TW': '發行通道',
@@ -54,6 +54,67 @@ export const downloadCopy = {
       en: 'For Ubuntu and other Debian-family x64 industrial PCs.',
     },
   },
+  decksTitle: {
+    'zh-TW': '業務簡報',
+    ja: '営業資料',
+    en: 'Sales decks',
+  },
+  decksBody: {
+    'zh-TW':
+      'KensaEye 24 頁 B2B 產品業務簡報，提供繁體中文、English 與日本語 PDF，可直接下載。',
+    ja: 'KensaEye の 24 ページ B2B 製品紹介資料です。繁体中文、English、日本語の PDF を直接ダウンロードできます。',
+    en: '24-slide B2B product sales decks for KensaEye. Download the Traditional Chinese, English, or Japanese PDF directly.',
+  },
+  decks: [
+    {
+      id: 'zh-TW',
+      filename: 'KensaEye_Sales_Deck_zh-TW.pdf',
+      path: 'downloads/KensaEye_Sales_Deck_zh-TW.pdf',
+      language: '繁體中文 PDF',
+      title: {
+        'zh-TW': '繁體中文業務簡報',
+        ja: '繁体中文の営業資料',
+        en: 'Traditional Chinese sales deck',
+      },
+      body: {
+        'zh-TW': '24 頁繁體中文產品業務簡報，適合對內簡報與客戶提案。',
+        ja: '24 ページの繁体中文製品紹介資料。社内説明や顧客提案に使えます。',
+        en: '24-slide Traditional Chinese product sales deck for internal briefings and customer proposals.',
+      },
+    },
+    {
+      id: 'en',
+      filename: 'KensaEye_Sales_Deck_EN.pdf',
+      path: 'downloads/KensaEye_Sales_Deck_EN.pdf',
+      language: 'English PDF',
+      title: {
+        'zh-TW': 'English 業務簡報',
+        ja: 'English 営業資料',
+        en: 'English sales deck',
+      },
+      body: {
+        'zh-TW': '24 頁英文產品業務簡報，適合國際客戶與海外導入說明。',
+        ja: '24 ページの英語製品紹介資料。海外顧客や導入説明向けです。',
+        en: '24-slide English product sales deck for international customers and rollout briefings.',
+      },
+    },
+    {
+      id: 'ja',
+      filename: 'KensaEye_Sales_Deck_JA.pdf',
+      path: 'downloads/KensaEye_Sales_Deck_JA.pdf',
+      language: '日本語 PDF',
+      title: {
+        'zh-TW': '日本語業務簡報',
+        ja: '日本語の営業資料',
+        en: 'Japanese sales deck',
+      },
+      body: {
+        'zh-TW': '24 頁日本語產品業務簡報，適合日本市場與現場導入說明。',
+        ja: '24 ページの日本語製品紹介資料。日本市場や現場導入の説明に使えます。',
+        en: '24-slide Japanese product sales deck for the Japan market and shop-floor rollout briefings.',
+      },
+    },
+  ],
   sheetTitle: {
     'zh-TW': 'A4 校正底紙',
     ja: 'A4 校正シート',
@@ -157,6 +218,21 @@ export const downloadCopy = {
           'Commercial milestone (Phase 6): SPC statistical process control and drift early warning, recipe versioning / diff / one-click rollback, and 3-shift handover reports.',
           'Commercial milestone (Phase 7): multi-station / multi-camera synchronized inspection, NG defect classification and Pareto 80/20 analytics, anomaly heatmap overlay, and Pilot SOP / FAT-SAT commercial delivery.',
           'Windows installer, portable zip, and Linux .deb URLs and SHA-256 values will be published after packages are signed.',
+        ],
+      },
+    },
+    {
+      version: 'Website',
+      date: '2026-12-26',
+      items: {
+        'zh-TW': [
+          '下載中心新增 KensaEye 24 頁業務簡報 PDF：繁體中文、English、日本語。',
+        ],
+        ja: [
+          'ダウンロードセンターに KensaEye の 24 ページ営業資料 PDF（繁体中文、English、日本語）を追加。',
+        ],
+        en: [
+          'Download hub now offers the 24-slide KensaEye sales-deck PDFs in Traditional Chinese, English, and Japanese.',
         ],
       },
     },

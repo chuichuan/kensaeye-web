@@ -64,6 +64,35 @@ export function DownloadPage() {
       </section>
 
       <section className="section">
+        <h2>{t(downloadCopy.decksTitle)}</h2>
+        <p className="section-lead">{t(downloadCopy.decksBody)}</p>
+        <div className="grid-3">
+          {downloadCopy.decks.map((deck) => (
+            <article className="card" key={deck.id}>
+              <h3>{t(deck.title)}</h3>
+              <p>{t(deck.body)}</p>
+              <p>
+                {t(downloadCopy.fileLabel)}: <code>{deck.filename}</code>
+              </p>
+              <div className="card-actions">
+                <a className="btn btn-primary" href={assetHref(deck.path)} download={deck.filename}>
+                  {deck.language}
+                </a>
+                <a
+                  className="btn btn-secondary"
+                  href={assetHref(deck.path)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t(ui.open)}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
         <h2>{t(downloadCopy.packagesTitle)}</h2>
         <div className="grid-3">
           <PackageCard
