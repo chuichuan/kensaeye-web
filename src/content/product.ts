@@ -548,6 +548,11 @@ export const productCopy = {
       train: { 'zh-TW': '7.1 秒', ja: '7.1 秒', en: '7.1 s' },
     },
   ],
+  benchScrollHint: {
+    'zh-TW': '左右滑動可查看完整基準表。',
+    ja: '表は左右にスクロールして全体を確認できます。',
+    en: 'Swipe sideways to see the full benchmark table.',
+  } satisfies Localized,
   benchNote: {
     'zh-TW':
       '實際量產準確率取決於打光、光學與各產品嚴格度校正。請用內建 kensaeye-bench 驗收工具，依客戶允收標準選定每產品嚴格度後再上線。',

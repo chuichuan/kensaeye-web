@@ -299,8 +299,15 @@ td.yes { color: var(--ok); font-weight: 800; }
 td.no { color: #94a3b8; }
 .bench-card { margin-top: 16px; }
 .bench-card .table-wrap { margin: 14px 0; }
+.bench-scroll-hint { display: none; margin: 10px 0 0; }
 .bench-table { min-width: 720px; }
 .bench-table td:nth-child(3) { text-align: left; }
+.bench-table td:first-child,
+.bench-table td:nth-child(2),
+.bench-table th:first-child,
+.bench-table th:nth-child(2),
+.bench-table td:nth-child(4),
+.bench-table td:nth-child(5) { white-space: nowrap; }
 .bench-table code { font-size: 13px; }
 
 .toolbar {
@@ -442,6 +449,7 @@ pre, .code {
   }
   .lang-switch.mobile { display: flex; }
   .hero h1, .page-hero h1 { max-width: none; }
+  .bench-scroll-hint { display: block; }
 }
 
 @media (min-width: 961px) {

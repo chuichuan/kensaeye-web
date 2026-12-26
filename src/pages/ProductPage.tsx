@@ -67,6 +67,7 @@ export function ProductPage() {
           <p>
             <strong>{t(productCopy.benchProgress)}</strong>
           </p>
+          <p className="muted bench-scroll-hint">{t(productCopy.benchScrollHint)}</p>
           <div className="table-wrap">
             <table className="bench-table">
               <thead>

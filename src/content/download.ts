@@ -156,7 +156,7 @@ export const downloadCopy = {
       date: '2026-12-25',
       items: {
         'zh-TW': [
-          '商用里程碑（Phase 1）：四階授權方案、硬體綁定 Ed25519 授權、30 天 Pro 試用，以及 Powered by BSeq™ CPU 多尺度前處理。',
+          '商用里程碑（Phase 1）：四階授權方案、硬體綁定 Ed25519 授權、30 天 Pro 試用，以及 Powered by BSeq™ 高解析前處理。',
           '商用里程碑（Phase 2）：工廠驗收基準套件（kensaeye-bench + Web UI）、全系統備份還原，以及 24/7 相機看門狗健康監看。',
           '商用里程碑（Phase 3）：一鍵支援診斷包、Fail-Safe NG、每日／批號良率分析，以及首次 5 分鐘上手精靈。',
           '商用里程碑（Phase 4）：工廠角色權限、ISO 稽核軌跡、連續 NG 停線警報，以及 A4 批號檢驗成績書。',
@@ -166,7 +166,7 @@ export const downloadCopy = {
           'Windows 安裝程式、免安裝包與 Linux .deb 將於套件簽署後公布下載網址與 SHA-256。',
         ],
         ja: [
-          '商用マイルストーン（Phase 1）：4 グレード、ハードウェア紐付け Ed25519 ライセンス、30 日 Pro 試用、Powered by BSeq™ の CPU マルチスケール前処理。',
+          '商用マイルストーン（Phase 1）：4 グレード、ハードウェア紐付け Ed25519 ライセンス、30 日 Pro 試用、Powered by BSeq™ の高解像前処理。',
           '商用マイルストーン（Phase 2）：工場受入ベンチマーク（kensaeye-bench + Web UI）、システム全体バックアップ／復元、24/7 カメラ・ウォッチドッグ。',
           '商用マイルストーン（Phase 3）：ワンクリック・サポート診断バンドル、Fail-Safe NG、日次／ロット歩留まり分析、初回 5 分オンボーディング。',
           '商用マイルストーン（Phase 4）：工場の役割権限、ISO 監査証跡、連続 NG 停止アラーム、A4 ロット検査成績書。',
@@ -176,7 +176,7 @@ export const downloadCopy = {
           'Windows インストーラ、ポータブル、Linux .deb は、パッケージ署名後に URL と SHA-256 を公開します。',
         ],
         en: [
-          'Commercial milestone (Phase 1): four license-bound editions, hardware-bound Ed25519 licensing, 30-day Pro trial, and Powered by BSeq™ CPU multi-scale pre-processing.',
+          'Commercial milestone (Phase 1): four license-bound editions, hardware-bound Ed25519 licensing, 30-day Pro trial, and Powered by BSeq™ high-resolution pre-processing.',
           'Commercial milestone (Phase 2): factory acceptance benchmark suite (kensaeye-bench + Web UI), full-system backup and restore, and 24/7 camera watchdog health.',
           'Commercial milestone (Phase 3): one-click support diagnostics bundle, Fail-Safe NG, daily/lot yield analytics, and the first-run 5-minute onboarding wizard.',
           'Commercial milestone (Phase 4): factory RBAC, ISO audit trail, consecutive-NG alerts, and the A4 lot certificate of inspection.',
