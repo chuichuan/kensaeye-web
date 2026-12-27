@@ -76,19 +76,19 @@ export const supportCopy = {
   license: {
     'zh-TW': [
       'KensaEye 以硬體綁定的 Ed25519 授權金鑰啟用方案：標準版、KensaEye+、KensaEye TEXT、KensaEye Pro。首次導入可啟用 30 天 Pro 試用。多工位上限隨方案而定：標準版 1 站、Plus／TEXT 最多 2 站、Pro 最多 4 站。',
-      '請向山宏有限公司 / AI-TigerSTOR 授權窗口取得金鑰，並在設備設定中輸入。未授權功能不會因切換畫面選項而開啟。',
+      '請向授權窗口取得金鑰，並在設備設定中輸入。未授權功能不會因切換畫面選項而開啟。',
       '升級方案時更換或更新金鑰即可，品種與檢查紀錄可保留；升級後請用自我檢測與實物再確認新功能。',
       '授權與安裝媒體請存放於受控位置。不要把授權檔、API 權杖、MES 權杖或 data 目錄放到公開下載區。PLC / OPC-UA / MES 寫入設定僅限管理員，工程師可執行連線測試。',
     ],
     ja: [
       'KensaEye はハードウェア紐付けの Ed25519 ライセンスキーでグレードを有効化します：標準、KensaEye+、KensaEye TEXT、KensaEye Pro。導入時は 30 日間の Pro 試用を開始できます。複数ステーション上限はグレードに従います：標準 1、Plus／TEXT は最大 2、Pro は最大 4。',
-      '山宏有限公司 / AI-TigerSTOR の窓口でキーを入手し、機器設定へ入力します。未ライセンス機能は画面オプションの切替だけでは開きません。',
+      'ライセンス窓口でキーを入手し、機器設定へ入力します。未ライセンス機能は画面オプションの切替だけでは開きません。',
       'アップグレード時はキーを更新すれば、品種と検査履歴を残せます。更新後はセルフテストと実物で新機能を再確認します。',
       'ライセンスとインストール媒体は管理された場所に保管します。ライセンスファイル、API トークン、MES トークン、data ディレクトリを公開ダウンロードへ置かないでください。PLC / OPC-UA / MES の書き込み設定は管理者のみで、エンジニアは接続試験を実行できます。',
     ],
     en: [
       'KensaEye editions unlock with a hardware-bound Ed25519 license key: Standard, KensaEye+, KensaEye TEXT, and KensaEye Pro. Rollout can start with a 30-day Pro trial. Multi-station limits follow the edition: 1 station on Standard, up to 2 on Plus / TEXT, and up to 4 on Pro.',
-      'Obtain the key from 山宏有限公司 / AI-TigerSTOR and enter it in Device Settings. Unlicensed features do not open by switching a UI option.',
+      'Obtain the key from the licensing desk and enter it in Device Settings. Unlicensed features do not open by switching a UI option.',
       'For an upgrade, replace or refresh the key; recipes and history can remain. After upgrading, rerun self-test and real parts to confirm new features.',
       'Store licenses and install media in a controlled location. Do not place license files, API tokens, MES tokens, or the data directory on a public download share. PLC / OPC-UA / MES write settings are Admin-only; Engineers can run connection tests.',
     ],

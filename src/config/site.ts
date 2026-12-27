@@ -9,8 +9,6 @@
 export const siteConfig = {
   productName: 'KensaEye',
   productNameJa: 'ケンサアイ',
-  company: '山宏有限公司',
-  brand: 'AI-TigerSTOR',
   siteRepo: 'https://github.com/chuichuan/kensaeye-web',
   pagesUrl: 'https://chuichuan.github.io/kensaeye-web/',
   defaultPort: 8480,

@@ -29,9 +29,7 @@ export function Layout() {
             <Logo className="brand-mark" />
             <span>
               {siteConfig.productName}
-              <small>
-                {siteConfig.company} / {siteConfig.brand}
-              </small>
+              <small>{siteConfig.productNameJa}</small>
             </span>
           </NavLink>
           <button
@@ -90,7 +88,7 @@ export function Layout() {
             <div>{t(ui.footerTagline)}</div>
           </div>
           <div>
-            © 2026 {siteConfig.company} / {siteConfig.brand}. {t(ui.footerRights)}
+            © 2026 {siteConfig.productName}. {t(ui.footerRights)}
           </div>
         </div>
       </footer>
