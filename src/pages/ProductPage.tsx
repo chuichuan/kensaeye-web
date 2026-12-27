@@ -94,6 +94,33 @@ export function ProductPage() {
               </tbody>
             </table>
           </div>
+          <h3>{t(productCopy.sweepTitle)}</h3>
+          <div className="table-wrap">
+            <table className="bench-table">
+              <thead>
+                <tr>
+                  <th>{t(productCopy.sweepHeaders.dataset)}</th>
+                  <th>{t(productCopy.sweepHeaders.strictness)}</th>
+                  <th>{t(productCopy.sweepHeaders.accuracy)}</th>
+                  <th>{t(productCopy.sweepHeaders.miss)}</th>
+                  <th>{t(productCopy.sweepHeaders.frr)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {productCopy.sweepRows.map((row) => (
+                  <tr key={row.dataset}>
+                    <td>
+                      <code>{row.dataset}</code>
+                    </td>
+                    <td>{row.strictness}</td>
+                    <td>{row.accuracy}</td>
+                    <td>{row.miss}</td>
+                    <td>{row.frr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="note">{t(productCopy.benchNote)}</p>
         </article>
       </section>

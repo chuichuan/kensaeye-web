@@ -4,9 +4,9 @@ export const supportCopy = {
   title: { 'zh-TW': '技術支援中心', ja: 'テクニカルサポート', en: 'Technical support' },
   lead: {
     'zh-TW':
-      '導入前請先核對硬體與作業系統。Engine v2.3 可在 CPU 上完成檢查與僅良品學習。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）、SPC 預警、品種回滾、三班交接、多工位同步檢查、缺陷 Pareto、熱力圖疊加、Pilot SOP／FAT-SAT 與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
-    ja: '導入前にハードウェアと OS を確認してください。Engine v2.3 は CPU 上で検査と良品のみ学習を完了できます。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、SPC 早期警報、品種ロールバック、3 交代引き継ぎ、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
-    en: 'Check hardware and OS before rollout. Engine v2.3 can complete inspection and OK-only learning on CPU. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), SPC early warning, recipe rollback, 3-shift handover, multi-station synchronized inspection, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT, and FAQ are below. Contact details are maintained in one site config file.',
+      '導入前請先核對硬體與作業系統。Engine v2.5 可在 CPU 上完成檢查與僅良品學習。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）、SPC 預警、品種回滾、三班交接、多工位同步檢查、缺陷 Pareto、熱力圖疊加、Pilot SOP／FAT-SAT 與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
+    ja: '導入前にハードウェアと OS を確認してください。Engine v2.5 は CPU 上で検査と良品のみ学習を完了できます。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、SPC 早期警報、品種ロールバック、3 交代引き継ぎ、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
+    en: 'Check hardware and OS before rollout. Engine v2.5 can complete inspection and OK-only learning on CPU. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), SPC early warning, recipe rollback, 3-shift handover, multi-station synchronized inspection, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT, and FAQ are below. Contact details are maintained in one site config file.',
   },
   checklistTitle: {
     'zh-TW': '導入前硬體與環境檢查表',
@@ -38,7 +38,7 @@ export const supportCopy = {
   checklist: {
     'zh-TW': [
       '作業系統：Windows 10 / 11（x64）或 Ubuntu Linux（x64）。',
-      '處理器：Intel Core 系列或現代 x64，需支援 AVX2；建議具備 AVX-VNNI 以發揮 OpenVINO CPU 推論。公開 MVTec AD 參考基準在 Intel Core Ultra 9 185H、僅 CPU 上，高解析影像 P50 約 80–116 ms，僅良品學習約 6.7–8.8 秒。',
+      '處理器：Intel Core 系列或現代 x64，需支援 AVX2；建議具備 AVX-VNNI 以發揮 OpenVINO CPU 推論。公開 MVTec AD 實機基準在 Intel Core Ultra 9 185H、僅 CPU 上，Powered by BSeq™ 的 P50 為 92.5–100.0 ms，僅良品學習約 7.9–10.7 秒。',
       '記憶體：建議 16 GB RAM；系統碟建議 512 GB NVMe，並預留檢查影像與備份空間。',
       '顯示與操作：可使用本機瀏覽器開啟操作介面；產線工控機可不裝獨立顯示卡，也不需要 NVIDIA GPU。',
       '相機：USB 攝影機、USB 3.0 工業相機或 RTSP。移動工件建議全域快門。若要追溯批號／序號，請準備 USB HID 條碼槍。多工位導入時，相機數量不可超過授權上限：標準版 1 站、KensaEye+／TEXT 最多 2 站、Pro 最多 4 站。',
@@ -50,7 +50,7 @@ export const supportCopy = {
     ],
     ja: [
       'OS：Windows 10 / 11（x64）または Ubuntu Linux（x64）。',
-      'CPU：Intel Core 系または現行 x64 で AVX2 必須。OpenVINO の CPU 推論には AVX-VNNI を推奨します。公開 MVTec AD 参照ベンチマークは Intel Core Ultra 9 185H の CPU のみで、高解像度画像の P50 は約 80–116 ms、良品のみ学習は約 6.7–8.8 秒です。',
+      'CPU：Intel Core 系または現行 x64 で AVX2 必須。OpenVINO の CPU 推論には AVX-VNNI を推奨します。公開 MVTec AD 実機ベンチマークは Intel Core Ultra 9 185H の CPU のみで、Powered by BSeq™ の P50 は 92.5–100.0 ms、良品のみ学習は約 7.9–10.7 秒です。',
       'メモリ：16 GB RAM 推奨。システムディスクは 512 GB NVMe を推奨し、検査画像とバックアップ容量を確保します。',
       '表示と操作：ローカルブラウザで操作画面を開けます。ライン PC に専用 GPU は不要で、NVIDIA GPU も必須ではありません。',
       'カメラ：USB カメラ、USB 3.0 産業カメラ、または RTSP。移動ワークはグローバルシャッタを推奨します。ロット／シリアル追跡には USB HID バーコードスキャナを用意します。複数ステーション導入では、カメラ台数がライセンス上限を超えないようにします：標準 1、KensaEye+／TEXT は最大 2、Pro は最大 4。',
@@ -62,7 +62,7 @@ export const supportCopy = {
     ],
     en: [
       'OS: Windows 10 / 11 (x64) or Ubuntu Linux (x64).',
-      'CPU: Intel Core or modern x64 with AVX2 required; AVX-VNNI recommended for OpenVINO CPU inference. Public MVTec AD reference benchmarks on an Intel Core Ultra 9 185H, CPU-only, show P50 of about 80–116 ms on high-resolution images and OK-only learning in about 6.7–8.8 seconds.',
+      'CPU: Intel Core or modern x64 with AVX2 required; AVX-VNNI recommended for OpenVINO CPU inference. Public MVTec AD real-hardware benchmarks on an Intel Core Ultra 9 185H, CPU-only, show Powered by BSeq™ P50 of 92.5–100.0 ms and OK-only learning in about 7.9–10.7 seconds.',
       'Memory: 16 GB RAM recommended; 512 GB NVMe system disk with room for inspection images and backups.',
       'Display: the operator UI runs in a local browser. Line PCs do not need a discrete GPU or an NVIDIA GPU.',
       'Camera: USB webcam, USB 3.0 industrial camera, or RTSP. Prefer global shutter for moving parts. For lot / serial tracing, prepare a USB HID barcode scanner. For multi-station rollout, camera count must stay within the license limit: 1 station on Standard, up to 2 on KensaEye+ / TEXT, and up to 4 on Pro.',
@@ -95,19 +95,19 @@ export const supportCopy = {
   } satisfies Localized<string[]>,
   maintain: {
     'zh-TW': [
-      '正式套件以 v1.0.0 發行通道提供。下載頁的檔名、網址與 SHA-256 由設定檔更新，上架前不會放置失效連結。',
+      '目前下載頁提供 Engine v2.5 的 Windows 安裝程式 KensaEye_Setup_v2.5.exe。Google Drive 連結為私人／僅限電子郵件授權；檔名、網址、檔案大小與 SHA-256 由設定檔維護。',
       '工廠可離線更新：在管制電腦下載安裝包並核對 SHA-256 後，再以 USB 或內網派送至產線 PC。',
       '更新前請匯出 kensaeye-system.zip 全系統備份與必要的 .kensaeye.zip 品種備份，並複製檢查紀錄。品種版本快照可協助回滾，但不能取代全系統備份。更新後先自我檢測，再恢復連續檢查。',
       '維護窗口不要求提供 BSeq™ 內部實作資料。現場只需提供版本號、作業系統、相機型號、授權方案與可重現步驟。',
     ],
     ja: [
-      '正式パッケージは v1.0.0 リリースチャネルで提供します。ダウンロードページのファイル名、URL、SHA-256 は設定ファイルで更新し、公開前に無効リンクは置きません。',
+      '現在のダウンロードページは Engine v2.5 の Windows インストーラ KensaEye_Setup_v2.5.exe を提供します。Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。ファイル名、URL、サイズ、SHA-256 は設定ファイルで管理します。',
       '工場ではオフライン更新できます。管理 PC でインストーラを取得し SHA-256 を照合したあと、USB または社内 LAN でライン PC へ配布します。',
       '更新前に kensaeye-system.zip の全体バックアップと必要な .kensaeye.zip 品種バックアップを書き出し、検査履歴を複製します。品種のバージョンスナップショットはロールバックに使えますが、全体バックアップの代わりにはなりません。更新後はセルフテストを行い、連続検査を再開します。',
       '保守窓口は BSeq™ の内部実装資料を求めません。現場からはバージョン、OS、カメラ型番、ライセンスグレード、再現手順があれば十分です。',
     ],
     en: [
-      'Official packages ship on the v1.0.0 release channel. Filenames, URLs, and SHA-256 values on the Download page are updated in config; dead links are not published before release.',
+      'The Download page currently offers the Engine v2.5 Windows installer KensaEye_Setup_v2.5.exe. The Google Drive link is private and email-authorized only; filename, URL, file size, and SHA-256 are maintained in config.',
       'Plants can update offline: download on a controlled PC, verify SHA-256, then distribute by USB or the internal LAN.',
       'Before updating, export a kensaeye-system.zip full-system backup plus any needed .kensaeye.zip recipe backups, and copy inspection history. Recipe version snapshots help with rollback, but they do not replace a full-system backup. After updating, run self-test before restoring continuous inspection.',
       'Support does not require BSeq™ implementation material. Provide version, OS, camera model, licensed edition, and reproducible steps.',
@@ -138,19 +138,19 @@ export const supportCopy = {
       '從官方下載頁或授權窗口取得安裝包後，先在管制電腦核對公布的 SHA-256，再複製到產線 USB 或內網。',
       'Windows 可用 CertUtil -hashfile <檔名> SHA256；Linux 可用 sha256sum <檔名>。結果須與下載頁或發行說明完全一致。',
       'KensaEye 離線更新會先做 SHA-256 預檢。雜湊不符時請停止安裝，重新下載套件，不要略過驗證。',
-      '下載頁在套件尚未上架前不會放置失效連結；SHA-256 會在正式發行後與套件一併公布。',
+      'Windows 安裝程式的 SHA-256 已與下載連結一併公布。此為未簽署預覽／試產安裝包，Windows SmartScreen 可能提示。',
     ],
     ja: [
       '公式ダウンロードページまたは窓口からパッケージを入手したら、まず管理 PC で公開 SHA-256 を照合し、その後ライン USB や社内 LAN へ複製します。',
       'Windows では CertUtil -hashfile <ファイル名> SHA256、Linux では sha256sum <ファイル名> を使います。結果はダウンロードページまたはリリースノートと完全一致させてください。',
       'KensaEye のオフライン更新は SHA-256 事前確認を行います。不一致なら導入を止め、再ダウンロードしてください。検証を省略しないでください。',
-      'パッケージ公開前、ダウンロードページに無効リンクは置きません。SHA-256 は正式リリース後にパッケージと一緒に公開します。',
+      'Windows インストーラの SHA-256 はダウンロードリンクと一緒に掲載しています。未署名のプレビュー／パイロット版のため、Windows SmartScreen が表示されることがあります。',
     ],
     en: [
       'After obtaining a package from the official Download page or licensing desk, verify the published SHA-256 on a controlled PC before copying it to a line USB stick or the internal LAN.',
       'On Windows use CertUtil -hashfile <filename> SHA256; on Linux use sha256sum <filename>. The result must match the Download page or release notes exactly.',
       'KensaEye offline update runs a SHA-256 pre-flight check. If the hash does not match, stop, download the package again, and do not skip verification.',
-      'The Download page does not publish dead links before packages exist. SHA-256 values are published with the packages after official release.',
+      'The Windows installer SHA-256 is published with the download link. This is an unsigned preview / pilot installer, so Windows SmartScreen may prompt.',
     ],
   } satisfies Localized<string[]>,
   faqs: [
@@ -162,9 +162,9 @@ export const supportCopy = {
       },
       a: {
         'zh-TW':
-          '不需要。KensaEye Engine v2.3 以 Intel OpenVINO 在 CPU 上推論。公開 MVTec AD 參考基準在 Intel Core Ultra 9 185H、僅 CPU 上，高解析影像 P50 約 80–116 ms，僅良品學習約 6.7–8.8 秒。建議現代 x64／Intel Core 並支援 AVX2。',
-        ja: '不要です。KensaEye Engine v2.3 は Intel OpenVINO で CPU 推論します。公開 MVTec AD 参照ベンチマークは Intel Core Ultra 9 185H の CPU のみで、高解像度画像の P50 は約 80–116 ms、良品のみ学習は約 6.7–8.8 秒です。AVX2 対応の現行 x64／Intel Core を推奨します。',
-        en: 'No. KensaEye Engine v2.3 infers on CPU with Intel OpenVINO. Public MVTec AD reference benchmarks on an Intel Core Ultra 9 185H, CPU-only, show P50 of about 80–116 ms on high-resolution images and OK-only learning in about 6.7–8.8 seconds. A modern x64 / Intel Core CPU with AVX2 is recommended.',
+          '不需要。KensaEye Engine v2.5 以 Intel OpenVINO ResNet18 在 CPU 上推論。公開 MVTec AD 實機基準在 Intel Core Ultra 9 185H、僅 CPU 上，Powered by BSeq™ 的 P50 為 92.5–100.0 ms，僅良品學習約 7.9–10.7 秒。建議現代 x64／Intel Core 並支援 AVX2。',
+        ja: '不要です。KensaEye Engine v2.5 は Intel OpenVINO ResNet18 で CPU 推論します。公開 MVTec AD 実機ベンチマークは Intel Core Ultra 9 185H の CPU のみで、Powered by BSeq™ の P50 は 92.5–100.0 ms、良品のみ学習は約 7.9–10.7 秒です。AVX2 対応の現行 x64／Intel Core を推奨します。',
+        en: 'No. KensaEye Engine v2.5 infers on CPU with Intel OpenVINO ResNet18. Public MVTec AD real-hardware benchmarks on an Intel Core Ultra 9 185H, CPU-only, show Powered by BSeq™ P50 of 92.5–100.0 ms and OK-only learning in about 7.9–10.7 seconds. A modern x64 / Intel Core CPU with AVX2 is recommended.',
       },
     },
     {
@@ -175,9 +175,9 @@ export const supportCopy = {
       },
       a: {
         'zh-TW':
-          '準備與訓練照片分開的 OK／NG 測試集，用 Web UI 或 kensaeye-bench 檢視漏檢率、誤殺率、嚴格度掃描與 CPU 延遲。高對比缺陷可從預設嚴格度 50 開始；細微結構或旋轉金屬件再評估 70–80。公開 MVTec AD 數字只是參考，實際量產準確率取決於打光、光學與每產品校正。',
-        ja: '学習写真と分けた OK／NG テストセットを用意し、Web UI または kensaeye-bench で見逃し率、過検出率、厳格度スイープ、CPU 遅延を確認します。高コントラスト欠陥は初期厳格度 50 から始め、微細な構造や回転する金属部品は 70–80 を評価します。公開 MVTec AD の数字は参照値であり、実際の量産精度は照明、光学、品種ごとの校正に依存します。',
-        en: 'Prepare OK / NG test sets separate from training photos, then use the Web UI or kensaeye-bench to review miss rate, false reject rate, the strictness sweep, and CPU latency. High-contrast defects can start at default strictness 50; evaluate 70–80 for fine structural or rotated metal parts. Public MVTec AD figures are reference values only; actual production accuracy depends on lighting, optics, and per-product calibration.',
+          '準備與訓練照片分開的 OK／NG 測試集，用 Web UI 或 kensaeye-bench 檢視漏檢率、誤殺率、嚴格度掃描與 CPU 延遲。可從預設嚴格度 50 開始；若要 0% 漏檢，公開掃描點為 bottle 40、metal_nut 70、transistor 80。公開 MVTec AD 數字只是參考，實際量產準確率取決於打光、光學與每產品校正。',
+        ja: '学習写真と分けた OK／NG テストセットを用意し、Web UI または kensaeye-bench で見逃し率、過検出率、厳格度スイープ、CPU 遅延を確認します。初期厳格度 50 から始め、見逃し 0% が必要な場合の公開スイープ点は bottle 40、metal_nut 70、transistor 80 です。公開 MVTec AD の数字は参照値であり、実際の量産精度は照明、光学、品種ごとの校正に依存します。',
+        en: 'Prepare OK / NG test sets separate from training photos, then use the Web UI or kensaeye-bench to review miss rate, false reject rate, the strictness sweep, and CPU latency. Start at default strictness 50; for 0% miss, the public sweep points are bottle 40, metal_nut 70, and transistor 80. Public MVTec AD figures are reference values only; actual production accuracy depends on lighting, optics, and per-product calibration.',
       },
     },
     {

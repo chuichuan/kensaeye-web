@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KensaEye v1.0.0 操作手冊（繁體中文）</title>
+    <title>KensaEye Engine v2.5 操作手冊（繁體中文）</title>
     <style>
       body { font-family: "Noto Sans TC", sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #102033; }
       h1, h2, h3 { line-height: 1.3; }
@@ -14,19 +14,19 @@
   </head>
   <body>
     <p>KensaEye</p>
-    <h1>KensaEye v1.0.0 操作手冊（繁體中文）</h1>
+    <h1>KensaEye Engine v2.5 操作手冊（繁體中文）</h1>
     <p><strong>拍一下就會用，直覺式工業外觀 AI 檢查。</strong>本手冊給現場操作與品管人員使用。</p>
 
     <h2>一、安裝與首次登入</h2>
     <ol>
-      <li>自官方下載頁取得 Windows 安裝程式、免安裝壓縮包或 Linux <code>.deb</code>。</li>
-      <li>免安裝版請解壓到固定資料夾後啟動 <code>KensaEye.exe</code>。</li>
-      <li>依首次上手精靈完成語言、密碼、授權與自我檢測。</li>
+      <li>自官方下載頁取得 Engine v2.5 Windows 安裝程式 <code>KensaEye_Setup_v2.5.exe</code>。此 Google Drive 連結為私人／僅限電子郵件授權；下載後請核對公布的 SHA-256。</li>
+      <li>此安裝包尚未做 Authenticode 簽署，Windows SmartScreen 可能提示。確認來源與雜湊後再繼續安裝。</li>
+      <li>依首次上手精靈完成語言、密碼、授權與自我檢測。可先啟用內建的 30 天 Pro 試用。</li>
     </ol>
     <p class="note">首次啟動時，管理員初始密碼由系統隨機產生，並寫入 <code>data/initial_admin_password.txt</code>。請讀取該檔登入，登入後立即變更密碼。系統沒有公開的固定預設密碼。可啟用 30 天 Pro 試用，或輸入硬體綁定的授權金鑰。</p>
     <p>右上角可切換繁中、日本語、English。</p>
 
-    <h2>二、建立第一個檢查品種（Engine v2.3）</h2>
+    <h2>二、建立第一個檢查品種（Engine v2.5）</h2>
     <h3>Step 1｜拍攝良品</h3>
     <ol>
       <li>開啟「品種與 AI 學習」→「+ 新增品種」。</li>
@@ -36,9 +36,9 @@
     <h3>Step 2｜檢查範圍與 A4 校正</h3>
     <p>拖曳綠色方框。若需毫米量測或修正廣角變形，請以 100% 列印 A4 校正底紙，拍攝分析後一鍵套用實寸比例與去畸變。</p>
     <h3>Step 3｜直覺式 AI 學習</h3>
-    <p>保留「標準（9 倍自動擴增）」，開始學習。公開 MVTec AD 參考基準（每類 30 張良品、標準 CPU）顯示，僅良品學習約 6.7–8.8 秒。Engine v2.3 以 OpenVINO 在 CPU 上檢查，無需獨立顯示卡。</p>
+    <p>保留「標準（9 倍自動擴增）」，開始學習。公開 MVTec AD 實機基準（每類 30 張良品、Intel Core Ultra 9 185H、僅 CPU）顯示，僅良品學習約 7.9–10.7 秒，並自動建議嚴格度。Engine v2.5 以 OpenVINO ResNet18 在 CPU 上檢查，無需獨立顯示卡。自由旋轉工件會自動轉回標準姿態。</p>
     <h3>Step 4｜嚴格度</h3>
-    <p>以不良品或照片試測，左寬右嚴。高對比缺陷可從預設 50 開始；細微結構或旋轉金屬件請用 <code>kensaeye-bench</code> 評估 70–80。實際量產準確率取決於打光、光學與每產品校正。確認後儲存。</p>
+    <p>以不良品或照片試測，左寬右嚴。可從預設 50 開始；若要 0% 漏檢，公開掃描點為 bottle 40、metal_nut 70、transistor 80，請用 <code>kensaeye-bench</code> 確認。實際量產準確率取決於打光、光學與每產品校正。確認後儲存。</p>
 
     <h2>三、日常檢查</h2>
     <ul>
