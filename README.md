@@ -1,6 +1,6 @@
 # KensaEye Official Website
 
-Public product site for **KensaEye**（ケンサアイ）, an independent industrial AI visual inspection system by 山宏有限公司 / AI-TigerSTOR.
+Public product site for **KensaEye**（ケンサアイ）, an independent industrial AI visual inspection system.
 
 This repository is the GitHub Pages site only. It is a separate product and codebase from any other inspection software.
 

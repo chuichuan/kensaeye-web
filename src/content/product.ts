@@ -2,9 +2,9 @@ import type { Localized } from '../types'
 
 export const productCopy = {
   kicker: {
-    'zh-TW': '獨立產品 · 山宏有限公司 / AI-TigerSTOR',
-    ja: '独立製品 · 山宏有限公司 / AI-TigerSTOR',
-    en: 'Independent product · 山宏有限公司 / AI-TigerSTOR',
+    'zh-TW': '獨立產品',
+    ja: '独立製品',
+    en: 'Independent product',
   } satisfies Localized,
   title: {
     'zh-TW': '拍一下就會用，免 GPU 直覺式工業外觀 AI 檢查',
