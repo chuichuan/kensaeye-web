@@ -430,6 +430,14 @@ pre, .code {
   color: var(--muted);
 }
 
+.card .note + .note {
+  margin-top: 10px;
+}
+
+.card .note {
+  margin: 12px 0;
+}
+
 @media (max-width: 960px) {
   .hero-grid, .docs-layout, .stats, .grid-2, .grid-3, .grid-4 {
     grid-template-columns: minmax(0, 1fr);

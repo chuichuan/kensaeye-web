@@ -4,9 +4,9 @@ export const downloadCopy = {
   title: { 'zh-TW': '下載中心', ja: 'ダウンロードセンター', en: 'Download hub' },
   lead: {
     'zh-TW':
-      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。發行通道仍為 v1.0.0；正式簽署套件尚未上架，下載網址與 SHA-256 會在簽署後公布。發行說明已加入 KensaEye Engine v2.3 重點。',
-    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。リリースチャネルは引き続き v1.0.0 です。正式署名パッケージは未公開で、ダウンロード URL と SHA-256 は署名後に掲載します。リリースノートに KensaEye Engine v2.3 の要点を追加しました。',
-    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The release channel remains v1.0.0; official signed packages are not published yet, and download URLs plus SHA-256 values will appear after signing. Release notes now include KensaEye Engine v2.3 highlights.',
+      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。目前提供 Engine v2.5 的 Windows 10/11 x64 商用安裝程式（內建 30 天 Pro 試用）。此為未簽署的預覽／試產安裝包，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。Google Drive 連結為私人／僅限電子郵件授權。',
+    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。現在は Engine v2.5 の Windows 10/11 x64 商用インストーラ（30 日 Pro 試用内蔵）を提供します。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。',
+    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The current package is the Engine v2.5 Windows 10/11 x64 commercial installer with a built-in 30-day Pro trial. This is an unsigned preview / pilot installer, so Windows SmartScreen may prompt until Authenticode signing is applied. The Google Drive link is private and email-authorized only.',
   },
   channel: {
     'zh-TW': '發行通道',
@@ -25,9 +25,10 @@ export const downloadCopy = {
       en: 'Windows x64 installer',
     },
     body: {
-      'zh-TW': '適合固定工位與正式導入。安裝後以系統捷徑啟動。',
-      ja: '固定ステーションと本番導入向け。インストール後はショートカットから起動します。',
-      en: 'For fixed stations and production rollout. Launch from the system shortcut after setup.',
+      'zh-TW':
+        'Engine v2.5 · Windows 10/11 x64 商用安裝程式，內建 30 天 Pro 試用。適合固定工位與試產導入。安裝後以系統捷徑啟動。',
+      ja: 'Engine v2.5 · Windows 10/11 x64 商用インストーラ。30 日 Pro 試用を内蔵。固定ステーションとパイロット導入向け。インストール後はショートカットから起動します。',
+      en: 'Engine v2.5 · Windows 10/11 x64 commercial installer with a built-in 30-day Pro trial. For fixed stations and pilot rollout. Launch from the system shortcut after setup.',
     },
   },
   windowsPortable: {
@@ -132,9 +133,10 @@ export const downloadCopy = {
     en: 'Operator manuals',
   },
   manualsBody: {
-    'zh-TW':       '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、Engine v2.3 僅良品學習與嚴格度、授權、API 驗證、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 預警、品種回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。',
-    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、Engine v2.3 の良品のみ学習と厳格度、ライセンス、API 認証、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 早期警報、品種ロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を記載しています。',
-    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, Engine v2.3 OK-only learning and strictness, licensing, API authentication, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT.',
+    'zh-TW':
+      '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、Engine v2.5 僅良品學習與嚴格度、授權、API 驗證、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 預警、品種回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。',
+    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、Engine v2.5 の良品のみ学習と厳格度、ライセンス、API 認証、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 早期警報、品種ロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を記載しています。',
+    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, Engine v2.5 OK-only learning and strictness, licensing, API authentication, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT.',
   },
   reqTitle: {
     'zh-TW': '系統需求與安裝驗證',
@@ -144,36 +146,36 @@ export const downloadCopy = {
   reqItems: {
     'zh-TW': [
       'Windows 10/11 x64 或 Ubuntu Linux x64。',
-      'Intel Core 或現代 x64 CPU，支援 AVX2；建議 AVX-VNNI。Engine v2.3 可在僅 CPU 上檢查，無需 NVIDIA GPU。',
+      'Intel Core 或現代 x64 CPU，支援 AVX2；建議 AVX-VNNI。Engine v2.5 可在僅 CPU 上檢查，無需 NVIDIA GPU。',
       '建議 16 GB RAM、USB 3.0 相機埠。',
       '安裝後啟動程式，依首次上手精靈讀取 data/initial_admin_password.txt 並以 admin 登入。',
       '變更密碼，輸入授權金鑰或啟用 30 天 Pro 試用，開啟攝影機確認光學健康條。',
       '執行系統自我檢測，並用一張良品完成單次檢查。',
-      '若下載了官方套件，請以公布的 SHA-256 核對檔案完整性後再安裝。',
+      '下載 Windows 安裝程式後，請以本頁公布的 SHA-256 核對檔案完整性後再安裝。',
       '若導入 KensaEye Pro 工廠整合，請由管理員設定 PLC / Modbus TCP、OPC-UA 與 MES，並用工程師帳號完成連線測試與模擬觸發。',
       '上線後請確認 SPC 畫面可依品種查看 Cp／Cpk／Ppk，品種變更會留下版本快照，並設定三班時段後產出交接報告。',
       '若啟用多工位，請確認工位數量符合授權上限，任一站 NG 或 Fail-Safe 會合成工件判定。並確認缺陷分類、Pareto 圖、熱力圖開關與透明度，以及 Pilot SOP／FAT-SAT 清單可用。',
     ],
     ja: [
       'Windows 10/11 x64 または Ubuntu Linux x64。',
-      'Intel Core または現行 x64 CPU、AVX2 対応。AVX-VNNI 推奨。Engine v2.3 は CPU のみで検査でき、NVIDIA GPU は不要です。',
+      'Intel Core または現行 x64 CPU、AVX2 対応。AVX-VNNI 推奨。Engine v2.5 は CPU のみで検査でき、NVIDIA GPU は不要です。',
       '16 GB RAM、USB 3.0 カメラポート推奨。',
       '起動後、初回オンボーディングに従い data/initial_admin_password.txt を読み、admin でログインします。',
       'パスワードを変更し、ライセンスキー入力または 30 日 Pro 試用を開始、カメラを起動して光学ヘルスバーを確認します。',
       'システムセルフテストを実行し、良品 1 枚で単発検査を完了します。',
-      '公式パッケージを入手したら、公開された SHA-256 で完全性を確認してから導入します。',
+      'Windows インストーラを入手したら、このページの SHA-256 で完全性を確認してから導入します。',
       'KensaEye Pro の工場連携を入れる場合は、管理者が PLC / Modbus TCP、OPC-UA、MES を設定し、エンジニアアカウントで接続試験と模擬トリガを完了します。',
       '本番後は、SPC 画面で品種ごとの Cp／Cpk／Ppk を確認できること、品種変更でバージョンスナップショットが残ること、3 交代の時間帯を設定して引き継ぎ帳票を出せることを確認します。',
       '複数ステーションを使う場合は、ステーション数がライセンス上限内であること、いずれかの NG または Fail-Safe がワーク判定へ合成されることを確認します。欠陥分類、Pareto 図、ヒートマップ切替と透明度、Pilot SOP／FAT-SAT チェックリストも使えることを確認します。',
     ],
     en: [
       'Windows 10/11 x64 or Ubuntu Linux x64.',
-      'Intel Core or modern x64 CPU with AVX2; AVX-VNNI recommended. Engine v2.3 inspects on CPU only; an NVIDIA GPU is not required.',
+      'Intel Core or modern x64 CPU with AVX2; AVX-VNNI recommended. Engine v2.5 inspects on CPU only; an NVIDIA GPU is not required.',
       '16 GB RAM and a USB 3.0 camera port recommended.',
       'After launch, follow the first-run wizard, read data/initial_admin_password.txt, and sign in as admin.',
       'Change the password, enter the license key or start the 30-day Pro trial, start the camera, and confirm the optical health bar.',
       'Run the system self-test and complete one single inspection on an OK part.',
-      'When an official package is published, verify the file against the listed SHA-256 before installing.',
+      'After downloading the Windows installer, verify the file against the SHA-256 listed on this page before installing.',
       'If you deploy KensaEye Pro factory integration, have an Admin configure PLC / Modbus TCP, OPC-UA, and MES, then complete the connection test and simulate trigger with an Engineer account.',
       'After go-live, confirm the SPC view can show Cp / Cpk / Ppk per recipe, recipe edits leave a version snapshot, and 3-shift windows are set so a handover report can be produced.',
       'If multi-station inspection is enabled, confirm station count stays within the license limit and that any station NG or Fail-Safe becomes the combined workpiece verdict. Also confirm defect classification, the Pareto chart, heatmap toggle and opacity, and the Pilot SOP / FAT-SAT checklist are usable.',
@@ -186,29 +188,35 @@ export const downloadCopy = {
   },
   notes: [
     {
-      version: 'Engine v2.3',
-      date: '2026-12-26',
+      version: 'Engine v2.5',
+      date: '2026-12-27',
       items: {
         'zh-TW': [
-          'KensaEye Engine v2.3：OpenVINO 雙分支異常檢查（全域表面缺陷 + 位置感知結構缺陷），並以 Powered by BSeq™ 直接做高解析前處理。',
-          '公開 MVTec AD 參考基準（CIC_NB、Intel Core Ultra 9 185H、僅 CPU、每類 30 張良品、b115b07）：僅良品學習約 6.7–8.8 秒；高解析影像 P50 約 80–116 ms，比 Engine v1 快 9–12 倍；學習比 Engine v1 快 60–150 倍。',
-          'bottle（900×900）預設嚴格度 50：98.0%，漏檢 0%，誤殺 5%，P50 116 ms，學習 8.8 秒。transistor（1024×1024）預設 50 為 77.1%，校正 80 為 89.6%（漏檢 3.6%），P50 106 ms，學習 6.7 秒。metal_nut（700×700）預設 50 為 78.0%，校正 70 為 84.0%（漏檢 10.0%），P50 80 ms，學習 7.1 秒。',
+          'KensaEye Engine v2.5：OpenVINO ResNet18 單一骨幹、CPU 檢查，並以 Powered by BSeq™ 加快 CPU 前處理、提升細微缺陷敏感度。',
+          '自動方位對齊：自由旋轉 0°–360° 的工件會先轉回標準姿態再檢查，且不做鏡像翻轉，因此上下顛倒或翻面缺陷仍可被檢出。',
+          '公開 MVTec AD 實機基準（Intel Core Ultra 9 185H、僅 CPU、OpenVINO ResNet18 單一骨幹、kensaeye-bench -compare-bseq、每類 30 張良品）：Powered by BSeq™ 的 P50 為 92.5–100.0 ms，三組測試皆快於 Standard 前處理；現場學習約 7.9–10.7 秒。',
+          '預設嚴格度 50（Powered by BSeq™）：bottle（900×900）96.0%（漏檢 0%，誤殺 10%），P50 92.5 ms（Standard 101.0 ms），學習 7.9 秒。transistor（1024×1024）89.58%（漏檢 10.71%，誤殺 10%），P50 94.0 ms（Standard 101.5 ms），學習 7.9 秒。metal_nut（700×700，自由旋轉）88.0%（漏檢 13.33%，誤殺 10%），P50 100.0 ms（Standard 115.5 ms），學習 10.7 秒。',
+          '最佳嚴格度掃描（Powered by BSeq™，三類皆 0% 漏檢）：bottle s=40 為 98.0%（漏檢 0%，誤殺 5%）；transistor s=80 為 91.67%（漏檢 0%，誤殺 20%）；metal_nut s=70 為 96.0%（漏檢 0%，誤殺 10%）。',
           '實際量產準確率取決於打光、光學與每產品嚴格度校正，請用內建 kensaeye-bench 驗收工具選定門檻。',
-          '正式簽署安裝包尚未上架。下載頁的網址與 SHA-256 仍維持待公布狀態，不會放置失效連結。',
+          'Windows 安裝程式 KensaEye_Setup_v2.5.exe（129.6 MB，129,585,529 bytes）已公布私人 Google Drive 連結與 SHA-256。此為未簽署預覽／試產安裝包，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。',
         ],
         ja: [
-          'KensaEye Engine v2.3：OpenVINO のデュアルブランチ異常検査（大域的な表面欠陥 + 位置を考慮した構造欠陥）。高解像度前処理は Powered by BSeq™ で直接行います。',
-          '公開 MVTec AD 参照ベンチマーク（CIC_NB、Intel Core Ultra 9 185H、CPU のみ、カテゴリあたり良品 30 枚、b115b07）：良品のみ学習は約 6.7–8.8 秒。高解像度画像の P50 は約 80–116 ms で Engine v1 より 9–12 倍高速。学習は Engine v1 より 60–150 倍高速。',
-          'bottle（900×900）初期厳格度 50：98.0%、見逃し 0%、過検出 5%、P50 116 ms、学習 8.8 秒。transistor（1024×1024）初期値 50 は 77.1%、校正 80 は 89.6%（見逃し 3.6%）、P50 106 ms、学習 6.7 秒。metal_nut（700×700）初期値 50 は 78.0%、校正 70 は 84.0%（見逃し 10.0%）、P50 80 ms、学習 7.1 秒。',
+          'KensaEye Engine v2.5：OpenVINO ResNet18 単一バックボーンで CPU 検査し、Powered by BSeq™ により CPU 前処理を高速化し、微細欠陥の感度を高めます。',
+          '自動姿勢合わせ：0°–360° で自由回転したワークを、鏡像反転せずに基準姿勢へ戻してから検査します。上下逆や裏返しの欠陥も検出できます。',
+          '公開 MVTec AD 実機ベンチマーク（Intel Core Ultra 9 185H、CPU のみ、OpenVINO ResNet18 単一バックボーン、kensaeye-bench -compare-bseq、カテゴリあたり良品 30 枚）：Powered by BSeq™ の P50 は 92.5–100.0 ms で、3 セットすべて Standard 前処理より高速。現場学習は約 7.9–10.7 秒。',
+          '初期厳格度 50（Powered by BSeq™）：bottle（900×900）96.0%（見逃し 0%、過検出 10%）、P50 92.5 ms（Standard 101.0 ms）、学習 7.9 秒。transistor（1024×1024）89.58%（見逃し 10.71%、過検出 10%）、P50 94.0 ms（Standard 101.5 ms）、学習 7.9 秒。metal_nut（700×700、自由回転）88.0%（見逃し 13.33%、過検出 10%）、P50 100.0 ms（Standard 115.5 ms）、学習 10.7 秒。',
+          '最適厳格度スイープ（Powered by BSeq™、3 カテゴリとも見逃し 0%）：bottle s=40 は 98.0%（見逃し 0%、過検出 5%）、transistor s=80 は 91.67%（見逃し 0%、過検出 20%）、metal_nut s=70 は 96.0%（見逃し 0%、過検出 10%）。',
           '実際の量産精度は照明、光学、品種ごとの厳格度校正に依存します。内蔵の kensaeye-bench 受入ツールでしきい値を選んでください。',
-          '正式署名インストーラは未公開です。ダウンロードページの URL と SHA-256 は公開待ちのままとし、無効リンクは置きません。',
+          'Windows インストーラ KensaEye_Setup_v2.5.exe（129.6 MB、129,585,529 bytes）の非公開 Google Drive リンクと SHA-256 を掲載しました。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。',
         ],
         en: [
-          'KensaEye Engine v2.3: OpenVINO dual-branch anomaly inspection (global surface defects + position-aware structural defects), with direct high-resolution pre-processing Powered by BSeq™.',
-          'Public MVTec AD reference benchmarks (CIC_NB, Intel Core Ultra 9 185H, CPU-only, 30 OK training samples per category, b115b07): OK-only learning in about 6.7–8.8 seconds; P50 of about 80–116 ms on high-resolution images, 9–12× faster than Engine v1; learning 60–150× faster than Engine v1.',
-          'bottle (900×900) at default strictness 50: 98.0%, 0% miss, 5% false reject, P50 116 ms, train 8.8 s. transistor (1024×1024): 77.1% at default 50 / 89.6% at calibrated 80 (3.6% miss), P50 106 ms, train 6.7 s. metal_nut (700×700): 78.0% at default 50 / 84.0% at calibrated 70 (10.0% miss), P50 80 ms, train 7.1 s.',
+          'KensaEye Engine v2.5: OpenVINO ResNet18 single-backbone CPU inspection, with Powered by BSeq™ for faster CPU pre-processing and finer defect sensitivity.',
+          'Automatic orientation alignment derotates freely rotated 0°–360° parts to a canonical pose before inspection, without mirror-flipping, so upside-down or flipped defects are still caught.',
+          'Public MVTec AD real-hardware benchmarks (Intel Core Ultra 9 185H, CPU-only, OpenVINO ResNet18 single backbone, kensaeye-bench -compare-bseq, 30 OK training samples per category): Powered by BSeq™ P50 is 92.5–100.0 ms and faster than Standard pre-processing on all three test sets; on-site training is about 7.9–10.7 seconds.',
+          'Default strictness 50 (Powered by BSeq™): bottle (900×900) 96.0% (0% miss, 10% FRR), P50 92.5 ms (Standard 101.0 ms), train 7.9 s. transistor (1024×1024) 89.58% (10.71% miss, 10% FRR), P50 94.0 ms (Standard 101.5 ms), train 7.9 s. metal_nut (700×700, freely rotated) 88.0% (13.33% miss, 10% FRR), P50 100.0 ms (Standard 115.5 ms), train 10.7 s.',
+          'Optimal strictness sweep (Powered by BSeq™, 0% miss on all 3 categories): bottle s=40 is 98.0% (0% miss, 5% FRR); transistor s=80 is 91.67% (0% miss, 20% FRR); metal_nut s=70 is 96.0% (0% miss, 10% FRR).',
           'Actual production accuracy depends on lighting, optics, and per-product strictness calibration. Use the built-in kensaeye-bench acceptance tool to pick the threshold.',
-          'Official signed installers are not published yet. Download URLs and SHA-256 values remain pending, and dead links are not posted.',
+          'Windows installer KensaEye_Setup_v2.5.exe (129.6 MB, 129,585,529 bytes) is published with a private Google Drive link and SHA-256. This is an unsigned preview / pilot installer, so Windows SmartScreen may prompt until Authenticode signing is applied.',
         ],
       },
     },
@@ -290,4 +298,17 @@ export const downloadCopy = {
   ],
   shaLabel: { 'zh-TW': 'SHA-256', ja: 'SHA-256', en: 'SHA-256' },
   fileLabel: { 'zh-TW': '檔名', ja: 'ファイル名', en: 'Filename' },
+  sizeLabel: { 'zh-TW': '檔案大小', ja: 'ファイルサイズ', en: 'File size' },
+  unsignedNote: {
+    'zh-TW':
+      '未簽署預覽／試產安裝包：Windows SmartScreen 可能在 Authenticode 簽署完成前提示。',
+    ja: '未署名のプレビュー／パイロット版：Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。',
+    en: 'Unsigned preview / pilot installer: Windows SmartScreen may prompt before Authenticode signing is applied.',
+  },
+  accessNote: {
+    'zh-TW':
+      '此 Google Drive 連結為私人／僅限電子郵件授權。未獲授權的訪客會看到 Google Drive 的「無法存取／要求存取權」畫面，直到其電子郵件經山宏有限公司／AI-TigerSTOR 核准。',
+    ja: 'この Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。未承認の訪問者には、山宏有限公司／AI-TigerSTOR がメールを承認するまで、Google Drive の「アクセス権がありません／アクセスをリクエスト」画面が表示されます。',
+    en: 'This Google Drive link is private and email-authorized only. Unauthorized visitors will see Google Drive’s “No access / Request access” screen until their email is approved by 山宏有限公司 / AI-TigerSTOR.',
+  },
 }

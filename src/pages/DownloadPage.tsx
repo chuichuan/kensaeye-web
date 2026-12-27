@@ -11,10 +11,12 @@ function PackageCard({
   title,
   body,
   asset,
+  showAccessNotes = false,
 }: {
   title: string
   body: string
   asset: DownloadAsset
+  showAccessNotes?: boolean
 }) {
   const { t } = useLocale()
   const ready = hasDownloadUrl(asset)
@@ -26,12 +28,24 @@ function PackageCard({
       <p>
         {t(downloadCopy.fileLabel)}: <code>{asset.filename}</code>
       </p>
+      {asset.sizeLabel ? (
+        <p>
+          {t(downloadCopy.sizeLabel)}: {asset.sizeLabel}
+          {asset.sizeBytes ? ` (${asset.sizeBytes.toLocaleString('en-US')} bytes)` : ''}
+        </p>
+      ) : null}
       <p className="checksum">
         {t(downloadCopy.shaLabel)}: {asset.sha256 || t(ui.checksumPending)}
       </p>
+      {showAccessNotes && ready ? (
+        <>
+          <p className="note">{t(downloadCopy.unsignedNote)}</p>
+          <p className="note">{t(downloadCopy.accessNote)}</p>
+        </>
+      ) : null}
       <div className="card-actions">
         {ready ? (
-          <a className="btn btn-primary" href={asset.url}>
+          <a className="btn btn-primary" href={asset.url} target="_blank" rel="noreferrer">
             {t(ui.download)}
           </a>
         ) : (
@@ -58,7 +72,7 @@ export function DownloadPage() {
         <h1>{t(downloadCopy.title)}</h1>
         <p className="lead">{t(downloadCopy.lead)}</p>
         <p>
-          {t(downloadCopy.channel)}: <strong>v{downloads.version}</strong> · {downloads.channel} ·{' '}
+          {t(downloadCopy.channel)}: <strong>{downloads.engine}</strong> · {downloads.channel} ·{' '}
           {downloads.releasedAt}
         </p>
       </section>
@@ -99,6 +113,7 @@ export function DownloadPage() {
             title={t(downloadCopy.windowsInstaller.title)}
             body={t(downloadCopy.windowsInstaller.body)}
             asset={downloads.windowsInstaller}
+            showAccessNotes
           />
           <PackageCard
             title={t(downloadCopy.windowsPortable.title)}
