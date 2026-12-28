@@ -32,9 +32,11 @@ export const siteConfig = {
       sizeBytes: 129585529,
     },
     windowsPortable: {
-      filename: 'KensaEye-v1.0.0-win64-portable.zip',
-      url: '',
-      sha256: '',
+      filename: 'KensaEye_Portable_v2.5_win64.zip',
+      url: 'https://drive.google.com/file/d/1F_151oXzpjA7wEPaMqLNtTsLpGTvIGSc/view',
+      sha256: '2574EFECED33B2A5C35F041AED66045FEE2B0CB6F4D9B49414AD84805574859C',
+      sizeLabel: '178.8 MB',
+      sizeBytes: 178809338,
     },
     linuxDeb: {
       filename: 'kensaeye_1.0.0_amd64.deb',

@@ -119,6 +119,7 @@ export function DownloadPage() {
             title={t(downloadCopy.windowsPortable.title)}
             body={t(downloadCopy.windowsPortable.body)}
             asset={downloads.windowsPortable}
+            showAccessNotes
           />
           <PackageCard
             title={t(downloadCopy.linuxDeb.title)}

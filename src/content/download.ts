@@ -4,9 +4,9 @@ export const downloadCopy = {
   title: { 'zh-TW': '下載中心', ja: 'ダウンロードセンター', en: 'Download hub' },
   lead: {
     'zh-TW':
-      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。目前提供 Engine v2.5 的 Windows 10/11 x64 商用安裝程式（內建 30 天 Pro 試用）。此為未簽署的預覽／試產安裝包，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。Google Drive 連結為私人／僅限電子郵件授權。',
-    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。現在は Engine v2.5 の Windows 10/11 x64 商用インストーラ（30 日 Pro 試用内蔵）を提供します。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。',
-    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The current package is the Engine v2.5 Windows 10/11 x64 commercial installer with a built-in 30-day Pro trial. This is an unsigned preview / pilot installer, so Windows SmartScreen may prompt until Authenticode signing is applied. The Google Drive link is private and email-authorized only.',
+      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。目前提供 Engine v2.5 的 Windows 10/11 x64 商用安裝程式與免安裝包（皆內建 30 天 Pro 試用）。此為未簽署的預覽／試產套件，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。兩組 Google Drive 連結皆為私人／僅限電子郵件授權。',
+    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。現在は Engine v2.5 の Windows 10/11 x64 商用インストーラとポータブル（いずれも 30 日 Pro 試用内蔵）を提供します。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。',
+    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The current packages are the Engine v2.5 Windows 10/11 x64 commercial installer and portable zip, each with a built-in 30-day Pro trial. These are unsigned preview / pilot packages, so Windows SmartScreen may prompt until Authenticode signing is applied. Both Google Drive links are private and email-authorized only.',
   },
   channel: {
     'zh-TW': '發行通道',
@@ -38,9 +38,10 @@ export const downloadCopy = {
       en: 'Windows x64 portable package',
     },
     body: {
-      'zh-TW': '解壓到固定資料夾即可試用或離線攜帶，適合展示與臨時工位。',
-      ja: '固定フォルダへ展開して試用またはオフライン持ち運びに使えます。デモや臨時ステーション向けです。',
-      en: 'Extract to a fixed folder for trials or offline carry. Useful for demos and temporary stations.',
+      'zh-TW':
+        'Engine v2.5 商用免安裝包（3b66598，profile kensaeye，內建 30 天試用，含 ResNet18 OpenVINO runtime 與 kensaeye_backbone.onnx）。解壓 KensaEye_v2.5/ 後直接執行 KensaEye.exe，無需安裝程式。適合展示、臨時工位與離線攜帶。',
+      ja: 'Engine v2.5 商用ポータブル（3b66598、profile kensaeye、30 日試用内蔵、ResNet18 OpenVINO ランタイムと kensaeye_backbone.onnx 同梱）。KensaEye_v2.5/ を展開し、インストーラなしで KensaEye.exe を直接起動します。デモ、臨時ステーション、オフライン持ち運びに使えます。',
+      en: 'Commercial Engine v2.5 portable package (3b66598, profile kensaeye, 30-day trial, ResNet18 OpenVINO runtime and kensaeye_backbone.onnx included). Extract KensaEye_v2.5/ and run KensaEye.exe directly without an installer. Useful for demos, temporary stations, and offline carry.',
     },
   },
   linuxDeb: {
@@ -151,7 +152,7 @@ export const downloadCopy = {
       '安裝後啟動程式，依首次上手精靈讀取 data/initial_admin_password.txt 並以 admin 登入。',
       '變更密碼，輸入授權金鑰或啟用 30 天 Pro 試用，開啟攝影機確認光學健康條。',
       '執行系統自我檢測，並用一張良品完成單次檢查。',
-      '下載 Windows 安裝程式後，請以本頁公布的 SHA-256 核對檔案完整性後再安裝。',
+      '下載 Windows 安裝程式或免安裝包後，請以本頁公布的 SHA-256 核對檔案完整性後再安裝或解壓執行。',
       '若導入 KensaEye Pro 工廠整合，請由管理員設定 PLC / Modbus TCP、OPC-UA 與 MES，並用工程師帳號完成連線測試與模擬觸發。',
       '上線後請確認 SPC 畫面可依品種查看 Cp／Cpk／Ppk，品種變更會留下版本快照，並設定三班時段後產出交接報告。',
       '若啟用多工位，請確認工位數量符合授權上限，任一站 NG 或 Fail-Safe 會合成工件判定。並確認缺陷分類、Pareto 圖、熱力圖開關與透明度，以及 Pilot SOP／FAT-SAT 清單可用。',
@@ -163,7 +164,7 @@ export const downloadCopy = {
       '起動後、初回オンボーディングに従い data/initial_admin_password.txt を読み、admin でログインします。',
       'パスワードを変更し、ライセンスキー入力または 30 日 Pro 試用を開始、カメラを起動して光学ヘルスバーを確認します。',
       'システムセルフテストを実行し、良品 1 枚で単発検査を完了します。',
-      'Windows インストーラを入手したら、このページの SHA-256 で完全性を確認してから導入します。',
+      'Windows インストーラまたはポータブルを入手したら、このページの SHA-256 で完全性を確認してから導入します。',
       'KensaEye Pro の工場連携を入れる場合は、管理者が PLC / Modbus TCP、OPC-UA、MES を設定し、エンジニアアカウントで接続試験と模擬トリガを完了します。',
       '本番後は、SPC 画面で品種ごとの Cp／Cpk／Ppk を確認できること、品種変更でバージョンスナップショットが残ること、3 交代の時間帯を設定して引き継ぎ帳票を出せることを確認します。',
       '複数ステーションを使う場合は、ステーション数がライセンス上限内であること、いずれかの NG または Fail-Safe がワーク判定へ合成されることを確認します。欠陥分類、Pareto 図、ヒートマップ切替と透明度、Pilot SOP／FAT-SAT チェックリストも使えることを確認します。',
@@ -175,7 +176,7 @@ export const downloadCopy = {
       'After launch, follow the first-run wizard, read data/initial_admin_password.txt, and sign in as admin.',
       'Change the password, enter the license key or start the 30-day Pro trial, start the camera, and confirm the optical health bar.',
       'Run the system self-test and complete one single inspection on an OK part.',
-      'After downloading the Windows installer, verify the file against the SHA-256 listed on this page before installing.',
+      'After downloading the Windows installer or portable package, verify the file against the SHA-256 listed on this page before installing or extracting it.',
       'If you deploy KensaEye Pro factory integration, have an Admin configure PLC / Modbus TCP, OPC-UA, and MES, then complete the connection test and simulate trigger with an Engineer account.',
       'After go-live, confirm the SPC view can show Cp / Cpk / Ppk per recipe, recipe edits leave a version snapshot, and 3-shift windows are set so a handover report can be produced.',
       'If multi-station inspection is enabled, confirm station count stays within the license limit and that any station NG or Fail-Safe becomes the combined workpiece verdict. Also confirm defect classification, the Pareto chart, heatmap toggle and opacity, and the Pilot SOP / FAT-SAT checklist are usable.',
@@ -188,6 +189,21 @@ export const downloadCopy = {
   },
   notes: [
     {
+      version: 'Website',
+      date: '2026-12-28',
+      items: {
+        'zh-TW': [
+          '下載中心新增 Engine v2.5 Windows 免安裝包 KensaEye_Portable_v2.5_win64.zip（178.8 MB，178,809,338 bytes），並公布私人 Google Drive 連結與 SHA-256。此連結為私人／僅限電子郵件授權。',
+        ],
+        ja: [
+          'ダウンロードセンターに Engine v2.5 の Windows ポータブル KensaEye_Portable_v2.5_win64.zip（178.8 MB、178,809,338 bytes）を追加し、非公開 Google Drive リンクと SHA-256 を掲載しました。このリンクは非公開で、メール承認済みの利用者のみ取得できます。',
+        ],
+        en: [
+          'Download hub now offers the Engine v2.5 Windows portable package KensaEye_Portable_v2.5_win64.zip (178.8 MB, 178,809,338 bytes) with a private Google Drive link and SHA-256. The link is private and email-authorized only.',
+        ],
+      },
+    },
+    {
       version: 'Engine v2.5',
       date: '2026-12-27',
       items: {
@@ -199,6 +215,7 @@ export const downloadCopy = {
           '最佳嚴格度掃描（Powered by BSeq™，三類皆 0% 漏檢）：bottle s=40 為 98.0%（漏檢 0%，誤殺 5%）；transistor s=80 為 91.67%（漏檢 0%，誤殺 20%）；metal_nut s=70 為 96.0%（漏檢 0%，誤殺 10%）。',
           '實際量產準確率取決於打光、光學與每產品嚴格度校正，請用內建 kensaeye-bench 驗收工具選定門檻。',
           'Windows 安裝程式 KensaEye_Setup_v2.5.exe（129.6 MB，129,585,529 bytes）已公布私人 Google Drive 連結與 SHA-256。此為未簽署預覽／試產安裝包，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。',
+          'Windows 免安裝包 KensaEye_Portable_v2.5_win64.zip（178.8 MB，178,809,338 bytes）已公布私人 Google Drive 連結與 SHA-256。解壓 KensaEye_v2.5/ 後直接執行 KensaEye.exe，無需安裝程式。',
         ],
         ja: [
           'KensaEye Engine v2.5：OpenVINO ResNet18 単一バックボーンで CPU 検査し、Powered by BSeq™ により CPU 前処理を高速化し、微細欠陥の感度を高めます。',
@@ -208,6 +225,7 @@ export const downloadCopy = {
           '最適厳格度スイープ（Powered by BSeq™、3 カテゴリとも見逃し 0%）：bottle s=40 は 98.0%（見逃し 0%、過検出 5%）、transistor s=80 は 91.67%（見逃し 0%、過検出 20%）、metal_nut s=70 は 96.0%（見逃し 0%、過検出 10%）。',
           '実際の量産精度は照明、光学、品種ごとの厳格度校正に依存します。内蔵の kensaeye-bench 受入ツールでしきい値を選んでください。',
           'Windows インストーラ KensaEye_Setup_v2.5.exe（129.6 MB、129,585,529 bytes）の非公開 Google Drive リンクと SHA-256 を掲載しました。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。',
+          'Windows ポータブル KensaEye_Portable_v2.5_win64.zip（178.8 MB、178,809,338 bytes）の非公開 Google Drive リンクと SHA-256 を掲載しました。KensaEye_v2.5/ を展開し、インストーラなしで KensaEye.exe を直接起動します。',
         ],
         en: [
           'KensaEye Engine v2.5: OpenVINO ResNet18 single-backbone CPU inspection, with Powered by BSeq™ for faster CPU pre-processing and finer defect sensitivity.',
@@ -217,6 +235,7 @@ export const downloadCopy = {
           'Optimal strictness sweep (Powered by BSeq™, 0% miss on all 3 categories): bottle s=40 is 98.0% (0% miss, 5% FRR); transistor s=80 is 91.67% (0% miss, 20% FRR); metal_nut s=70 is 96.0% (0% miss, 10% FRR).',
           'Actual production accuracy depends on lighting, optics, and per-product strictness calibration. Use the built-in kensaeye-bench acceptance tool to pick the threshold.',
           'Windows installer KensaEye_Setup_v2.5.exe (129.6 MB, 129,585,529 bytes) is published with a private Google Drive link and SHA-256. This is an unsigned preview / pilot installer, so Windows SmartScreen may prompt until Authenticode signing is applied.',
+          'Windows portable package KensaEye_Portable_v2.5_win64.zip (178.8 MB, 178,809,338 bytes) is published with a private Google Drive link and SHA-256. Extract KensaEye_v2.5/ and run KensaEye.exe directly without an installer.',
         ],
       },
     },
@@ -301,9 +320,9 @@ export const downloadCopy = {
   sizeLabel: { 'zh-TW': '檔案大小', ja: 'ファイルサイズ', en: 'File size' },
   unsignedNote: {
     'zh-TW':
-      '未簽署預覽／試產安裝包：Windows SmartScreen 可能在 Authenticode 簽署完成前提示。',
+      '未簽署預覽／試產套件：Windows SmartScreen 可能在 Authenticode 簽署完成前提示。',
     ja: '未署名のプレビュー／パイロット版：Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。',
-    en: 'Unsigned preview / pilot installer: Windows SmartScreen may prompt before Authenticode signing is applied.',
+    en: 'Unsigned preview / pilot package: Windows SmartScreen may prompt before Authenticode signing is applied.',
   },
   accessNote: {
     'zh-TW':
