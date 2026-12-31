@@ -9,7 +9,7 @@ export function HashScroll() {
     const id = decodeURIComponent(location.hash.slice(1))
     const scrollToHash = () => {
       const target = document.getElementById(id)
-      if (target) target.scrollIntoView({ block: 'start' })
+      if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' })
     }
     scrollToHash()
     const timer = window.setTimeout(scrollToHash, 80)
