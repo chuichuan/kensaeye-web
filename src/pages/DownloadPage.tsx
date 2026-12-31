@@ -1,3 +1,4 @@
+import { KnownIssuesDownloadBox } from '../components/KnownIssues'
 import { hasDownloadUrl, siteConfig, type DownloadAsset } from '../config/site'
 import { downloadCopy } from '../content/download'
 import { useLocale } from '../i18n/LocaleContext'
@@ -128,6 +129,8 @@ export function DownloadPage() {
           />
         </div>
       </section>
+
+      <KnownIssuesDownloadBox />
 
       <section className="section">
         <h2>{t(downloadCopy.sheetTitle)}</h2>
