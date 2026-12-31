@@ -17,10 +17,10 @@ export type KnownIssue = {
 }
 
 export const KNOWN_ISSUES_META = {
-  product: 'Engine v2.6.0',
-  build: '5360382',
-  testedAt: '2026-12-31',
-  lastUpdated: '2026-12-31',
+  product: 'Engine v2.6.1',
+  build: 'f4d51d6',
+  testedAt: '2027-01-01',
+  lastUpdated: '2027-01-01',
 } as const
 
 export const KNOWN_ISSUE_SEVERITIES: KnownIssueSeverity[] = [
@@ -43,14 +43,14 @@ export const knownIssuesCopy = {
   title: { 'zh-TW': '已知問題', ja: '既知の問題', en: 'Known issues' },
   intro: {
     'zh-TW':
-      '本清單對應 Engine v2.6.0（建置 5360382，2026-12-31）。已在此版本修正的項目會標示為已修正；仍開放的項目與 Preview 定位功能的已知限制列於下方。',
-    ja: 'この一覧は Engine v2.6.0（ビルド 5360382、2026-12-31）に対応します。この版で修正した項目は修正済みと表示し、未解決の項目と Preview 位置合わせの既知の制限を下に掲載します。',
-    en: 'This list covers Engine v2.6.0 (build 5360382, 2026-12-31). Items fixed in this release are marked fixed; remaining open items and Preview localization limits are listed below.',
+      '本清單對應 Engine v2.6.1（建置 f4d51d6，2027-01-01）。已在此版本修正的項目會標示為已修正；仍開放的項目與 Preview 定位功能的已知限制列於下方。',
+    ja: 'この一覧は Engine v2.6.1（ビルド f4d51d6、2027-01-01）に対応します。この版で修正した項目は修正済みと表示し、未解決の項目と Preview 位置合わせの既知の制限を下に掲載します。',
+    en: 'This list covers Engine v2.6.1 (build f4d51d6, 2027-01-01). Items fixed in this release are marked fixed; remaining open items and Preview localization limits are listed below.',
   },
   lastUpdated: {
-    'zh-TW': '最後更新：2026-12-31',
-    ja: '最終更新：2026-12-31',
-    en: 'Last updated: 2026-12-31',
+    'zh-TW': '最後更新：2027-01-01',
+    ja: '最終更新：2027-01-01',
+    en: 'Last updated: 2027-01-01',
   },
   filterAll: { 'zh-TW': '全部', ja: 'すべて', en: 'All' },
   filterOpen: { 'zh-TW': '開放中', ja: 'オープン', en: 'Open' },
@@ -685,31 +685,30 @@ export const knownIssues: KnownIssue[] = [
     },
   },
   {
-    id: 'KI-025',
-    severity: 'low',
+    id: "KI-025",
+    severity: "low",
     area: {
-      'zh-TW': '工廠整合（Modbus TCP）',
-      ja: '工場連携（Modbus TCP）',
-      en: 'Factory Integration (Modbus TCP)',
+      'zh-TW': "工廠整合（Modbus TCP）",
+      ja: "工場連携（Modbus TCP）",
+      en: "Factory Integration (Modbus TCP)",
     },
-    affected: 'all',
-    status: 'open',
+    affected: "all",
+    status: "fixed",
+    fixedIn: "2.6.1",
     title: {
-      'zh-TW': 'Modbus TCP 客戶端模式建議搭配維持長連線（Keep-Alive）之 PLC',
-      ja: 'Modbus TCP クライアントモードでは Keep-Alive 対応の PLC を推奨',
-      en: 'Modbus TCP Client mode expects persistent TCP connections from the PLC',
+      'zh-TW': "Modbus TCP 對端回應後立即斷線的問題已於 2.6.1 修正",
+      ja: "Modbus TCP で相手が応答後すぐに切断する問題を 2.6.1 で修正",
+      en: "Modbus TCP reply-then-close connection test fixed in 2.6.1",
     },
     text: {
-      'zh-TW':
-        '若使用 KensaEye 作為 Modbus TCP 客戶端主動輪詢 PLC，請確保 PLC 端支援並維持 TCP 長連線；若 PLC 會在每次回應後立即斷線，建議改由 KensaEye 擔任 Modbus TCP 伺服器端並由 PLC 主動讀寫暫存器。',
-      ja: 'KensaEye を Modbus TCP クライアントとして使用する際、応答直後に接続を切断する PLC では接続テストが失敗する場合があります。TCP 長接続を維持するか、KensaEye を Modbus TCP サーバーモードで運用してください。',
-      en: 'When running KensaEye as a Modbus TCP Client, PLCs that immediately close the TCP socket after a single response can trigger a connection test error. Keep TCP connections alive on the PLC or run KensaEye in Modbus TCP Server mode.',
+      'zh-TW': "Engine v2.6.1 的 Modbus TCP 連線測試：PLC 回覆合法資料後，即使立即正常關閉連線或重設連線（包括 Windows WSAECONNRESET），也會判定為連線成功。",
+      ja: "Engine v2.6.1 の Modbus TCP 接続テストでは、PLC が正常な応答を返した直後に接続を閉じたり、リセットしたりした場合（Windows の WSAECONNRESET を含む）も、接続成功と判定します。",
+      en: "In Engine v2.6.1, the Modbus TCP connection test reports success when the PLC returns a valid reply and then immediately closes or resets the connection, including WSAECONNRESET on Windows.",
     },
     workaround: {
-      'zh-TW':
-        '請確認 PLC 端 Modbus TCP Server 保持標準 TCP Keep-Alive 長連線，或改採 KensaEye 作為 Modbus TCP Server 由 PLC 主動讀寫。',
-      ja: 'PLC 側の Modbus TCP Server が標準の TCP Keep-Alive 長接続を維持することを確認するか、KensaEye を Modbus TCP Server にして PLC からレジスタを読み書きしてください。',
-      en: 'Confirm that the PLC-side Modbus TCP Server keeps a standard TCP Keep-Alive persistent connection, or run KensaEye as the Modbus TCP Server so the PLC reads and writes the registers.',
+      'zh-TW': "已於 2.6.1 修正。若仍使用舊版，請更新至 Engine v2.6.1，或讓 PLC 維持長連線。",
+      ja: "2.6.1 で修正済みです。旧版を使用している場合は Engine v2.6.1 に更新するか、PLC 側で接続を維持してください。",
+      en: "Fixed in 2.6.1. If you are using an older version, update to Engine v2.6.1 or keep the PLC connection alive.",
     },
   },
   {
@@ -793,6 +792,113 @@ export const knownIssues: KnownIssue[] = [
         '這類工件請維持定位關閉。',
       ja: 'このようなワークでは位置合わせをオフのままにしてください。',
       en: 'Keep localization off for such parts.',
+    },
+  },
+  {
+    id: "KI-029",
+    severity: "low",
+    area: {
+      'zh-TW': "介面與輸出（產品名稱）",
+      ja: "画面と出力（製品名）",
+      en: "UI and Outputs (Product Name)",
+    },
+    affected: "all",
+    status: "fixed",
+    fixedIn: "2.6.1",
+    title: {
+      'zh-TW': "使用者可見輸出中的產品名稱已於 2.6.1 統一",
+      ja: "ユーザーに表示される出力の製品名を 2.6.1 で統一",
+      en: "Product name unified in user-visible outputs in 2.6.1",
+    },
+    text: {
+      'zh-TW': "先前版本的部分授權提示、電子郵件及存檔檔名未使用一致的產品名稱。Engine v2.6.1 已將這些使用者可見輸出統一為 KensaEye。",
+      ja: "以前のバージョンでは、一部のライセンス案内、メール、アーカイブのファイル名で製品名が統一されていませんでした。Engine v2.6.1 では、これらのユーザーに表示される出力を KensaEye に統一しました。",
+      en: "In earlier versions, some license messages, emails, and archive file names used an inconsistent product name. Engine v2.6.1 unifies these user-visible outputs under the KensaEye name.",
+    },
+    workaround: {
+      'zh-TW': "已於 2.6.1 修正。請更新至 Engine v2.6.1。",
+      ja: "2.6.1 で修正済みです。Engine v2.6.1 に更新してください。",
+      en: "Fixed in 2.6.1. Update to Engine v2.6.1.",
+    },
+  },
+  {
+    id: "KI-030",
+    severity: "medium",
+    area: {
+      'zh-TW': "權限（示範品種）",
+      ja: "権限（デモ品種）",
+      en: "Permissions (Demo Recipes)",
+    },
+    affected: "all",
+    status: "fixed",
+    fixedIn: "2.6.1",
+    title: {
+      'zh-TW': "示範品種重設已於 2.6.1 限制為管理員並需確認",
+      ja: "デモ品種のリセットを 2.6.1 で管理者のみに制限し確認を追加",
+      en: "Demo recipe reset requires administrator confirmation in 2.6.1",
+    },
+    text: {
+      'zh-TW': "先前版本中，作業員可以重設示範品種。Engine v2.6.1 起，只有管理員可以重設示範品種，且執行前必須確認；作業員與工程師無法執行此操作。",
+      ja: "以前のバージョンでは、オペレーターがデモ品種をリセットできました。Engine v2.6.1 からは、管理者のみがデモ品種をリセットでき、実行前に確認が必要です。オペレーターとエンジニアはこの操作を実行できません。",
+      en: "In earlier versions, an operator could reset demo recipes. Starting with Engine v2.6.1, only administrators can reset demo recipes and must confirm before the reset; operators and engineers cannot perform this action.",
+    },
+    workaround: {
+      'zh-TW': "已於 2.6.1 修正。若仍使用舊版，請更新至 Engine v2.6.1 並先備份品種。",
+      ja: "2.6.1 で修正済みです。旧版を使用している場合は、品種をバックアップしてから Engine v2.6.1 に更新してください。",
+      en: "Fixed in 2.6.1. If you are using an older version, back up your recipes and update to Engine v2.6.1.",
+    },
+  },
+  {
+    id: "KI-031",
+    severity: "low",
+    area: {
+      'zh-TW': "介面（多語系翻譯）",
+      ja: "画面（多言語翻訳）",
+      en: "UI (Translations)",
+    },
+    affected: "all",
+    status: "fixed",
+    fixedIn: "2.6.1",
+    title: {
+      'zh-TW': "多語系翻譯問題已於 2.6.1 修正",
+      ja: "多言語翻訳の問題を 2.6.1 で修正",
+      en: "Translation issues fixed in 2.6.1",
+    },
+    text: {
+      'zh-TW': "先前版本的部分授權提示、日文畫面、PLC 狀態、稽核紀錄與預設班別名未完整翻譯。Engine v2.6.1 已修正這些翻譯，會依目前選擇的語言顯示。",
+      ja: "以前のバージョンでは、一部のライセンス案内、日本語画面、PLC ステータス、監査ログ、初期のシフト名が十分に翻訳されていませんでした。Engine v2.6.1 でこれらの翻訳を修正し、現在選択している言語で表示します。",
+      en: "Earlier versions had incomplete translations in some license messages, the Japanese interface, PLC status, audit logs, and default shift names. Engine v2.6.1 fixes these translations so they appear in the selected language.",
+    },
+    workaround: {
+      'zh-TW': "已於 2.6.1 修正。請更新至 Engine v2.6.1。",
+      ja: "2.6.1 で修正済みです。Engine v2.6.1 に更新してください。",
+      en: "Fixed in 2.6.1. Update to Engine v2.6.1.",
+    },
+  },
+  {
+    id: "KI-032",
+    severity: "medium",
+    area: {
+      'zh-TW': "檢查引擎（Preview 定位）",
+      ja: "検査エンジン（Preview 位置合わせ）",
+      en: "Inspection Engine (Preview localization)",
+    },
+    affected: "all",
+    status: "open",
+    title: {
+      'zh-TW': "Engine v2.6.1 Preview 工件定位的已知限制",
+      ja: "Engine v2.6.1 Preview ワーク位置合わせの既知の制限",
+      en: "Known limits of Preview workpiece localization in Engine v2.6.1",
+    },
+    text: {
+      'zh-TW': "工件定位為 Preview 功能，預設關閉。開啟定位時，Windows 正式版每張影像約增加 0.5–0.8 秒。尚未妥善處理：metal_nut 上下平移 ±30 像素，以及 bottle 旋轉 90°，這些良品仍可能被判為不良。接近對稱的工件若將允許角度調大，刮傷可能導致方向判斷錯誤。",
+      ja: "ワーク位置合わせは Preview 機能で、初期値はオフです。位置合わせをオンにすると、Windows 商用版では画像 1 枚あたり約 0.5–0.8 秒増加します。未対応の状況：metal_nut の上下 ±30 ピクセルの移動、および bottle の 90° 回転では、良品が不良と判定される場合があります。対称に近いワークで許容角度を広げると、傷によって向きを誤って推定することがあります。",
+      en: "Workpiece localization is a Preview feature and is off by default.Enabling localization adds about 0.5–0.8 seconds per image on the Windows commercial build. Not yet handled: metal_nut shifted vertically by ±30 pixels and bottle rotated 90°; these OK parts may still be judged defective. On nearly symmetric parts, widening the allowed angle can let a scratch cause the orientation to be estimated incorrectly.",
+    },
+    workaround: {
+      'zh-TW': "若遇到上述情況，請維持定位關閉，或保持工件的位置與方向一致。接近對稱的工件請勿任意調大允許轉正角度（maxRotationDeg）。啟用前請以實際工件驗證判定結果與檢查時間。",
+      ja: "上記の状況が発生する場合は、位置合わせをオフのままにするか、ワークの位置と向きを一定にしてください。対称に近いワークでは、許容回転角度（maxRotationDeg）をむやみに広げないでください。有効にする前に、実際のワークで判定結果と検査時間を確認してください。",
+      en: "If these cases occur, keep localization off or place parts in a consistent position and orientation. For nearly symmetric parts, do not widen the allowed rotation (maxRotationDeg) unnecessarily. Before enabling the feature, verify inspection results and inspection time with actual parts.",
     },
   },
 
