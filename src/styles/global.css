@@ -438,6 +438,152 @@ pre, .code {
   margin: 12px 0;
 }
 
+.known-issues,
+.known-issue {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.known-issues-updated {
+  margin: 0 0 16px;
+}
+
+.known-issues-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  margin: 0 0 20px;
+}
+
+.known-issues-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.known-issues-sort select {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: white;
+  color: var(--ink);
+}
+
+.known-issue-group {
+  margin-bottom: 22px;
+}
+
+.known-issue-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.known-issue-list {
+  display: grid;
+  gap: 14px;
+}
+
+.known-issue h3 {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.known-issue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.known-issue-id {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.severity-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.severity-critical { background: var(--ng-bg); color: var(--ng); }
+.severity-high { background: #ffedd5; color: #c2410c; }
+.severity-medium { background: #fef3c7; color: var(--warn); }
+.severity-low { background: #e0f2fe; color: var(--steel); }
+.status-open { background: #fff7ed; color: var(--warn); }
+.status-fixed { background: var(--ok-bg); color: var(--ok); }
+
+.known-issue.is-fixed {
+  opacity: 0.82;
+}
+
+.known-issue-workaround {
+  margin-bottom: 0;
+}
+
+.known-issues-download h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.known-issues-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+
+.known-issues-count {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+
+.known-issues-count strong {
+  display: block;
+  font-size: 22px;
+}
+
+.known-issues-count span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.known-issues-count.severity-critical { border-color: #fecdd3; background: #fff1f2; }
+.known-issues-count.severity-high { border-color: #fed7aa; background: #fff7ed; }
+.known-issues-count.severity-medium { border-color: #fde68a; background: #fffbeb; }
+.known-issues-count.severity-low { border-color: #bae6fd; background: #f0f9ff; }
+
+.known-issues-highlights {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.known-issues-highlights li {
+  margin: 8px 0;
+}
+
+.known-issues-highlights .severity-badge,
+.known-issues-highlights .status-badge {
+  vertical-align: middle;
+}
+
 @media (max-width: 960px) {
   .hero-grid, .docs-layout, .stats, .grid-2, .grid-3, .grid-4 {
     grid-template-columns: minmax(0, 1fr);
@@ -458,6 +604,8 @@ pre, .code {
   .lang-switch.mobile { display: flex; }
   .hero h1, .page-hero h1 { max-width: none; }
   .bench-scroll-hint { display: block; }
+  .known-issues-sort { margin-left: 0; width: 100%; }
+  .known-issues-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 961px) {

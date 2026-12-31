@@ -1,3 +1,4 @@
+import { KnownIssuesSection } from '../components/KnownIssues'
 import { hasContactEmail, siteConfig } from '../config/site'
 import { supportCopy } from '../content/support'
 import { useLocale } from '../i18n/LocaleContext'
@@ -14,6 +15,8 @@ export function SupportPage() {
         <h1>{t(supportCopy.title)}</h1>
         <p className="lead">{t(supportCopy.lead)}</p>
       </section>
+
+      <KnownIssuesSection />
 
       <section className="section">
         <h2>{t(supportCopy.checklistTitle)}</h2>

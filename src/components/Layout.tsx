@@ -4,6 +4,7 @@ import { siteConfig } from '../config/site'
 import { useLocale } from '../i18n/LocaleContext'
 import { ui } from '../i18n/ui'
 import { LOCALES, LOCALE_LABELS } from '../types'
+import { HashScroll } from './HashScroll'
 import { Logo } from './Logo'
 
 const links = [
@@ -20,6 +21,7 @@ export function Layout() {
 
   return (
     <>
+      <HashScroll />
       <a className="skip-link" href="#main">
         {t(ui.skipToContent)}
       </a>

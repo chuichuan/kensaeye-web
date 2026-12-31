@@ -32,8 +32,8 @@ The production preview is served under the same `/kensaeye-web/` base path used 
 | `/product` | Product overview, Engine v2.5, verified CPU benchmarks, BSeq™, factory capabilities, 4-edition comparison |
 | `/docs` | Operator manual, Engine v2.5 / OpenVINO ResNet18 backbone, onboarding, RBAC, acceptance, Fail-Safe, backup, certificates, PLC / Modbus TCP, OPC-UA, MES, barcode traceability, SPC, recipe rollback, 3-shift handover, multi-station sync, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT |
 | `/wiki` | Shop-floor knowledge base, including kensaeye-bench strictness, CPU / OpenVINO notes, acceptance, Fail-Safe, air-gap, ISO, factory system integration, process control / handover, and commercial rollout / delivery |
-| `/support` | Checklist, licensing, support bundle, SHA-256 updates, CPU hardware FAQ, acceptance FAQ, factory-integration FAQ, SPC / rollback / handover FAQ, multi-station / Pareto / FAT-SAT FAQ, contact |
-| `/dl` | Engine v2.5 Windows installer and portable zip, sales decks, A4 sheet, manuals, requirements, Engine v2.5 notes, Phase 1–7 changelog |
+| `/support` | Known issues (`#known-issues`), checklist, licensing, support bundle, SHA-256 updates, CPU hardware FAQ, acceptance FAQ, factory-integration FAQ, SPC / rollback / handover FAQ, multi-station / Pareto / FAT-SAT FAQ, contact |
+| `/dl` | Engine v2.5 Windows installer and portable zip, known issues for this release, sales decks, A4 sheet, manuals, requirements, Engine v2.5 notes, Phase 1–7 changelog |
 
 UI languages: 繁體中文 (default), 日本語, English. The choice is stored in `localStorage` key `kensaeye-locale`.
 
@@ -45,6 +45,8 @@ Edit **`src/config/site.ts`**:
 - `downloads.windowsInstaller`, `downloads.windowsPortable`, `downloads.linuxDeb`
   - the Windows installer and portable zip currently point at private Engine v2.5 Google Drive files, with filename, size, and SHA-256
   - leave a remaining package `url` empty until that file exists; the Download page will not emit a 404 link
+
+Known issues for Engine v2.5 live in **`src/content/knownIssues.ts`**. Mark an item `status: 'fixed'` in a later release; the Support and Download pages read that field.
 
 Hosted manuals, the A4 sheet, and the trilingual sales decks live in `public/manuals/`, `public/calibration/`, and `public/downloads/`.
 
