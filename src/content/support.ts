@@ -4,9 +4,9 @@ export const supportCopy = {
   title: { 'zh-TW': '技術支援中心', ja: 'テクニカルサポート', en: 'Technical support' },
   lead: {
     'zh-TW':
-      '導入前請先核對硬體與作業系統。Engine v2.6.0 可在 CPU 上完成檢查與僅良品學習。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）、SPC 預警、品種回滾、三班交接、多工位同步檢查、缺陷 Pareto、熱力圖疊加、Pilot SOP／FAT-SAT 與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
-    ja: '導入前にハードウェアと OS を確認してください。Engine v2.6.0 は CPU 上で検査と良品のみ学習を完了できます。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、SPC 早期警報、品種ロールバック、3 交代引き継ぎ、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
-    en: 'Check hardware and OS before rollout. Engine v2.6.0 can complete inspection and OK-only learning on CPU. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), SPC early warning, recipe rollback, 3-shift handover, multi-station synchronized inspection, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT, and FAQ are below. Contact details are maintained in one site config file.',
+      '導入前請先核對硬體與作業系統。Engine v2.6.1 可在 CPU 上完成檢查與僅良品學習。授權、支援診斷包、離線 SHA-256 更新、工廠整合（PLC / Modbus TCP、OPC-UA、MES、條碼追溯）、SPC 預警、品種回滾、三班交接、多工位同步檢查、缺陷 Pareto、熱力圖疊加、Pilot SOP／FAT-SAT 與常見問題整理如下；聯絡資訊由站方設定檔統一維護。',
+    ja: '導入前にハードウェアと OS を確認してください。Engine v2.6.1 は CPU 上で検査と良品のみ学習を完了できます。ライセンス、サポート診断バンドル、オフライン SHA-256 更新、工場連携（PLC / Modbus TCP、OPC-UA、MES、バーコード追跡）、SPC 早期警報、品種ロールバック、3 交代引き継ぎ、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT、よくある質問をまとめます。連絡先はサイト設定ファイルで一元管理します。',
+    en: 'Check hardware and OS before rollout. Engine v2.6.1 can complete inspection and OK-only learning on CPU. Licensing, the support diagnostics bundle, offline SHA-256 updates, factory integration (PLC / Modbus TCP, OPC-UA, MES, barcode traceability), SPC early warning, recipe rollback, 3-shift handover, multi-station synchronized inspection, defect Pareto, heatmap overlay, Pilot SOP / FAT-SAT, and FAQ are below. Contact details are maintained in one site config file.',
   },
   checklistTitle: {
     'zh-TW': '導入前硬體與環境檢查表',
@@ -95,19 +95,19 @@ export const supportCopy = {
   } satisfies Localized<string[]>,
   maintain: {
     'zh-TW': [
-      '目前下載頁提供 Engine v2.6.0 的 Windows 安裝程式 KensaEye_Setup_v2.6.0.exe 與免安裝包 KensaEye_Portable_v2.6.0-win64.zip。兩組 Google Drive 連結皆為私人／僅限電子郵件授權；檔名、網址、檔案大小與 SHA-256 由設定檔維護。',
+      '目前下載頁提供 Engine v2.6.1 的 Windows 安裝程式 KensaEye_Setup_v2.6.1.exe 與免安裝包 KensaEye_Portable_v2.6.1-win64.zip。兩組 Google Drive 連結皆為私人／僅限電子郵件授權；檔名、網址、檔案大小與 SHA-256 由設定檔維護。',
       '工廠可離線更新：在管制電腦下載安裝程式或免安裝包並核對 SHA-256 後，再以 USB 或內網派送至產線 PC。',
       '更新前請匯出 kensaeye-system.zip 全系統備份與必要的 .kensaeye.zip 品種備份，並複製檢查紀錄。品種版本快照可協助回滾，但不能取代全系統備份。更新後先自我檢測，再恢復連續檢查。',
       '維護窗口不要求提供 BSeq™ 內部實作資料。現場只需提供版本號、作業系統、相機型號、授權方案與可重現步驟。',
     ],
     ja: [
-      '現在のダウンロードページは Engine v2.6.0 の Windows インストーラ KensaEye_Setup_v2.6.0.exe とポータブル KensaEye_Portable_v2.6.0-win64.zip を提供します。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。ファイル名、URL、サイズ、SHA-256 は設定ファイルで管理します。',
+      '現在のダウンロードページは Engine v2.6.1 の Windows インストーラ KensaEye_Setup_v2.6.1.exe とポータブル KensaEye_Portable_v2.6.1-win64.zip を提供します。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。ファイル名、URL、サイズ、SHA-256 は設定ファイルで管理します。',
       '工場ではオフライン更新できます。管理 PC でインストーラまたはポータブルを取得し SHA-256 を照合したあと、USB または社内 LAN でライン PC へ配布します。',
       '更新前に kensaeye-system.zip の全体バックアップと必要な .kensaeye.zip 品種バックアップを書き出し、検査履歴を複製します。品種のバージョンスナップショットはロールバックに使えますが、全体バックアップの代わりにはなりません。更新後はセルフテストを行い、連続検査を再開します。',
       '保守窓口は BSeq™ の内部実装資料を求めません。現場からはバージョン、OS、カメラ型番、ライセンスグレード、再現手順があれば十分です。',
     ],
     en: [
-      'The Download page currently offers the Engine v2.6.0 Windows installer KensaEye_Setup_v2.6.0.exe and the portable package KensaEye_Portable_v2.6.0-win64.zip. Both Google Drive links are private and email-authorized only; filename, URL, file size, and SHA-256 are maintained in config.',
+      'The Download page currently offers the Engine v2.6.1 Windows installer KensaEye_Setup_v2.6.1.exe and the portable package KensaEye_Portable_v2.6.1-win64.zip. Both Google Drive links are private and email-authorized only; filename, URL, file size, and SHA-256 are maintained in config.',
       'Plants can update offline: download the installer or portable package on a controlled PC, verify SHA-256, then distribute by USB or the internal LAN.',
       'Before updating, export a kensaeye-system.zip full-system backup plus any needed .kensaeye.zip recipe backups, and copy inspection history. Recipe version snapshots help with rollback, but they do not replace a full-system backup. After updating, run self-test before restoring continuous inspection.',
       'Support does not require BSeq™ implementation material. Provide version, OS, camera model, licensed edition, and reproducible steps.',

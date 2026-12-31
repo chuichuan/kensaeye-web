@@ -13,9 +13,9 @@ export const productCopy = {
   } satisfies Localized,
   subtitle: {
     'zh-TW':
-      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。KensaEye Engine v2.6.0 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查，並以 Powered by BSeq™ 加快前處理、提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態。公開 MVTec AD 實機基準（每類 30 張良品、Intel Core Ultra 9 185H、僅 CPU）顯示，現場學習約 7.9–10.7 秒，中位延遲約 70–93 ms。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯、SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20 分析、異常熱力圖疊加，並提供商用 Pilot SOP 與 FAT／SAT 交付。',
-    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。KensaEye Engine v2.6.0 は OpenVINO ResNet18 単一バックボーンで CPU 検査し、Powered by BSeq™ で前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻します。公開 MVTec AD 実機ベンチマーク（カテゴリあたり良品 30 枚、Intel Core Ultra 9 185H、CPU のみ）では、現場学習は約 7.9–10.7 秒、中央値レイテンシは約 70–93 ms です。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票に加え、複数ステーション／複数カメラの同期検査、NG 欠陥分類と Pareto 80/20 分析、異常ヒートマップ重ね表示、商用 Pilot SOP と FAT／SAT 納入まで備えています。',
-    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. KensaEye Engine v2.6.0 inspects on CPU with an OpenVINO ResNet18 single backbone, and Powered by BSeq™ speeds CPU pre-processing while keeping fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose. Public MVTec AD real-hardware benchmarks (30 OK training samples per category, Intel Core Ultra 9 185H, CPU-only) show on-site training in about 7.9–10.7 seconds and median latency of about 70–93 ms. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC process-drift early warning, recipe versioning with one-click rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20 analytics, anomaly heatmap overlay, and commercial Pilot SOP / FAT-SAT delivery.',
+      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。KensaEye Engine v2.6.1 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查，並以 Powered by BSeq™ 加快前處理、提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態。公開 MVTec AD 實機基準（每類 30 張良品、Intel Core Ultra 9 185H、僅 CPU）顯示，現場學習約 7.9–10.7 秒，中位延遲約 70–93 ms。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯、SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20 分析、異常熱力圖疊加，並提供商用 Pilot SOP 與 FAT／SAT 交付。',
+    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。KensaEye Engine v2.6.1 は OpenVINO ResNet18 単一バックボーンで CPU 検査し、Powered by BSeq™ で前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻します。公開 MVTec AD 実機ベンチマーク（カテゴリあたり良品 30 枚、Intel Core Ultra 9 185H、CPU のみ）では、現場学習は約 7.9–10.7 秒、中央値レイテンシは約 70–93 ms です。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票に加え、複数ステーション／複数カメラの同期検査、NG 欠陥分類と Pareto 80/20 分析、異常ヒートマップ重ね表示、商用 Pilot SOP と FAT／SAT 納入まで備えています。',
+    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. KensaEye Engine v2.6.1 inspects on CPU with an OpenVINO ResNet18 single backbone, and Powered by BSeq™ speeds CPU pre-processing while keeping fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose. Public MVTec AD real-hardware benchmarks (30 OK training samples per category, Intel Core Ultra 9 185H, CPU-only) show on-site training in about 7.9–10.7 seconds and median latency of about 70–93 ms. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC process-drift early warning, recipe versioning with one-click rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20 analytics, anomaly heatmap overlay, and commercial Pilot SOP / FAT-SAT delivery.',
   } satisfies Localized,
   ctaDocs: { 'zh-TW': '閱讀快速上手', ja: 'クイックスタート', en: 'Read the quickstart' },
   ctaDl: { 'zh-TW': '前往下載', ja: 'ダウンロードへ', en: 'Go to downloads' },
@@ -349,9 +349,9 @@ export const productCopy = {
   advantages: [
     {
       title: {
-        'zh-TW': 'Engine v2.6.0：OpenVINO ResNet18 CPU 檢查',
-        ja: 'Engine v2.6.0：OpenVINO ResNet18 CPU 検査',
-        en: 'Engine v2.6.0: OpenVINO ResNet18 CPU inspection',
+        'zh-TW': 'Engine v2.6.1：OpenVINO ResNet18 CPU 檢查',
+        ja: 'Engine v2.6.1：OpenVINO ResNet18 CPU 検査',
+        en: 'Engine v2.6.1: OpenVINO ResNet18 CPU inspection',
       },
       body: {
         'zh-TW':
@@ -465,15 +465,15 @@ export const productCopy = {
     },
   ],
   engineTitle: {
-    'zh-TW': 'KensaEye Engine v2.6.0',
-    ja: 'KensaEye Engine v2.6.0',
-    en: 'KensaEye Engine v2.6.0',
+    'zh-TW': 'KensaEye Engine v2.6.1',
+    ja: 'KensaEye Engine v2.6.1',
+    en: 'KensaEye Engine v2.6.1',
   } satisfies Localized,
   engineLead: {
     'zh-TW':
-      'Engine v2.6.0 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。Powered by BSeq™ 加快 CPU 前處理並提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態，無需獨立顯示卡。',
-    ja: 'Engine v2.6.0 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。Powered by BSeq™ が CPU 前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻り、専用 GPU は不要です。',
-    en: 'Engine v2.6.0 inspects on CPU with an OpenVINO ResNet18 single backbone. Powered by BSeq™ speeds CPU pre-processing and keeps fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose, without a discrete GPU.',
+      'Engine v2.6.1 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。Powered by BSeq™ 加快 CPU 前處理並提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態，無需獨立顯示卡。',
+    ja: 'Engine v2.6.1 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。Powered by BSeq™ が CPU 前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻り、専用 GPU は不要です。',
+    en: 'Engine v2.6.1 inspects on CPU with an OpenVINO ResNet18 single backbone. Powered by BSeq™ speeds CPU pre-processing and keeps fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose, without a discrete GPU.',
   } satisfies Localized,
   enginePoints: [
     {

@@ -4,9 +4,9 @@ export const downloadCopy = {
   title: { 'zh-TW': '下載中心', ja: 'ダウンロードセンター', en: 'Download hub' },
   lead: {
     'zh-TW':
-      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。目前提供 Engine v2.6.0（建置 5360382，2026-12-31）的 Windows 10/11 x64 商用安裝程式與免安裝包（皆內建 30 天 Pro 試用）。此為未簽署的預覽／試產套件，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。兩組 Google Drive 連結皆為私人／僅限電子郵件授權。',
-    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。現在は Engine v2.6.0（ビルド 5360382、2026-12-31）の Windows 10/11 x64 商用インストーラとポータブル（いずれも 30 日 Pro 試用内蔵）を提供します。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。',
-    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The current packages are the Engine v2.6.0 (build 5360382, 2026-12-31) Windows 10/11 x64 commercial installer and portable zip, each with a built-in 30-day Pro trial. These are unsigned preview / pilot packages, so Windows SmartScreen may prompt until Authenticode signing is applied. Both Google Drive links are private and email-authorized only.',
+      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。目前提供 Engine v2.6.1（建置 f4d51d6，2027-01-01）的 Windows 10/11 x64 商用安裝程式與免安裝包（皆內建 30 天 Pro 試用）。此為未簽署的預覽／試產套件，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。兩組 Google Drive 連結皆為私人／僅限電子郵件授權。',
+    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。現在は Engine v2.6.1（ビルド f4d51d6、2027-01-01）の Windows 10/11 x64 商用インストーラとポータブル（いずれも 30 日 Pro 試用内蔵）を提供します。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。',
+    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The current packages are the Engine v2.6.1 (build f4d51d6, 2027-01-01) Windows 10/11 x64 commercial installer and portable zip, each with a built-in 30-day Pro trial. These are unsigned preview / pilot packages, so Windows SmartScreen may prompt until Authenticode signing is applied. Both Google Drive links are private and email-authorized only.',
   },
   channel: {
     'zh-TW': '發行通道',
@@ -26,9 +26,9 @@ export const downloadCopy = {
     },
     body: {
       'zh-TW':
-        'Engine v2.6.0 · Windows 10/11 x64 商用安裝程式，內建 30 天 Pro 試用。支援目前使用者安裝（不需系統管理員）。靜默安裝可用 /VERYSILENT /CURRENTUSER；加上 /NOICONS 可略過捷徑。解除安裝預設保留資料。安裝後以系統捷徑啟動。',
-      ja: 'Engine v2.6.0 · Windows 10/11 x64 商用インストーラ。30 日 Pro 試用を内蔵。現在のユーザーへのインストールに対応（管理者権限は不要）。サイレント導入は /VERYSILENT /CURRENTUSER。/NOICONS でショートカットを省略できます。アンインストール時は既定でデータを残します。導入後はショートカットから起動します。',
-      en: 'Engine v2.6.0 · Windows 10/11 x64 commercial installer with a built-in 30-day Pro trial. Per-user install is supported and does not require administrator rights. Silent setup: /VERYSILENT /CURRENTUSER; add /NOICONS to skip shortcuts. Uninstall keeps data by default. Launch from the system shortcut after setup.',
+        'Engine v2.6.1 · Windows 10/11 x64 商用安裝程式，內建 30 天 Pro 試用。支援目前使用者安裝（不需系統管理員）。靜默安裝可用 /VERYSILENT /CURRENTUSER；加上 /NOICONS 可略過捷徑。解除安裝預設保留資料。安裝後以系統捷徑啟動。',
+      ja: 'Engine v2.6.1 · Windows 10/11 x64 商用インストーラ。30 日 Pro 試用を内蔵。現在のユーザーへのインストールに対応（管理者権限は不要）。サイレント導入は /VERYSILENT /CURRENTUSER。/NOICONS でショートカットを省略できます。アンインストール時は既定でデータを残します。導入後はショートカットから起動します。',
+      en: 'Engine v2.6.1 · Windows 10/11 x64 commercial installer with a built-in 30-day Pro trial. Per-user install is supported and does not require administrator rights. Silent setup: /VERYSILENT /CURRENTUSER; add /NOICONS to skip shortcuts. Uninstall keeps data by default. Launch from the system shortcut after setup.',
     },
   },
   windowsPortable: {
@@ -39,9 +39,9 @@ export const downloadCopy = {
     },
     body: {
       'zh-TW':
-        'Engine v2.6.0 商用免安裝包（建置 5360382，內建 30 天試用，含 ResNet18 OpenVINO runtime、kensaeye_backbone.onnx，以及 Visual C++ 執行階段 DLL）。解壓後直接執行 KensaEye.exe，無需安裝程式。適合展示、臨時工位與離線攜帶。',
-      ja: 'Engine v2.6.0 商用ポータブル（ビルド 5360382、30 日試用内蔵、ResNet18 OpenVINO ランタイム、kensaeye_backbone.onnx、Visual C++ ランタイム DLL を同梱）。展開後、インストーラなしで KensaEye.exe を直接起動します。デモ、臨時ステーション、オフライン持ち運びに使えます。',
-      en: 'Commercial Engine v2.6.0 portable package (build 5360382, 30-day trial, ResNet18 OpenVINO runtime, kensaeye_backbone.onnx, and Visual C++ runtime DLLs included). Extract the zip and run KensaEye.exe directly without an installer. Useful for demos, temporary stations, and offline carry.',
+        'Engine v2.6.1 商用免安裝包（建置 f4d51d6，內建 30 天試用，含 ResNet18 OpenVINO runtime、kensaeye_backbone.onnx，以及 Visual C++ 執行階段 DLL）。解壓後直接執行 KensaEye.exe，無需安裝程式。適合展示、臨時工位與離線攜帶。',
+      ja: 'Engine v2.6.1 商用ポータブル（ビルド f4d51d6、30 日試用内蔵、ResNet18 OpenVINO ランタイム、kensaeye_backbone.onnx、Visual C++ ランタイム DLL を同梱）。展開後、インストーラなしで KensaEye.exe を直接起動します。デモ、臨時ステーション、オフライン持ち運びに使えます。',
+      en: 'Commercial Engine v2.6.1 portable package (build f4d51d6, 30-day trial, ResNet18 OpenVINO runtime, kensaeye_backbone.onnx, and Visual C++ runtime DLLs included). Extract the zip and run KensaEye.exe directly without an installer. Useful for demos, temporary stations, and offline carry.',
     },
   },
   linuxDeb: {
@@ -147,7 +147,7 @@ export const downloadCopy = {
   reqItems: {
     'zh-TW': [
       'Windows 10/11 x64 或 Ubuntu Linux x64。',
-      'Intel Core 或現代 x64 CPU，支援 AVX2；建議 AVX-VNNI。Engine v2.6.0 可在僅 CPU 上檢查，無需 NVIDIA GPU。',
+      'Intel Core 或現代 x64 CPU，支援 AVX2；建議 AVX-VNNI。Engine v2.6.1 可在僅 CPU 上檢查，無需 NVIDIA GPU。',
       '建議 16 GB RAM、USB 3.0 相機埠。',
       '安裝後啟動程式，依首次上手精靈讀取 data/initial_admin_password.txt 並以 admin 登入。',
       '變更密碼，輸入授權金鑰或啟用 30 天 Pro 試用，開啟攝影機確認光學健康條。',
@@ -159,7 +159,7 @@ export const downloadCopy = {
     ],
     ja: [
       'Windows 10/11 x64 または Ubuntu Linux x64。',
-      'Intel Core または現行 x64 CPU、AVX2 対応。AVX-VNNI 推奨。Engine v2.6.0 は CPU のみで検査でき、NVIDIA GPU は不要です。',
+      'Intel Core または現行 x64 CPU、AVX2 対応。AVX-VNNI 推奨。Engine v2.6.1 は CPU のみで検査でき、NVIDIA GPU は不要です。',
       '16 GB RAM、USB 3.0 カメラポート推奨。',
       '起動後、初回オンボーディングに従い data/initial_admin_password.txt を読み、admin でログインします。',
       'パスワードを変更し、ライセンスキー入力または 30 日 Pro 試用を開始、カメラを起動して光学ヘルスバーを確認します。',
@@ -171,7 +171,7 @@ export const downloadCopy = {
     ],
     en: [
       'Windows 10/11 x64 or Ubuntu Linux x64.',
-      'Intel Core or modern x64 CPU with AVX2; AVX-VNNI recommended. Engine v2.6.0 inspects on CPU only; an NVIDIA GPU is not required.',
+      'Intel Core or modern x64 CPU with AVX2; AVX-VNNI recommended. Engine v2.6.1 inspects on CPU only; an NVIDIA GPU is not required.',
       '16 GB RAM and a USB 3.0 camera port recommended.',
       'After launch, follow the first-run wizard, read data/initial_admin_password.txt, and sign in as admin.',
       'Change the password, enter the license key or start the 30-day Pro trial, start the camera, and confirm the optical health bar.',
@@ -188,6 +188,45 @@ export const downloadCopy = {
     en: 'Release notes / changelog',
   },
   notes: [
+    {
+      version: 'Engine v2.6.1',
+      date: '2027-01-01',
+      items: {
+        'zh-TW': [
+          "工件定位（Preview，預設關閉）：固定相機可自動將工件移回訓練照片的位置與方向，再使用與一般檢查相同的檢查框及模型評分。若工件已在訓練位置，檢查結果與關閉定位相同。關閉定位時，學習與檢查行為和 v2.6.0 完全相同。",
+          "新增品種設定：允許轉正角度 maxRotationDeg（預設 10°，0–180°）與允許平移距離 maxShiftPct（預設為檢查框的 10%）。超出範圍或對位信心不足時，改用與關閉定位相同的判定；小幅修正不會清除原本已判定的缺陷。",
+          "Preview 定位的已知限制：開啟定位時，Windows 正式版每張影像約增加 0.5–0.8 秒。尚未妥善處理：metal_nut 上下平移 ±30 像素，以及 bottle 旋轉 90°，這些良品仍可能被判為不良。接近對稱的工件若將允許角度調大，刮傷可能導致方向判斷錯誤。詳見支援頁的已知問題。",
+          "修正 Modbus TCP 連線測試（KI-025）：PLC 回覆合法資料後正常關閉連線或重設連線（包括 Windows WSAECONNRESET），現在都判定為連線成功。",
+          "清理使用者可見輸出中的產品名稱：授權提示、電子郵件及存檔檔名統一使用 KensaEye 名稱。",
+          "修正示範環境重設權限：只有管理員可以重設示範品種，且執行前會顯示確認訊息；作業員與工程師無法重設。",
+          "修正翻譯：修正授權提示未翻譯的問題，以及日文畫面中殘留的中文字詞；稽核紀錄、PLC 狀態與預設班別名現在會以目前選擇的語言顯示。",
+          "其他修正：登入頁不再出現未登入造成的錯誤；尚無品種時，檢查紀錄的 SPC 會顯示空白報告而不是錯誤；新增品種未填名稱時會立即提示，沒有品種的檢查頁也會提示下一步；修正 Windows 金鑰保護檢查的誤報。改善前端載入效能並加強測試。",
+          "Windows 安裝程式 KensaEye_Setup_v2.6.1.exe（119.8 MB，119,767,390 bytes）與免安裝包 KensaEye_Portable_v2.6.1-win64.zip（164.7 MB，164,743,886 bytes）透過私人 Google Drive 連結提供，需經擁有者授權才能下載。先前版本 v2.6.0 仍列於本頁。",
+        ],
+        ja: [
+          "ワーク位置合わせ（Preview、初期値はオフ）：固定カメラでワークを学習画像の位置と向きに自動で戻し、通常検査と同じ検査領域とモデルで判定します。ワークがすでに学習時の位置にある場合、結果は位置合わせオフと同一です。位置合わせをオフにした場合、学習と検査の動作は v2.6.0 と完全に同じです。",
+          "品種設定を追加：許容回転角度 maxRotationDeg（初期値 10°、0–180°）と許容平行移動量 maxShiftPct（初期値は検査領域の 10%）。範囲外または位置合わせの信頼度が低い場合は、位置合わせオフと同じ方法で判定します。小さな補正で、すでに検出された欠陥が消えることはありません。",
+          "Preview 位置合わせの既知の制限：位置合わせをオンにすると、Windows 商用版では画像 1 枚あたり約 0.5–0.8 秒増加します。未対応の状況：metal_nut の上下 ±30 ピクセルの移動、および bottle の 90° 回転では、良品が不良と判定される場合があります。対称に近いワークで許容角度を広げると、傷によって向きを誤って推定することがあります。詳しくはサポートページの既知の問題をご覧ください。",
+          "Modbus TCP 接続テストを修正（KI-025）：PLC が正常な応答を返したあとに接続を閉じた場合やリセットした場合（Windows の WSAECONNRESET を含む）も、接続成功と判定します。",
+          "ユーザーに表示される出力の製品名を整理：ライセンス案内、メール、アーカイブのファイル名を KensaEye の名称に統一しました。",
+          "デモ環境のリセット権限を修正：デモ品種をリセットできるのは管理者のみで、実行前に確認メッセージが表示されます。オペレーターとエンジニアはリセットできません。",
+          "翻訳を修正：未翻訳だったライセンス案内と、日本語画面に残っていた中国語の語句を修正しました。監査ログ、PLC ステータス、初期のシフト名は、現在選択している言語で表示されます。",
+          "その他の修正：ログインページで未ログインによるエラーが表示されなくなりました。品種がない場合、検査履歴の SPC はエラーではなく空のレポートを表示します。新規品種に名前がない場合はすぐに通知し、品種がない検査ページでは次の操作を案内します。Windows の鍵保護チェックの誤報も修正しました。フロントエンドの読み込み性能とテストを改善しました。",
+          "Windows インストーラ KensaEye_Setup_v2.6.1.exe（119.8 MB、119,767,390 bytes）とポータブル KensaEye_Portable_v2.6.1-win64.zip（164.7 MB、164,743,886 bytes）は、非公開の Google Drive リンクで提供します。ダウンロードには所有者の承認が必要です。以前のバージョン v2.6.0 もこのページに掲載しています。",
+        ],
+        en: [
+          "Workpiece localization (Preview, off by default): a fixed camera can automatically move the workpiece back to the position and orientation of the training photos, then score it with the same inspection region and model as a normal inspection. If the part is already in its training pose, the result is identical to localization off. With localization off, training and inspection behave exactly as in v2.6.0.",
+          "New recipe settings: allowed rotation maxRotationDeg (default 10°, range 0–180°) and allowed shift maxShiftPct (default 10% of the inspection region). Outside this range, or when pose confidence is low, the image is judged as with localization off. A small correction does not clear a defect that was already detected.",
+          "Known limits of Preview localization: Enabling localization adds about 0.5–0.8 seconds per image on the Windows commercial build. Not yet handled: metal_nut shifted vertically by ±30 pixels and bottle rotated 90°; these OK parts may still be judged defective. On nearly symmetric parts, widening the allowed angle can let a scratch cause the orientation to be estimated incorrectly. See Known issues on the Support page.",
+          "Fixed the Modbus TCP connection test (KI-025): if the PLC returns a valid reply and then closes or resets the connection (including WSAECONNRESET on Windows), the test now reports success.",
+          "Cleaned up the product name in user-visible outputs: license messages, emails, and archive file names now consistently use the KensaEye name.",
+          "Fixed demo reset permissions: only administrators can reset demo recipes, and a confirmation is shown before resetting. Operators and engineers cannot reset them.",
+          "Fixed translations: corrected untranslated license messages and Chinese text remaining in the Japanese interface. Audit logs, PLC status, and default shift names now appear in the selected language.",
+          "Other fixes: the sign-in page no longer shows an error caused by being signed out; when there are no recipes, SPC in inspection history shows an empty report instead of an error; creating a recipe without a name prompts immediately, and the inspection page guides users when no recipes exist; fixed a false error in the Windows key-protection check. Improved frontend loading performance and testing.",
+          "The Windows installer KensaEye_Setup_v2.6.1.exe (119.8 MB, 119,767,390 bytes) and portable package KensaEye_Portable_v2.6.1-win64.zip (164.7 MB, 164,743,886 bytes) are provided through private Google Drive links; downloading requires authorization from the owner. The previous version, v2.6.0, remains listed on this page.",
+        ],
+      },
+    },
     {
       version: 'Engine v2.6.0',
       date: '2026-12-31',
@@ -367,25 +406,25 @@ export const downloadCopy = {
     en: 'Unsigned preview / pilot package: Windows SmartScreen may prompt before Authenticode signing is applied.',
   },
   previousTitle: {
-    'zh-TW': '先前版本（Engine v2.5）',
-    ja: '以前のバージョン（Engine v2.5）',
-    en: 'Previous version (Engine v2.5)',
+    'zh-TW': '先前版本（Engine v2.6.0）',
+    ja: '以前のバージョン（Engine v2.6.0）',
+    en: 'Previous version (Engine v2.6.0)',
   },
   previousLead: {
     'zh-TW':
-      '若現場仍需 Engine v2.5，可使用下列私人 Google Drive 連結。未獲授權的訪客會看到「無法存取」，並需申請存取權。',
-    ja: '現場で Engine v2.5 が必要な場合は、次の非公開 Google Drive リンクを使えます。未承認の訪問者には「アクセス権がありません」と表示され、アクセス申請が必要です。',
-    en: 'If a station still needs Engine v2.5, use the private Google Drive links below. Unauthorized visitors will see “No access” and must request access.',
+      '若現場仍需 Engine v2.6.0，可使用下列私人 Google Drive 連結。未獲授權的訪客會看到「無法存取」，並需申請存取權。',
+    ja: '現場で Engine v2.6.0 が必要な場合は、次の非公開 Google Drive リンクを使えます。未承認の訪問者には「アクセス権がありません」と表示され、アクセス申請が必要です。',
+    en: 'If a station still needs Engine v2.6.0, use the private Google Drive links below. Unauthorized visitors will see “No access” and must request access.',
   },
   previousInstaller: {
-    'zh-TW': 'Windows x64 安裝程式（v2.5）',
-    ja: 'Windows x64 インストーラ（v2.5）',
-    en: 'Windows x64 installer (v2.5)',
+    'zh-TW': 'Windows x64 安裝程式（v2.6.0）',
+    ja: 'Windows x64 インストーラ（v2.6.0）',
+    en: 'Windows x64 installer (v2.6.0)',
   },
   previousPortable: {
-    'zh-TW': 'Windows x64 免安裝包（v2.5）',
-    ja: 'Windows x64 ポータブル（v2.5）',
-    en: 'Windows x64 portable package (v2.5)',
+    'zh-TW': 'Windows x64 免安裝包（v2.6.0）',
+    ja: 'Windows x64 ポータブル（v2.6.0）',
+    en: 'Windows x64 portable package (v2.6.0)',
   },
   accessNote: {
     'zh-TW':

@@ -19,8 +19,8 @@ export const docsIntro = {
   title: { 'zh-TW': '操作文件與快速上手', ja: '操作ドキュメントとクイックスタート', en: 'Manual and quickstart' },
   lead: {
     'zh-TW':
-      '本文件依現場操作流程整理，涵蓋首次上手精靈、KensaEye Engine v2.6.0、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20、異常熱力圖疊加、Pilot SOP 與 FAT／SAT 交付。內容提供繁中、日文與英文。',
-    ja: '現場手順に沿って整理し、初回オンボーディング、KensaEye Engine v2.6.0、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション／複数カメラ同期検査、NG 欠陥分類と Pareto 80/20、異常ヒートマップ重ね表示、Pilot SOP と FAT／SAT 納入まで扱います。繁体中文・日本語・英語に対応します。',
+      '本文件依現場操作流程整理，涵蓋首次上手精靈、KensaEye Engine v2.6.1、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20、異常熱力圖疊加、Pilot SOP 與 FAT／SAT 交付。內容提供繁中、日文與英文。',
+    ja: '現場手順に沿って整理し、初回オンボーディング、KensaEye Engine v2.6.1、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション／複数カメラ同期検査、NG 欠陥分類と Pareto 80/20、異常ヒートマップ重ね表示、Pilot SOP と FAT／SAT 納入まで扱います。繁体中文・日本語・英語に対応します。',
     en: 'This guide follows the operator workflow and now covers the first-run wizard, KensaEye Engine v2.6.0, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC drift early warning, recipe rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20, anomaly heatmap overlay, and Pilot SOP / FAT-SAT delivery. Content is available in Traditional Chinese, Japanese, and English.',
   },
 }
@@ -44,19 +44,19 @@ export const docSections: DocSection[] = [
         type: 'ol',
         items: {
           'zh-TW': [
-            '自下載頁取得 Engine v2.6.0 Windows 安裝程式 KensaEye_Setup_v2.6.0.exe，或免安裝包 KensaEye_Portable_v2.6.0-win64.zip。兩組 Google Drive 連結皆為私人／僅限電子郵件授權；下載後請核對公布的 SHA-256。',
+            '自下載頁取得 Engine v2.6.1 Windows 安裝程式 KensaEye_Setup_v2.6.1.exe，或免安裝包 KensaEye_Portable_v2.6.1-win64.zip。兩組 Google Drive 連結皆為私人／僅限電子郵件授權；下載後請核對公布的 SHA-256。',
             '此套件尚未做 Authenticode 簽署，Windows SmartScreen 可能提示。確認來源與雜湊後再繼續安裝，或解壓免安裝包後直接執行 KensaEye.exe。',
             '安裝程式支援目前使用者安裝，不需系統管理員。靜默安裝可用 /VERYSILENT /CURRENTUSER；加上 /NOICONS 可略過捷徑。解除安裝預設保留資料。安裝完成後以系統捷徑啟動 KensaEye；若使用免安裝包，則直接執行 KensaEye.exe。可先啟用內建的 30 天 Pro 試用。',
             '瀏覽器開啟本機操作介面後，依首次上手精靈完成語言、密碼、授權與自我檢測。',
           ],
           ja: [
-            'ダウンロードページから Engine v2.6.0 の Windows インストーラ KensaEye_Setup_v2.6.0.exe、またはポータブル KensaEye_Portable_v2.6.0-win64.zip を入手します。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。入手後は公開 SHA-256 を照合します。',
+            'ダウンロードページから Engine v2.6.1 の Windows インストーラ KensaEye_Setup_v2.6.1.exe、またはポータブル KensaEye_Portable_v2.6.1-win64.zip を入手します。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。入手後は公開 SHA-256 を照合します。',
             'このパッケージは Authenticode 未署名のため、Windows SmartScreen が表示されることがあります。入手元とハッシュを確認してから導入を続けるか、ポータブルを展開して KensaEye.exe を直接起動します。',
             'インストーラは現在のユーザーへの導入に対応し、管理者権限は不要です。サイレント導入は /VERYSILENT /CURRENTUSER、ショートカット省略は /NOICONS です。アンインストール時は既定でデータを残します。導入後はショートカットから KensaEye を起動します。ポータブルの場合は KensaEye.exe を直接起動します。内蔵の 30 日 Pro 試用を開始できます。',
             'ブラウザでローカル操作画面を開き、初回オンボーディングで言語、パスワード、ライセンス、自己診断を完了します。',
           ],
           en: [
-            'Obtain the Engine v2.6.0 Windows installer KensaEye_Setup_v2.6.0.exe or the portable package KensaEye_Portable_v2.6.0-win64.zip from the Download page. Both Google Drive links are private and email-authorized only; verify the published SHA-256 after download.',
+            'Obtain the Engine v2.6.1 Windows installer KensaEye_Setup_v2.6.1.exe or the portable package KensaEye_Portable_v2.6.1-win64.zip from the Download page. Both Google Drive links are private and email-authorized only; verify the published SHA-256 after download.',
             'This package is not Authenticode-signed yet, so Windows SmartScreen may prompt. Confirm the source and hash before continuing, or extract the portable zip and run KensaEye.exe directly.',
             'The installer supports per-user setup and does not require administrator rights. Silent setup uses /VERYSILENT /CURRENTUSER; add /NOICONS to skip shortcuts. Uninstall keeps data by default. After setup, start KensaEye from the system shortcut; for the portable package, run KensaEye.exe directly. Optionally begin the built-in 30-day Pro trial.',
             'Open the local operator UI in a browser and complete the first-run wizard for language, password, license, and self-test.',
@@ -1429,18 +1429,24 @@ export const docSections: DocSection[] = [
             '畫面失焦時會提示失焦，而不是誤判為缺陷 NG。',
             '工件尺寸改變時，系統會警告毫米／像素校正無效，請重新做 A4 校正後再量測。',
             '此功能標示為 Preview。開啟定位後，旋轉的良品（15°／45°／90°）仍可能被判為 NG；圓形反光工件在小幅位移後可能被判定為尺寸改變，偶發良品也可能被標為失焦。這類情況請維持定位關閉，或將工件放在一致的角度。',
+            "Engine v2.6.1：新增品種設定：允許轉正角度 maxRotationDeg（預設 10°，0–180°）與允許平移距離 maxShiftPct（預設為檢查框的 10%）。超出範圍或對位信心不足時，改用與關閉定位相同的判定；小幅修正不會清除原本已判定的缺陷。",
+            "Engine v2.6.1 已知限制：開啟定位時，Windows 正式版每張影像約增加 0.5–0.8 秒。尚未妥善處理：metal_nut 上下平移 ±30 像素，以及 bottle 旋轉 90°，這些良品仍可能被判為不良。接近對稱的工件若將允許角度調大，刮傷可能導致方向判斷錯誤。",
           ],
           ja: [
             '欠品や欠けたワークでは安全側で扱い、未完了の画面を OK として流しません。',
             'ピンぼけの画面は欠陥 NG ではなく、ピンぼけとして知らせます。',
             'ワークサイズが変わると mm/pixel 校正が無効になると警告します。測定の前に A4 校正をやり直してください。',
             'この機能は Preview です。位置合わせをオンにすると、回転した良品（15°／45°／90°）が NG になる場合があり、円形で光沢のあるワークはわずかなずれのあとサイズ変化と判定されることや、まれに良品がピンぼけと判定されることがあります。その場合は位置合わせをオフにするか、ワークを一定の角度で置いてください。',
+            "Engine v2.6.1：品種設定を追加：許容回転角度 maxRotationDeg（初期値 10°、0–180°）と許容平行移動量 maxShiftPct（初期値は検査領域の 10%）。範囲外または位置合わせの信頼度が低い場合は、位置合わせオフと同じ方法で判定します。小さな補正で、すでに検出された欠陥が消えることはありません。",
+            "Engine v2.6.1 の既知の制限：位置合わせをオンにすると、Windows 商用版では画像 1 枚あたり約 0.5–0.8 秒増加します。未対応の状況：metal_nut の上下 ±30 ピクセルの移動、および bottle の 90° 回転では、良品が不良と判定される場合があります。対称に近いワークで許容角度を広げると、傷によって向きを誤って推定することがあります。",
           ],
           en: [
             'Missing or cut-off parts fail safe and are not passed as OK.',
             'Out-of-focus frames are reported as out of focus instead of a false defect NG.',
             'When part size changes, the system warns that mm-per-pixel calibration is invalid; rerun A4 calibration before measuring.',
             'This feature is labeled Preview. With localization ON, rotated OK parts (15°/45°/90°) may still be judged NG; round shiny parts may be rejected as size-changed after small shifts, and an occasional OK image may be flagged out of focus. In those cases keep localization off, or place parts at a consistent angle.',
+            "Engine v2.6.1: New recipe settings: allowed rotation maxRotationDeg (default 10°, range 0–180°) and allowed shift maxShiftPct (default 10% of the inspection region). Outside this range, or when pose confidence is low, the image is judged as with localization off. A small correction does not clear a defect that was already detected.",
+            "Known limits in Engine v2.6.1: Enabling localization adds about 0.5–0.8 seconds per image on the Windows commercial build. Not yet handled: metal_nut shifted vertically by ±30 pixels and bottle rotated 90°; these OK parts may still be judged defective. On nearly symmetric parts, widening the allowed angle can let a scratch cause the orientation to be estimated incorrectly.",
           ],
         },
       },
