@@ -19,9 +19,9 @@ export const docsIntro = {
   title: { 'zh-TW': '操作文件與快速上手', ja: '操作ドキュメントとクイックスタート', en: 'Manual and quickstart' },
   lead: {
     'zh-TW':
-      '本文件依現場操作流程整理，涵蓋首次上手精靈、KensaEye Engine v2.5、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20、異常熱力圖疊加、Pilot SOP 與 FAT／SAT 交付。內容提供繁中、日文與英文。',
-    ja: '現場手順に沿って整理し、初回オンボーディング、KensaEye Engine v2.5、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション／複数カメラ同期検査、NG 欠陥分類と Pareto 80/20、異常ヒートマップ重ね表示、Pilot SOP と FAT／SAT 納入まで扱います。繁体中文・日本語・英語に対応します。',
-    en: 'This guide follows the operator workflow and now covers the first-run wizard, KensaEye Engine v2.5, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC drift early warning, recipe rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20, anomaly heatmap overlay, and Pilot SOP / FAT-SAT delivery. Content is available in Traditional Chinese, Japanese, and English.',
+      '本文件依現場操作流程整理，涵蓋首次上手精靈、KensaEye Engine v2.6.0、角色權限、工廠驗收、Fail-Safe 停線、全系統備份、批號成績書、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20、異常熱力圖疊加、Pilot SOP 與 FAT／SAT 交付。內容提供繁中、日文與英文。',
+    ja: '現場手順に沿って整理し、初回オンボーディング、KensaEye Engine v2.6.0、役割権限、工場受入、Fail-Safe 停止、システム全体バックアップ、ロット成績書、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション／複数カメラ同期検査、NG 欠陥分類と Pareto 80/20、異常ヒートマップ重ね表示、Pilot SOP と FAT／SAT 納入まで扱います。繁体中文・日本語・英語に対応します。',
+    en: 'This guide follows the operator workflow and now covers the first-run wizard, KensaEye Engine v2.6.0, role permissions, factory acceptance, Fail-Safe stop-line, full-system backup, lot certificates, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC drift early warning, recipe rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20, anomaly heatmap overlay, and Pilot SOP / FAT-SAT delivery. Content is available in Traditional Chinese, Japanese, and English.',
   },
 }
 
@@ -44,21 +44,21 @@ export const docSections: DocSection[] = [
         type: 'ol',
         items: {
           'zh-TW': [
-            '自下載頁取得 Engine v2.5 Windows 安裝程式 KensaEye_Setup_v2.5.exe，或免安裝包 KensaEye_Portable_v2.5_win64.zip。兩組 Google Drive 連結皆為私人／僅限電子郵件授權；下載後請核對公布的 SHA-256。',
-            '此套件尚未做 Authenticode 簽署，Windows SmartScreen 可能提示。確認來源與雜湊後再繼續安裝，或解壓 KensaEye_v2.5/ 後直接執行 KensaEye.exe。',
-            '安裝完成後以系統捷徑啟動 KensaEye；若使用免安裝包，則直接執行 KensaEye.exe。可先啟用內建的 30 天 Pro 試用。',
+            '自下載頁取得 Engine v2.6.0 Windows 安裝程式 KensaEye_Setup_v2.6.0.exe，或免安裝包 KensaEye_Portable_v2.6.0-win64.zip。兩組 Google Drive 連結皆為私人／僅限電子郵件授權；下載後請核對公布的 SHA-256。',
+            '此套件尚未做 Authenticode 簽署，Windows SmartScreen 可能提示。確認來源與雜湊後再繼續安裝，或解壓免安裝包後直接執行 KensaEye.exe。',
+            '安裝程式支援目前使用者安裝，不需系統管理員。靜默安裝可用 /VERYSILENT /CURRENTUSER；加上 /NOICONS 可略過捷徑。解除安裝預設保留資料。安裝完成後以系統捷徑啟動 KensaEye；若使用免安裝包，則直接執行 KensaEye.exe。可先啟用內建的 30 天 Pro 試用。',
             '瀏覽器開啟本機操作介面後，依首次上手精靈完成語言、密碼、授權與自我檢測。',
           ],
           ja: [
-            'ダウンロードページから Engine v2.5 の Windows インストーラ KensaEye_Setup_v2.5.exe、またはポータブル KensaEye_Portable_v2.5_win64.zip を入手します。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。入手後は公開 SHA-256 を照合します。',
-            'このパッケージは Authenticode 未署名のため、Windows SmartScreen が表示されることがあります。入手元とハッシュを確認してから導入を続けるか、KensaEye_v2.5/ を展開して KensaEye.exe を直接起動します。',
-            '導入後はショートカットから KensaEye を起動します。ポータブルの場合は KensaEye.exe を直接起動します。内蔵の 30 日 Pro 試用を開始できます。',
+            'ダウンロードページから Engine v2.6.0 の Windows インストーラ KensaEye_Setup_v2.6.0.exe、またはポータブル KensaEye_Portable_v2.6.0-win64.zip を入手します。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。入手後は公開 SHA-256 を照合します。',
+            'このパッケージは Authenticode 未署名のため、Windows SmartScreen が表示されることがあります。入手元とハッシュを確認してから導入を続けるか、ポータブルを展開して KensaEye.exe を直接起動します。',
+            'インストーラは現在のユーザーへの導入に対応し、管理者権限は不要です。サイレント導入は /VERYSILENT /CURRENTUSER、ショートカット省略は /NOICONS です。アンインストール時は既定でデータを残します。導入後はショートカットから KensaEye を起動します。ポータブルの場合は KensaEye.exe を直接起動します。内蔵の 30 日 Pro 試用を開始できます。',
             'ブラウザでローカル操作画面を開き、初回オンボーディングで言語、パスワード、ライセンス、自己診断を完了します。',
           ],
           en: [
-            'Obtain the Engine v2.5 Windows installer KensaEye_Setup_v2.5.exe or the portable package KensaEye_Portable_v2.5_win64.zip from the Download page. Both Google Drive links are private and email-authorized only; verify the published SHA-256 after download.',
-            'This package is not Authenticode-signed yet, so Windows SmartScreen may prompt. Confirm the source and hash before continuing, or extract KensaEye_v2.5/ and run KensaEye.exe directly.',
-            'After setup, start KensaEye from the system shortcut; for the portable package, run KensaEye.exe directly. Optionally begin the built-in 30-day Pro trial.',
+            'Obtain the Engine v2.6.0 Windows installer KensaEye_Setup_v2.6.0.exe or the portable package KensaEye_Portable_v2.6.0-win64.zip from the Download page. Both Google Drive links are private and email-authorized only; verify the published SHA-256 after download.',
+            'This package is not Authenticode-signed yet, so Windows SmartScreen may prompt. Confirm the source and hash before continuing, or extract the portable zip and run KensaEye.exe directly.',
+            'The installer supports per-user setup and does not require administrator rights. Silent setup uses /VERYSILENT /CURRENTUSER; add /NOICONS to skip shortcuts. Uninstall keeps data by default. After setup, start KensaEye from the system shortcut; for the portable package, run KensaEye.exe directly. Optionally begin the built-in 30-day Pro trial.',
             'Open the local operator UI in a browser and complete the first-run wizard for language, password, license, and self-test.',
           ],
         },
@@ -156,19 +156,19 @@ export const docSections: DocSection[] = [
             '按「+ 新增品種」，輸入產品名稱後建立。',
             '開啟電腦 USB 攝影機，畫面底部會出現光學健康條：亮度、反光過曝、對焦清晰度。',
             '亮度呈綠色「適中」即可；反光過曝若高於 8%，請調整燈角或加上柔光。對焦需呈綠色「清晰」。',
-            '連續拍攝 8–15 張良品，每張可微移 2–3 mm。',
+            '連續拍攝 8–15 張良品，每張可微移 2–3 mm。學習至少需要 3 張良品；少於 10 張或出現離群樣本時，系統會提出警告。',
           ],
           ja: [
             '「+ 新規品種」で品名を入力して作成します。',
             'PC USB カメラを起動すると、画面下に光学ヘルスバー（明るさ、ハレーション、ピント）が出ます。',
             '明るさは緑の「適正」、ハレーションが 8% 超なら照明角度か拡散を調整、ピントは緑の「鮮明」にします。',
-            '良品を 8〜15 枚撮影し、1 枚ごとに 2〜3 mm ずらします。',
+            '良品を 8〜15 枚撮影し、1 枚ごとに 2〜3 mm ずらします。学習には良品が最低 3 枚必要で、10 枚未満または外れ値サンプルがある場合は警告します。',
           ],
           en: [
             'Choose + New recipe and enter the product name.',
             'Start the USB camera; the optical health bar shows brightness, glare, and focus.',
             'Keep brightness in the green “OK” band. If glare exceeds 8%, change the light angle or add diffusion. Focus should read green “sharp”.',
-            'Capture 8–15 OK images, shifting the part 2–3 mm between shots.',
+            'Capture 8–15 OK images, shifting the part 2–3 mm between shots. Training needs at least 3 OK samples, and warns when there are fewer than 10 samples or when outlier samples are present.',
           ],
         },
       },
@@ -223,9 +223,9 @@ export const docSections: DocSection[] = [
         type: 'note',
         text: {
           'zh-TW':
-            '建立品種、調整門檻／ROI／嚴格度，或重新學習後，系統會自動留下不可竄改的版本快照。詳細差異比對與一鍵回滾請見「品種版本、差異比對與一鍵回滾」。',
-          ja: '品種作成、しきい値／ROI／厳格度の変更、再学習のあと、システムは改ざんできないバージョンスナップショットを自動保存します。差分とワンクリックロールバックは「品種バージョン、差分、ワンクリックロールバック」を参照してください。',
-          en: 'After recipe creation, a threshold / ROI / strictness edit, or a retrain, the system automatically stores an immutable version snapshot. See “Recipe versioning, diff, and one-click rollback” for the diff view and rollback steps.',
+            '建立或編輯品種、調整門檻／ROI／嚴格度，或重新學習後，系統會自動留下不可竄改的版本快照。詳細差異比對與一鍵回滾請見「品種版本、差異比對與一鍵回滾」。',
+          ja: '品種の作成または編集、しきい値／ROI／厳格度の変更、再学習のあと、システムは改ざんできないバージョンスナップショットを自動保存します。差分とワンクリックロールバックは「品種バージョン、差分、ワンクリックロールバック」を参照してください。',
+          en: 'After recipe creation or edit, a threshold / ROI / strictness change, or a retrain, the system automatically stores an immutable version snapshot. See “Recipe versioning, diff, and one-click rollback” for the diff view and rollback steps.',
         },
       },
     ],
@@ -233,9 +233,9 @@ export const docSections: DocSection[] = [
   {
     id: 'engine-model',
     title: {
-      'zh-TW': 'Engine v2.5 與模型',
-      ja: 'Engine v2.5 とモデル',
-      en: 'Engine v2.5 and model',
+      'zh-TW': 'Engine v2.6.0 與模型',
+      ja: 'Engine v2.6.0 とモデル',
+      en: 'Engine v2.6.0 and model',
     },
     summary: {
       'zh-TW': 'OpenVINO ResNet18 單一骨幹、約 8–11 秒僅良品學習，以及用 kensaeye-bench 選定每產品嚴格度。',
@@ -243,18 +243,18 @@ export const docSections: DocSection[] = [
       en: 'OpenVINO ResNet18 single backbone, about 8–11 second OK-only training, and kensaeye-bench for per-product strictness.',
     },
     tags: {
-      'zh-TW': ['Engine v2.5', 'OpenVINO', '學習', '嚴格度', 'kensaeye-bench'],
-      ja: ['Engine v2.5', 'OpenVINO', '学習', '厳格度', 'kensaeye-bench'],
-      en: ['Engine v2.5', 'OpenVINO', 'training', 'strictness', 'kensaeye-bench'],
+      'zh-TW': ['Engine v2.6.0', 'OpenVINO', '學習', '嚴格度', 'kensaeye-bench'],
+      ja: ['Engine v2.6.0', 'OpenVINO', '学習', '厳格度', 'kensaeye-bench'],
+      en: ['Engine v2.6.0', 'OpenVINO', 'training', 'strictness', 'kensaeye-bench'],
     },
     blocks: [
       {
         type: 'p',
         text: {
           'zh-TW':
-            'KensaEye Engine v2.5 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。Powered by BSeq™ 加快 CPU 前處理並提升細微缺陷敏感度。自由旋轉 0°–360° 的工件會先轉回標準姿態再檢查，且不做鏡像翻轉。無需獨立顯示卡。',
-          ja: 'KensaEye Engine v2.5 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。Powered by BSeq™ が CPU 前処理を高速化し、微細欠陥の感度を高めます。0°–360° で自由回転したワークは、鏡像反転せずに基準姿勢へ戻してから検査します。専用 GPU は不要です。',
-          en: 'KensaEye Engine v2.5 inspects on CPU with an OpenVINO ResNet18 single backbone. Powered by BSeq™ speeds CPU pre-processing and keeps fine-defect sensitivity. Freely rotated 0°–360° parts are derotated to a canonical pose before inspection, without mirror-flipping. No discrete GPU is required.',
+            'KensaEye Engine v2.6.0 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。Powered by BSeq™ 加快 CPU 前處理並提升細微缺陷敏感度。自由旋轉 0°–360° 的工件會先轉回標準姿態再檢查，且不做鏡像翻轉。無需獨立顯示卡。',
+          ja: 'KensaEye Engine v2.6.0 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。Powered by BSeq™ が CPU 前処理を高速化し、微細欠陥の感度を高めます。0°–360° で自由回転したワークは、鏡像反転せずに基準姿勢へ戻してから検査します。専用 GPU は不要です。',
+          en: 'KensaEye Engine v2.6.0 inspects on CPU with an OpenVINO ResNet18 single backbone. Powered by BSeq™ speeds CPU pre-processing and keeps fine-defect sensitivity. Freely rotated 0°–360° parts are derotated to a canonical pose before inspection, without mirror-flipping. No discrete GPU is required.',
         },
       },
       {
@@ -665,9 +665,9 @@ export const docSections: DocSection[] = [
       en: 'Role permissions and ISO audit trail',
     },
     summary: {
-      'zh-TW': '操作員／工程師／管理員分工，並匯出作業稽核 CSV。',
-      ja: 'オペレータ／エンジニア／管理者の分担と、作業監査 CSV の書き出し。',
-      en: 'Operator / Engineer / Admin duties, plus operational audit CSV export.',
+      'zh-TW': '操作員／工程師／檢視者／管理員分工，並匯出作業稽核 CSV。',
+      ja: 'オペレーター／エンジニア／閲覧者／管理者の分担と、作業監査 CSV の書き出し。',
+      en: 'Operator / Engineer / Viewer / Admin duties, plus operational audit CSV export.',
     },
     tags: {
       'zh-TW': ['RBAC', '權限', '稽核', 'ISO'],
@@ -680,18 +680,21 @@ export const docSections: DocSection[] = [
         items: {
           'zh-TW': [
             '操作員：執行檢查、查看當班結果與必要的批號輸入。不可變更品種模型、授權或系統備份。',
+            '檢視者：可查看檢查結果、紀錄與報告，不可變更品種、授權、帳號或工廠整合設定。',
             '工程師：建立與調整品種、嚴格度、驗收測試、相機與產線參數。可查看 SPC、標記 Verified Golden、執行一鍵回滾，以及 PLC / OPC-UA / MES 連線測試與模擬觸發，但不可寫入這些整合設定。',
             '管理員：帳號與角色、授權、全系統備份還原、稽核匯出、支援包、品種一鍵回滾、自訂缺陷標籤，以及 PLC / OPC-UA / MES 寫入設定。',
             'ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV，記錄誰在何時變更設定、品種、授權、工廠整合參數，或執行 recipe_rollback 等關鍵操作。',
           ],
           ja: [
-            'オペレータ：検査実行、当番結果の確認、必要なロット入力。品種モデル、ライセンス、システムバックアップは変更できません。',
+            'オペレーター：検査実行、当番結果の確認、必要なロット入力。品種モデル、ライセンス、システムバックアップは変更できません。',
+            '閲覧者：検査結果、履歴、帳票を確認できます。品種、ライセンス、アカウント、工場連携設定は変更できません。',
             'エンジニア：品種作成と調整、厳格度、受入試験、カメラとラインパラメータ。SPC の確認、Verified Golden の指定、ワンクリックロールバック、PLC / OPC-UA / MES の接続試験と模擬トリガは実行できますが、書き込み設定はできません。',
             '管理者：アカウントと役割、ライセンス、システム全体のバックアップ／復元、監査書き出し、サポートバンドル、品種のワンクリックロールバック、カスタム欠陥タグ、および PLC / OPC-UA / MES の書き込み設定。',
             'ISO 9001 / IATF 16949 運用では監査証跡 CSV を書き出し、誰がいつ設定・品種・ライセンス・工場連携パラメータを変更したか、recipe_rollback などの重要操作を実行したかを残せます。',
           ],
           en: [
             'Operator: run inspections, review the shift result, and enter required lot codes. Operators cannot change recipe models, licenses, or system backups.',
+            'Viewer: review inspection results, history, and reports. Viewers cannot change recipes, licenses, accounts, or factory-integration settings.',
             'Engineer: create and tune recipes, strictness, acceptance tests, camera, and line parameters. Engineers can review SPC, tag a Verified Golden, run one-click rollback, and run PLC / OPC-UA / MES connection tests and simulate triggers, but cannot write those integration settings.',
             'Admin: accounts and roles, licensing, full-system backup and restore, audit export, the support bundle, recipe one-click rollback, custom defect tags, and PLC / OPC-UA / MES write settings.',
             'ISO 9001 / IATF 16949 operations can export an audit-trail CSV showing who changed settings, recipes, licenses, or factory-integration parameters, and when key actions such as recipe_rollback ran.',
@@ -823,19 +826,19 @@ export const docSections: DocSection[] = [
         items: {
           'zh-TW': [
             '管理員可匯出全系統備份 kensaeye-system.zip，涵蓋品種、設定、帳號與必要作業資料。單一品種移機仍可使用 .kensaeye.zip。',
-            '還原前請核對備份檔 SHA-256。驗證失敗時不要覆寫正式系統。',
+            '還原前請核對備份檔 SHA-256。驗證失敗時不要覆寫正式系統。Engine v2.6.0 的全系統還原不必重新啟動，且可在背景服務執行期間安全完成。',
             '檢查紀錄與影像依現場保存政策定期清理。請先確認客戶或 ISO 要求的最短保存天數，再設定自動保留。',
             '備份檔含生產資料，請存放於受控的品管或工程目錄，並限制複製到個人隨身碟。',
           ],
           ja: [
             '管理者はシステム全体バックアップ kensaeye-system.zip を書き出せます。品種、設定、アカウント、必要な運用データを含みます。単一品種の移設は引き続き .kensaeye.zip を使います。',
-            '復元前にバックアップの SHA-256 を照合します。検証に失敗した場合は本番システムを上書きしないでください。',
+            '復元前にバックアップの SHA-256 を照合します。検証に失敗した場合は本番システムを上書きしないでください。Engine v2.6.0 のシステム全体復元は再起動不要で、バックグラウンドサービス稼働中でも安全に実行できます。',
             '検査履歴と画像は現場の保存方針に従って定期削除します。顧客や ISO が求める最短保存日数を確認してから自動保持を設定します。',
             'バックアップには生産データが含まれるため、管理された品質／技術フォルダに保管し、個人 USB への複製を制限します。',
           ],
           en: [
             'An admin can export a full-system backup as kensaeye-system.zip, covering recipes, settings, accounts, and required operational data. Single-recipe moves still use .kensaeye.zip.',
-            'Verify the backup SHA-256 before restore. Do not overwrite the production system if verification fails.',
+            'Verify the backup SHA-256 before restore. Do not overwrite the production system if verification fails. In Engine v2.6.0, full-system restore does not require a restart and is safe while background services are running.',
             'Purge inspection history and images on the site retention schedule. Confirm the minimum days required by the customer or ISO plan before enabling automatic retention.',
             'Backups contain production data. Store them in a controlled QA or engineering folder and limit copies onto personal USB drives.',
           ],
@@ -908,9 +911,9 @@ export const docSections: DocSection[] = [
         type: 'p',
         text: {
           'zh-TW':
-            'KensaEye Pro 可設定 OPC-UA 端點，讓 SCADA、MES 或電控閘道讀取檢查站即時狀態。公開節點維持產品層級，不含內部演算法細節。',
-          ja: 'KensaEye Pro は OPC-UA エンドポイントを設定でき、SCADA、MES、電装ゲートウェイが検査ステーションのリアルタイム状態を読めます。公開ノードは製品レベルに留め、内部アルゴリズムの詳細は含みません。',
-          en: 'KensaEye Pro can publish a configurable OPC-UA endpoint so SCADA, MES, or a controls gateway can read live station status. The public nodes stay at the product level and omit internal algorithm detail.',
+            'KensaEye Pro／試用提供標準 OPC-UA 伺服器（IEC 62541），端點為 opc.tcp://<host>:4840/kensaeye。支援 Security None 與 Basic256Sha256 SignAndEncrypt、匿名或使用者名稱登入，並自動產生自簽憑證。可與 UaExpert、SCADA 或 asyncua 搭配。公開節點維持產品層級，不含內部演算法細節。',
+          ja: 'KensaEye Pro／試用は標準 OPC-UA サーバー（IEC 62541）を提供し、エンドポイントは opc.tcp://<host>:4840/kensaeye です。Security None と Basic256Sha256 SignAndEncrypt、匿名またはユーザー名ログインに対応し、自己署名証明書を自動生成します。UaExpert、SCADA、asyncua と組み合わせできます。公開ノードは製品レベルに留め、内部アルゴリズムの詳細は含みません。',
+          en: 'KensaEye Pro / trial provides a standard OPC-UA server (IEC 62541) at opc.tcp://<host>:4840/kensaeye. It supports Security None and Basic256Sha256 SignAndEncrypt, anonymous or username login, and an auto-generated self-signed certificate, and works with UaExpert, SCADA, and asyncua. The public nodes stay at the product level and omit internal algorithm detail.',
         },
       },
       {
@@ -1156,21 +1159,21 @@ export const docSections: DocSection[] = [
         type: 'ol',
         items: {
           'zh-TW': [
-            '每次建立品種、修改門檻／ROI／嚴格度，或重新執行 AI 學習，系統都會自動留下不可竄改的版本快照。',
+            '每次建立或編輯品種（含名稱等基本欄位）、修改門檻／ROI／嚴格度，或重新執行 AI 學習，系統都會自動留下不可竄改的版本快照。',
             '開啟版本紀錄可比對欄位級差異，確認這次變更動到哪些門檻、範圍或嚴格度。',
             '驗收通過或客戶簽核後，可由工程師或管理員將該版本標記為 Verified Golden，作為後續回滾基準。',
             '若新版本造成誤報上升或漏檢，工程師或管理員可一鍵回滾到先前版本或 Verified Golden。操作員不可執行回滾。',
             '回滾會寫入 ISO 9001／IATF 16949 稽核軌跡，事件名稱為 recipe_rollback。回滾後請用原 NG 樣品與實物再跑一輪，確認判定恢復。',
           ],
           ja: [
-            '品種作成、しきい値／ROI／厳格度の変更、AI 再学習のたびに、システムは改ざんできないバージョンスナップショットを自動保存します。',
+            '品種の作成または編集（名称などの基本項目を含む）、しきい値／ROI／厳格度の変更、AI 再学習のたびに、システムは改ざんできないバージョンスナップショットを自動保存します。',
             'バージョン履歴を開くと項目単位の差分を比較でき、今回の変更がどのしきい値、範囲、厳格度に触れたかを確認できます。',
             '受入合格や顧客承認のあと、エンジニアまたは管理者がその版を Verified Golden に指定し、以後のロールバック基準にできます。',
             '新しい版で過検出が増えたり見逃しが出たりした場合、エンジニアまたは管理者は以前の版または Verified Golden へワンクリックで戻せます。オペレータはロールバックできません。',
             'ロールバックは ISO 9001／IATF 16949 の監査証跡へ recipe_rollback として残ります。戻したあとは元の NG 見本と実物でもう一度流し、判定が戻ったことを確認します。',
           ],
           en: [
-            'Every recipe creation, threshold / ROI / strictness edit, or AI retrain automatically stores an immutable version snapshot.',
+            'Every recipe creation or edit, including basic fields such as the name, plus a threshold / ROI / strictness change or AI retrain, automatically stores an immutable version snapshot.',
             'Open the version history to compare a field-level diff and see which thresholds, regions, or strictness values changed.',
             'After acceptance or customer sign-off, an Engineer or Admin can tag that version as Verified Golden for later rollback.',
             'If a new version raises false calls or misses, an Engineer or Admin can one-click rollback to a previous version or the Verified Golden. Operators cannot roll back.',
@@ -1386,6 +1389,58 @@ export const docSections: DocSection[] = [
             'History uses the same toggle and slider, so a later review does not have to guess location from a thumbnail alone.',
             'The heatmap is for localization and does not replace the OK / NG judgment. If hotspots sit on glare, fixture edges, or background, fix optics and ROI before changing strictness or re-learning.',
             'In multi-station inspection, review the heatmap on each station and note which angle showed the anomaly first before assigning a defect class.',
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'localization-preview',
+    title: {
+      'zh-TW': 'Preview：固定相機自動工件定位',
+      ja: 'Preview：固定カメラの自動ワーク位置合わせ',
+      en: 'Preview: fixed-camera automatic part localization',
+    },
+    summary: {
+      'zh-TW': '預設關閉的 Preview。找出固定相機畫面中的工件，並正規化位置、旋轉與縮放。',
+      ja: '初期値オフの Preview。固定カメラ画面内のワークを見つけ、位置・回転・スケールを正規化します。',
+      en: 'Preview feature, off by default. Finds the part in a fixed camera frame and normalizes position, rotation, and scale.',
+    },
+    tags: {
+      'zh-TW': ['Preview', '定位', '固定相機', '失焦'],
+      ja: ['Preview', '位置合わせ', '固定カメラ', 'ピンぼけ'],
+      en: ['Preview', 'localization', 'fixed camera', 'out of focus'],
+    },
+    blocks: [
+      {
+        type: 'p',
+        text: {
+          'zh-TW':
+            'Engine v2.6.0 新增 Preview 功能：固定相機自動工件定位，預設關閉。開啟後可在固定相機畫面中找出工件，並正規化位置、旋轉與縮放。預設縮放容許 ±5%，最高可調至 ±15%。',
+          ja: 'Engine v2.6.0 の Preview 機能として、固定カメラの自動ワーク位置合わせがあります。初期値はオフです。オンにすると固定カメラ画面内のワークを見つけ、位置・回転・スケールを正規化します。既定のスケール許容は ±5% で、最大 ±15% まで広げられます。',
+          en: 'Engine v2.6.0 adds a Preview feature: fixed-camera automatic part localization, off by default. When enabled, it finds the part anywhere in a fixed camera frame and normalizes position, rotation, and scale. Default scale tolerance is ±5%, and it can be raised up to ±15%.',
+        },
+      },
+      {
+        type: 'ul',
+        items: {
+          'zh-TW': [
+            '缺件或工件被裁切不完整時，系統採安全側處理，不會把未完成畫面當成 OK 放行。',
+            '畫面失焦時會提示失焦，而不是誤判為缺陷 NG。',
+            '工件尺寸改變時，系統會警告毫米／像素校正無效，請重新做 A4 校正後再量測。',
+            '此功能標示為 Preview。開啟定位後，旋轉的良品（15°／45°／90°）仍可能被判為 NG；圓形反光工件在小幅位移後可能被判定為尺寸改變，偶發良品也可能被標為失焦。這類情況請維持定位關閉，或將工件放在一致的角度。',
+          ],
+          ja: [
+            '欠品や欠けたワークでは安全側で扱い、未完了の画面を OK として流しません。',
+            'ピンぼけの画面は欠陥 NG ではなく、ピンぼけとして知らせます。',
+            'ワークサイズが変わると mm/pixel 校正が無効になると警告します。測定の前に A4 校正をやり直してください。',
+            'この機能は Preview です。位置合わせをオンにすると、回転した良品（15°／45°／90°）が NG になる場合があり、円形で光沢のあるワークはわずかなずれのあとサイズ変化と判定されることや、まれに良品がピンぼけと判定されることがあります。その場合は位置合わせをオフにするか、ワークを一定の角度で置いてください。',
+          ],
+          en: [
+            'Missing or cut-off parts fail safe and are not passed as OK.',
+            'Out-of-focus frames are reported as out of focus instead of a false defect NG.',
+            'When part size changes, the system warns that mm-per-pixel calibration is invalid; rerun A4 calibration before measuring.',
+            'This feature is labeled Preview. With localization ON, rotated OK parts (15°/45°/90°) may still be judged NG; round shiny parts may be rejected as size-changed after small shifts, and an occasional OK image may be flagged out of focus. In those cases keep localization off, or place parts at a consistent angle.',
           ],
         },
       },

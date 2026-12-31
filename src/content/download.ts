@@ -4,9 +4,9 @@ export const downloadCopy = {
   title: { 'zh-TW': '下載中心', ja: 'ダウンロードセンター', en: 'Download hub' },
   lead: {
     'zh-TW':
-      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。目前提供 Engine v2.5 的 Windows 10/11 x64 商用安裝程式與免安裝包（皆內建 30 天 Pro 試用）。此為未簽署的預覽／試產套件，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。兩組 Google Drive 連結皆為私人／僅限電子郵件授權。',
-    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。現在は Engine v2.5 の Windows 10/11 x64 商用インストーラとポータブル（いずれも 30 日 Pro 試用内蔵）を提供します。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。',
-    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The current packages are the Engine v2.5 Windows 10/11 x64 commercial installer and portable zip, each with a built-in 30-day Pro trial. These are unsigned preview / pilot packages, so Windows SmartScreen may prompt until Authenticode signing is applied. Both Google Drive links are private and email-authorized only.',
+      '軟體套件、業務簡報、A4 校正底紙、操作手冊與系統需求。目前提供 Engine v2.6.0（建置 5360382，2026-12-31）的 Windows 10/11 x64 商用安裝程式與免安裝包（皆內建 30 天 Pro 試用）。此為未簽署的預覽／試產套件，Windows SmartScreen 可能在 Authenticode 簽署完成前提示。兩組 Google Drive 連結皆為私人／僅限電子郵件授權。',
+    ja: 'ソフトウェア、営業資料、A4 校正シート、操作マニュアル、システム要件。現在は Engine v2.6.0（ビルド 5360382、2026-12-31）の Windows 10/11 x64 商用インストーラとポータブル（いずれも 30 日 Pro 試用内蔵）を提供します。未署名のプレビュー／パイロット版のため、Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。',
+    en: 'Software packages, sales decks, the A4 calibration sheet, operator manuals, and system requirements. The current packages are the Engine v2.6.0 (build 5360382, 2026-12-31) Windows 10/11 x64 commercial installer and portable zip, each with a built-in 30-day Pro trial. These are unsigned preview / pilot packages, so Windows SmartScreen may prompt until Authenticode signing is applied. Both Google Drive links are private and email-authorized only.',
   },
   channel: {
     'zh-TW': '發行通道',
@@ -26,9 +26,9 @@ export const downloadCopy = {
     },
     body: {
       'zh-TW':
-        'Engine v2.5 · Windows 10/11 x64 商用安裝程式，內建 30 天 Pro 試用。適合固定工位與試產導入。安裝後以系統捷徑啟動。',
-      ja: 'Engine v2.5 · Windows 10/11 x64 商用インストーラ。30 日 Pro 試用を内蔵。固定ステーションとパイロット導入向け。インストール後はショートカットから起動します。',
-      en: 'Engine v2.5 · Windows 10/11 x64 commercial installer with a built-in 30-day Pro trial. For fixed stations and pilot rollout. Launch from the system shortcut after setup.',
+        'Engine v2.6.0 · Windows 10/11 x64 商用安裝程式，內建 30 天 Pro 試用。支援目前使用者安裝（不需系統管理員）。靜默安裝可用 /VERYSILENT /CURRENTUSER；加上 /NOICONS 可略過捷徑。解除安裝預設保留資料。安裝後以系統捷徑啟動。',
+      ja: 'Engine v2.6.0 · Windows 10/11 x64 商用インストーラ。30 日 Pro 試用を内蔵。現在のユーザーへのインストールに対応（管理者権限は不要）。サイレント導入は /VERYSILENT /CURRENTUSER。/NOICONS でショートカットを省略できます。アンインストール時は既定でデータを残します。導入後はショートカットから起動します。',
+      en: 'Engine v2.6.0 · Windows 10/11 x64 commercial installer with a built-in 30-day Pro trial. Per-user install is supported and does not require administrator rights. Silent setup: /VERYSILENT /CURRENTUSER; add /NOICONS to skip shortcuts. Uninstall keeps data by default. Launch from the system shortcut after setup.',
     },
   },
   windowsPortable: {
@@ -39,9 +39,9 @@ export const downloadCopy = {
     },
     body: {
       'zh-TW':
-        'Engine v2.5 商用免安裝包（3b66598，profile kensaeye，內建 30 天試用，含 ResNet18 OpenVINO runtime 與 kensaeye_backbone.onnx）。解壓 KensaEye_v2.5/ 後直接執行 KensaEye.exe，無需安裝程式。適合展示、臨時工位與離線攜帶。',
-      ja: 'Engine v2.5 商用ポータブル（3b66598、profile kensaeye、30 日試用内蔵、ResNet18 OpenVINO ランタイムと kensaeye_backbone.onnx 同梱）。KensaEye_v2.5/ を展開し、インストーラなしで KensaEye.exe を直接起動します。デモ、臨時ステーション、オフライン持ち運びに使えます。',
-      en: 'Commercial Engine v2.5 portable package (3b66598, profile kensaeye, 30-day trial, ResNet18 OpenVINO runtime and kensaeye_backbone.onnx included). Extract KensaEye_v2.5/ and run KensaEye.exe directly without an installer. Useful for demos, temporary stations, and offline carry.',
+        'Engine v2.6.0 商用免安裝包（建置 5360382，內建 30 天試用，含 ResNet18 OpenVINO runtime、kensaeye_backbone.onnx，以及 Visual C++ 執行階段 DLL）。解壓後直接執行 KensaEye.exe，無需安裝程式。適合展示、臨時工位與離線攜帶。',
+      ja: 'Engine v2.6.0 商用ポータブル（ビルド 5360382、30 日試用内蔵、ResNet18 OpenVINO ランタイム、kensaeye_backbone.onnx、Visual C++ ランタイム DLL を同梱）。展開後、インストーラなしで KensaEye.exe を直接起動します。デモ、臨時ステーション、オフライン持ち運びに使えます。',
+      en: 'Commercial Engine v2.6.0 portable package (build 5360382, 30-day trial, ResNet18 OpenVINO runtime, kensaeye_backbone.onnx, and Visual C++ runtime DLLs included). Extract the zip and run KensaEye.exe directly without an installer. Useful for demos, temporary stations, and offline carry.',
     },
   },
   linuxDeb: {
@@ -135,9 +135,9 @@ export const downloadCopy = {
   },
   manualsBody: {
     'zh-TW':
-      '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、Engine v2.5 僅良品學習與嚴格度、授權、API 驗證、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 預警、品種回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。',
-    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、Engine v2.5 の良品のみ学習と厳格度、ライセンス、API 認証、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 早期警報、品種ロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を記載しています。',
-    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, Engine v2.5 OK-only learning and strictness, licensing, API authentication, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT.',
+      '提供繁體中文與日本語現場手冊，內容已涵蓋首次登入、Engine v2.6.0 僅良品學習與嚴格度、授權、API 驗證、PLC / Modbus TCP、標準 OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 預警、品種回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。本站目前未提供英文完整操作手冊。',
+    ja: '繁体中文と日本語の現場マニュアルです。初回ログイン、Engine v2.6.0 の良品のみ学習と厳格度、ライセンス、API 認証、PLC / Modbus TCP、標準 OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 早期警報、品種ロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を記載しています。英語の完全な操作マニュアルは現在このサイトでは提供していません。',
+    en: 'Traditional Chinese and Japanese shop-floor manuals covering first login, Engine v2.6.0 OK-only learning and strictness, licensing, API authentication, PLC / Modbus TCP, standard OPC-UA, MES store-and-forward, barcode / serial traceability, SPC early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT. A full English operator manual is not hosted on this site.',
   },
   reqTitle: {
     'zh-TW': '系統需求與安裝驗證',
@@ -147,36 +147,36 @@ export const downloadCopy = {
   reqItems: {
     'zh-TW': [
       'Windows 10/11 x64 或 Ubuntu Linux x64。',
-      'Intel Core 或現代 x64 CPU，支援 AVX2；建議 AVX-VNNI。Engine v2.5 可在僅 CPU 上檢查，無需 NVIDIA GPU。',
+      'Intel Core 或現代 x64 CPU，支援 AVX2；建議 AVX-VNNI。Engine v2.6.0 可在僅 CPU 上檢查，無需 NVIDIA GPU。',
       '建議 16 GB RAM、USB 3.0 相機埠。',
       '安裝後啟動程式，依首次上手精靈讀取 data/initial_admin_password.txt 並以 admin 登入。',
       '變更密碼，輸入授權金鑰或啟用 30 天 Pro 試用，開啟攝影機確認光學健康條。',
       '執行系統自我檢測，並用一張良品完成單次檢查。',
-      '下載 Windows 安裝程式或免安裝包後，請以本頁公布的 SHA-256 核對檔案完整性後再安裝或解壓執行。',
+      '下載 Windows 安裝程式或免安裝包後，請以本頁公布的 SHA-256 核對檔案完整性後再安裝或解壓執行。安裝程式可採目前使用者安裝；靜默安裝使用 /VERYSILENT /CURRENTUSER，略過捷徑再加 /NOICONS。',
       '若導入 KensaEye Pro 工廠整合，請由管理員設定 PLC / Modbus TCP、OPC-UA 與 MES，並用工程師帳號完成連線測試與模擬觸發。',
       '上線後請確認 SPC 畫面可依品種查看 Cp／Cpk／Ppk，品種變更會留下版本快照，並設定三班時段後產出交接報告。',
       '若啟用多工位，請確認工位數量符合授權上限，任一站 NG 或 Fail-Safe 會合成工件判定。並確認缺陷分類、Pareto 圖、熱力圖開關與透明度，以及 Pilot SOP／FAT-SAT 清單可用。',
     ],
     ja: [
       'Windows 10/11 x64 または Ubuntu Linux x64。',
-      'Intel Core または現行 x64 CPU、AVX2 対応。AVX-VNNI 推奨。Engine v2.5 は CPU のみで検査でき、NVIDIA GPU は不要です。',
+      'Intel Core または現行 x64 CPU、AVX2 対応。AVX-VNNI 推奨。Engine v2.6.0 は CPU のみで検査でき、NVIDIA GPU は不要です。',
       '16 GB RAM、USB 3.0 カメラポート推奨。',
       '起動後、初回オンボーディングに従い data/initial_admin_password.txt を読み、admin でログインします。',
       'パスワードを変更し、ライセンスキー入力または 30 日 Pro 試用を開始、カメラを起動して光学ヘルスバーを確認します。',
       'システムセルフテストを実行し、良品 1 枚で単発検査を完了します。',
-      'Windows インストーラまたはポータブルを入手したら、このページの SHA-256 で完全性を確認してから導入します。',
+      'Windows インストーラまたはポータブルを入手したら、このページの SHA-256 で完全性を確認してから導入します。インストーラは現在のユーザーへ導入できます。サイレント導入は /VERYSILENT /CURRENTUSER、ショートカット省略は /NOICONS を付けます。',
       'KensaEye Pro の工場連携を入れる場合は、管理者が PLC / Modbus TCP、OPC-UA、MES を設定し、エンジニアアカウントで接続試験と模擬トリガを完了します。',
       '本番後は、SPC 画面で品種ごとの Cp／Cpk／Ppk を確認できること、品種変更でバージョンスナップショットが残ること、3 交代の時間帯を設定して引き継ぎ帳票を出せることを確認します。',
       '複数ステーションを使う場合は、ステーション数がライセンス上限内であること、いずれかの NG または Fail-Safe がワーク判定へ合成されることを確認します。欠陥分類、Pareto 図、ヒートマップ切替と透明度、Pilot SOP／FAT-SAT チェックリストも使えることを確認します。',
     ],
     en: [
       'Windows 10/11 x64 or Ubuntu Linux x64.',
-      'Intel Core or modern x64 CPU with AVX2; AVX-VNNI recommended. Engine v2.5 inspects on CPU only; an NVIDIA GPU is not required.',
+      'Intel Core or modern x64 CPU with AVX2; AVX-VNNI recommended. Engine v2.6.0 inspects on CPU only; an NVIDIA GPU is not required.',
       '16 GB RAM and a USB 3.0 camera port recommended.',
       'After launch, follow the first-run wizard, read data/initial_admin_password.txt, and sign in as admin.',
       'Change the password, enter the license key or start the 30-day Pro trial, start the camera, and confirm the optical health bar.',
       'Run the system self-test and complete one single inspection on an OK part.',
-      'After downloading the Windows installer or portable package, verify the file against the SHA-256 listed on this page before installing or extracting it.',
+      'After downloading the Windows installer or portable package, verify the file against the SHA-256 listed on this page before installing or extracting it. The installer supports a per-user install; silent setup uses /VERYSILENT /CURRENTUSER, and /NOICONS skips shortcuts.',
       'If you deploy KensaEye Pro factory integration, have an Admin configure PLC / Modbus TCP, OPC-UA, and MES, then complete the connection test and simulate trigger with an Engineer account.',
       'After go-live, confirm the SPC view can show Cp / Cpk / Ppk per recipe, recipe edits leave a version snapshot, and 3-shift windows are set so a handover report can be produced.',
       'If multi-station inspection is enabled, confirm station count stays within the license limit and that any station NG or Fail-Safe becomes the combined workpiece verdict. Also confirm defect classification, the Pareto chart, heatmap toggle and opacity, and the Pilot SOP / FAT-SAT checklist are usable.',
@@ -188,6 +188,48 @@ export const downloadCopy = {
     en: 'Release notes / changelog',
   },
   notes: [
+    {
+      version: 'Engine v2.6.0',
+      date: '2026-12-31',
+      items: {
+        'zh-TW': [
+          'KensaEye Engine v2.6.0（建置 5360382，2026-12-31）。Windows 安裝程式 KensaEye_Setup_v2.6.0.exe（119.7 MB，119,670,078 bytes），SHA-256 37B75E181113BC664587D2CC143D75D139835E207020C7AF5F93B047F5315403。Windows 免安裝包 KensaEye_Portable_v2.6.0-win64.zip（164.6 MB，164,645,531 bytes），SHA-256 38020BAF0BA50678EE25160E70EE2DF9BC01952B1D78E6CB17355D17ABCD7F3B。兩組 Google Drive 連結皆為私人／僅限電子郵件授權。Linux .deb 尚未上架。',
+          '標準 OPC-UA 伺服器（IEC 62541）：端點 opc.tcp://<host>:4840/kensaeye，支援 Security None 與 Basic256Sha256 SignAndEncrypt、匿名或使用者名稱登入，並自動產生自簽憑證。可與 UaExpert、SCADA 或 asyncua 搭配。此功能屬 Pro／試用。',
+          '管理員可管理使用者帳號，角色為操作員／工程師／檢視者／管理員，變更會寫入稽核，並保護最後一位管理員不被移除。',
+          '學習品質防護：至少需要 3 張良品；少於 10 張或出現離群樣本時會提出警告。',
+          '編輯品種會建立版本快照。全系統還原不再需要重新啟動，且可在背景服務執行期間安全完成。',
+          '支援診斷包會遮蔽權杖與密碼；金鑰檔以 Windows DPAPI 保護；HTTPS 下工作階段 Cookie 帶 Secure；API 時間戳使用 UTC。',
+          '灰階 Code39 條碼可切換品種；診斷資訊會顯示實際啟用的引擎。',
+          '封裝：Windows 檔案內容顯示版本 2.6.0、內附 Visual C++ 執行階段、可選 AES-256 加密壓縮，以及目前使用者安裝程式。套件仍未做 Authenticode 簽署。',
+          '新增 Preview（預設關閉）：固定相機自動工件定位。可在固定相機畫面中找出工件，並正規化位置／旋轉／縮放（預設縮放容許 ±5%，最高 ±15%）。缺件或裁切不完整時採安全側處理；失焦時提示失焦，而不是誤判為缺陷 NG。尺寸改變時會警告毫米／像素校正無效。此功能標示為 Preview。',
+          '公開 MVTec AD 參考集在嚴格度 50 的準確率與 v2.5 相同：bottle 96.0%、transistor 89.58%、metal_nut 88.0%。中位延遲相同或更快（約 70–93 ms）。實際量產準確率取決於打光、光學與每產品嚴格度校正，請用內建 kensaeye-bench 驗收工具選定門檻。',
+        ],
+        ja: [
+          'KensaEye Engine v2.6.0（ビルド 5360382、2026-12-31）。Windows インストーラ KensaEye_Setup_v2.6.0.exe（119.7 MB、119,670,078 bytes）、SHA-256 37B75E181113BC664587D2CC143D75D139835E207020C7AF5F93B047F5315403。Windows ポータブル KensaEye_Portable_v2.6.0-win64.zip（164.6 MB、164,645,531 bytes）、SHA-256 38020BAF0BA50678EE25160E70EE2DF9BC01952B1D78E6CB17355D17ABCD7F3B。両方の Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。Linux .deb は未公開です。',
+          '標準 OPC-UA サーバー（IEC 62541）：エンドポイントは opc.tcp://<host>:4840/kensaeye。Security None と Basic256Sha256 SignAndEncrypt、匿名またはユーザー名ログインに対応し、自己署名証明書を自動生成します。UaExpert、SCADA、asyncua と組み合わせできます。Pro／試用向けです。',
+          '管理者はユーザーを管理できます。役割はオペレーター／エンジニア／閲覧者／管理者で、変更は監査に残り、最後の管理者は保護されます。',
+          '学習品質ガード：良品は最低 3 枚必要です。10 枚未満、または外れ値サンプルがある場合は警告します。',
+          '品種の編集でバージョンスナップショットを作成します。システム全体の復元は再起動不要で、バックグラウンドサービス稼働中でも安全に実行できます。',
+          'サポート診断バンドルはトークンとパスワードをマスクします。鍵ファイルは Windows DPAPI で保護し、HTTPS ではセッション Cookie に Secure を付け、API のタイムスタンプは UTC です。',
+          'グレースケール Code39 バーコードで品種切替ができます。診断画面は実際のエンジンを表示します。',
+          'パッケージ：Windows のファイルプロパティにバージョン 2.6.0、Visual C++ ランタイム同梱、任意の AES-256 暗号化 zip、現在のユーザー向けインストーラ。Authenticode 署名はまだありません。',
+          '新規 Preview（初期値オフ）：固定カメラの自動ワーク位置合わせ。固定カメラの画面内でワークを見つけ、位置／回転／スケールを正規化します（既定のスケール許容は ±5%、最大 ±15%）。欠品や欠けたワークは安全側で扱い、ピンぼけは欠陥 NG ではなくピンぼけとして知らせます。サイズが変わると mm/pixel 校正が無効になることを警告します。この機能は Preview です。',
+          '公開 MVTec AD 参照セットの厳格度 50 における精度は v2.5 と同じです：bottle 96.0%、transistor 89.58%、metal_nut 88.0%。中央値レイテンシは同等またはより高速（約 70–93 ms）です。実際の量産精度は照明、光学、品種ごとの厳格度校正に依存します。内蔵の kensaeye-bench 受入ツールでしきい値を選んでください。',
+        ],
+        en: [
+          'KensaEye Engine v2.6.0 (build 5360382, 2026-12-31). Windows installer KensaEye_Setup_v2.6.0.exe (119.7 MB, 119,670,078 bytes), SHA-256 37B75E181113BC664587D2CC143D75D139835E207020C7AF5F93B047F5315403. Windows portable package KensaEye_Portable_v2.6.0-win64.zip (164.6 MB, 164,645,531 bytes), SHA-256 38020BAF0BA50678EE25160E70EE2DF9BC01952B1D78E6CB17355D17ABCD7F3B. Both Google Drive links are private and email-authorized only. The Linux .deb is not yet published.',
+          'Standard OPC-UA server (IEC 62541): endpoint opc.tcp://<host>:4840/kensaeye, Security None and Basic256Sha256 SignAndEncrypt, anonymous or username login, and an auto-generated self-signed certificate. Works with UaExpert, SCADA, and asyncua. Pro / trial.',
+          'Admins can manage user accounts with Operator / Engineer / Viewer / Admin roles. Changes are audited, and the last admin is protected.',
+          'Training quality guard: at least 3 OK samples are required; training warns when there are fewer than 10 samples or when outlier samples are present.',
+          'Recipe edits create version snapshots. Full-system restore no longer needs a restart and is safe while background services are running.',
+          'The support bundle masks tokens and passwords; the key file is protected with Windows DPAPI; session cookies use Secure under HTTPS; API timestamps are in UTC.',
+          'Grayscale Code39 barcodes can switch recipes; diagnostics shows the real engine.',
+          'Packaging: Windows file properties show version 2.6.0, the Visual C++ runtime is bundled, AES-256 encrypted zip is optional, and the installer supports per-user setup. Packages are still not Authenticode-signed.',
+          'NEW (Preview, off by default): fixed-camera automatic part localization. It finds the part anywhere in a fixed camera frame and normalizes position, rotation, and scale (default scale tolerance ±5%, up to ±15%). Missing or cut-off parts fail safe; out-of-focus frames are reported as out of focus instead of a false defect NG; a warning notes that mm-per-pixel calibration is invalid when size changes. This feature is labeled Preview.',
+          'Accuracy on the MVTec AD reference sets at strictness 50 is unchanged versus v2.5: bottle 96.0%, transistor 89.58%, metal_nut 88.0%. Median latency is equal or faster (about 70–93 ms). Actual production accuracy depends on lighting, optics, and per-product strictness calibration. Use the built-in kensaeye-bench acceptance tool to pick the threshold.',
+        ],
+      },
+    },
     {
       version: 'Website',
       date: '2026-12-28',
@@ -324,10 +366,31 @@ export const downloadCopy = {
     ja: '未署名のプレビュー／パイロット版：Authenticode 署名が付くまでは Windows SmartScreen が表示されることがあります。',
     en: 'Unsigned preview / pilot package: Windows SmartScreen may prompt before Authenticode signing is applied.',
   },
+  previousTitle: {
+    'zh-TW': '先前版本（Engine v2.5）',
+    ja: '以前のバージョン（Engine v2.5）',
+    en: 'Previous version (Engine v2.5)',
+  },
+  previousLead: {
+    'zh-TW':
+      '若現場仍需 Engine v2.5，可使用下列私人 Google Drive 連結。未獲授權的訪客會看到「無法存取」，並需申請存取權。',
+    ja: '現場で Engine v2.5 が必要な場合は、次の非公開 Google Drive リンクを使えます。未承認の訪問者には「アクセス権がありません」と表示され、アクセス申請が必要です。',
+    en: 'If a station still needs Engine v2.5, use the private Google Drive links below. Unauthorized visitors will see “No access” and must request access.',
+  },
+  previousInstaller: {
+    'zh-TW': 'Windows x64 安裝程式（v2.5）',
+    ja: 'Windows x64 インストーラ（v2.5）',
+    en: 'Windows x64 installer (v2.5)',
+  },
+  previousPortable: {
+    'zh-TW': 'Windows x64 免安裝包（v2.5）',
+    ja: 'Windows x64 ポータブル（v2.5）',
+    en: 'Windows x64 portable package (v2.5)',
+  },
   accessNote: {
     'zh-TW':
-      '此 Google Drive 連結為私人／僅限電子郵件授權。未獲授權的訪客會看到 Google Drive 的「無法存取／要求存取權」畫面，直到其電子郵件經山宏有限公司／AI-TigerSTOR 核准。',
-    ja: 'この Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。未承認の訪問者には、山宏有限公司／AI-TigerSTOR がメールを承認するまで、Google Drive の「アクセス権がありません／アクセスをリクエスト」画面が表示されます。',
-    en: 'This Google Drive link is private and email-authorized only. Unauthorized visitors will see Google Drive’s “No access / Request access” screen until their email is approved by 山宏有限公司 / AI-TigerSTOR.',
+      '此 Google Drive 連結為私人／僅限電子郵件授權。未獲授權的訪客會看到 Google Drive 的「無法存取／要求存取權」畫面，必須申請存取權。',
+    ja: 'この Google Drive リンクは非公開で、メール承認済みの利用者のみ取得できます。未承認の訪問者には Google Drive の「アクセス権がありません／アクセスをリクエスト」画面が表示され、アクセス申請が必要です。',
+    en: 'This Google Drive link is private and email-authorized only. Unauthorized visitors will see Google Drive’s “No access / Request access” screen and must request access.',
   },
 }

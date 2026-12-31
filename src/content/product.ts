@@ -13,9 +13,9 @@ export const productCopy = {
   } satisfies Localized,
   subtitle: {
     'zh-TW':
-      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。KensaEye Engine v2.5 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查，並以 Powered by BSeq™ 加快前處理、提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態。公開 MVTec AD 實機基準（每類 30 張良品、Intel Core Ultra 9 185H、僅 CPU）顯示，現場學習約 7.9–10.7 秒，P50 為 92.5–100.0 ms。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯、SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20 分析、異常熱力圖疊加，並提供商用 Pilot SOP 與 FAT／SAT 交付。',
-    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。KensaEye Engine v2.5 は OpenVINO ResNet18 単一バックボーンで CPU 検査し、Powered by BSeq™ で前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻します。公開 MVTec AD 実機ベンチマーク（カテゴリあたり良品 30 枚、Intel Core Ultra 9 185H、CPU のみ）では、現場学習は約 7.9–10.7 秒、P50 は 92.5–100.0 ms です。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票に加え、複数ステーション／複数カメラの同期検査、NG 欠陥分類と Pareto 80/20 分析、異常ヒートマップ重ね表示、商用 Pilot SOP と FAT／SAT 納入まで備えています。',
-    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. KensaEye Engine v2.5 inspects on CPU with an OpenVINO ResNet18 single backbone, and Powered by BSeq™ speeds CPU pre-processing while keeping fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose. Public MVTec AD real-hardware benchmarks (30 OK training samples per category, Intel Core Ultra 9 185H, CPU-only) show on-site training in about 7.9–10.7 seconds and P50 of 92.5–100.0 ms. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC process-drift early warning, recipe versioning with one-click rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20 analytics, anomaly heatmap overlay, and commercial Pilot SOP / FAT-SAT delivery.',
+      'KensaEye 讓現場品管不必寫程式、不必準備獨立顯卡。KensaEye Engine v2.6.0 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查，並以 Powered by BSeq™ 加快前處理、提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態。公開 MVTec AD 實機基準（每類 30 張良品、Intel Core Ultra 9 185H、僅 CPU）顯示，現場學習約 7.9–10.7 秒，中位延遲約 70–93 ms。現已內建工廠驗收、24/7 產線可靠度、ISO 追溯、離線災備、PLC / Modbus TCP、OPC-UA、MES 暫存轉送與條碼序號追溯、SPC 製程漂移預警、品種版本與一鍵回滾、三班交接報告，以及多工位／多相機同步檢查、NG 缺陷分類與 Pareto 80/20 分析、異常熱力圖疊加，並提供商用 Pilot SOP 與 FAT／SAT 交付。',
+    ja: 'KensaEye は、プログラミングも専用 GPU も不要です。KensaEye Engine v2.6.0 は OpenVINO ResNet18 単一バックボーンで CPU 検査し、Powered by BSeq™ で前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻します。公開 MVTec AD 実機ベンチマーク（カテゴリあたり良品 30 枚、Intel Core Ultra 9 185H、CPU のみ）では、現場学習は約 7.9–10.7 秒、中央値レイテンシは約 70–93 ms です。工場受入、24/7 ライン信頼性、ISO トレーサビリティ、オフライン災害復旧、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC 工程ドリフト早期警報、品種バージョンとワンクリックロールバック、3 交代引き継ぎ帳票に加え、複数ステーション／複数カメラの同期検査、NG 欠陥分類と Pareto 80/20 分析、異常ヒートマップ重ね表示、商用 Pilot SOP と FAT／SAT 納入まで備えています。',
+    en: 'KensaEye lets shop-floor QC start without code or a discrete GPU. KensaEye Engine v2.6.0 inspects on CPU with an OpenVINO ResNet18 single backbone, and Powered by BSeq™ speeds CPU pre-processing while keeping fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose. Public MVTec AD real-hardware benchmarks (30 OK training samples per category, Intel Core Ultra 9 185H, CPU-only) show on-site training in about 7.9–10.7 seconds and median latency of about 70–93 ms. Commercial line features now include factory acceptance, 24/7 reliability, ISO traceability, air-gapped recovery, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial traceability, SPC process-drift early warning, recipe versioning with one-click rollback, 3-shift handover reports, plus multi-station / multi-camera synchronized inspection, NG defect classification with Pareto 80/20 analytics, anomaly heatmap overlay, and commercial Pilot SOP / FAT-SAT delivery.',
   } satisfies Localized,
   ctaDocs: { 'zh-TW': '閱讀快速上手', ja: 'クイックスタート', en: 'Read the quickstart' },
   ctaDl: { 'zh-TW': '前往下載', ja: 'ダウンロードへ', en: 'Go to downloads' },
@@ -124,9 +124,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '角色權限分為操作員／工程師／管理員。ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV。每日／批號良率、NG 缺陷分類與 Pareto 80/20 分析，以及含 NG 縮圖、前段缺陷與擔當／確認／承認蓋章欄的 A4 批號檢驗成績書，支援現場簽核。',
-        ja: '役割はオペレータ／エンジニア／管理者。ISO 9001 / IATF 16949 運用向けに監査証跡 CSV を書き出せます。日次／ロット歩留まり、NG 欠陥分類と Pareto 80/20 分析、NG サムネイル、上位欠陥、担当／確認／承認の押印欄付き A4 ロット検査成績書で現場承認を残せます。',
-        en: 'Roles are Operator / Engineer / Admin. ISO 9001 / IATF 16949 operations can export an audit-trail CSV. Daily and lot yield analytics, NG defect classification with Pareto 80/20, and an A4 lot certificate with NG thumbnails, leading defects, and 擔當／確認／承認 sign-off stamps support shop-floor approval.',
+          '角色權限分為操作員／工程師／檢視者／管理員。ISO 9001 / IATF 16949 作業可匯出稽核軌跡 CSV。每日／批號良率、NG 缺陷分類與 Pareto 80/20 分析，以及含 NG 縮圖、前段缺陷與擔當／確認／承認蓋章欄的 A4 批號檢驗成績書，支援現場簽核。',
+        ja: '役割はオペレーター／エンジニア／閲覧者／管理者。ISO 9001 / IATF 16949 運用向けに監査証跡 CSV を書き出せます。日次／ロット歩留まり、NG 欠陥分類と Pareto 80/20 分析、NG サムネイル、上位欠陥、担当／確認／承認の押印欄付き A4 ロット検査成績書で現場承認を残せます。',
+        en: 'Roles are Operator / Engineer / Viewer / Admin. ISO 9001 / IATF 16949 operations can export an audit-trail CSV. Daily and lot yield analytics, NG defect classification with Pareto 80/20, and an A4 lot certificate with NG thumbnails, leading defects, and 擔當／確認／承認 sign-off stamps support shop-floor approval.',
       },
     },
     {
@@ -137,9 +137,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '全系統備份還原使用 kensaeye-system.zip，並以 SHA-256 驗證。一鍵匯出已去識別的 kensaeye-support.zip 支援包。離線更新先做 SHA-256 預檢。首次啟動提供約 5 分鐘上手精靈。',
-        ja: 'システム全体のバックアップ／復元は kensaeye-system.zip を使い、SHA-256 で検証します。ワンクリックで秘匿化した kensaeye-support.zip を書き出せます。オフライン更新は SHA-256 事前確認を行い、初回起動は約 5 分のオンボーディングウィザードです。',
-        en: 'Full-system backup and restore uses kensaeye-system.zip with SHA-256 verification. One click exports a sanitized kensaeye-support.zip diagnostics bundle. Offline updates run a SHA-256 pre-flight check, and first run opens a 5-minute onboarding wizard.',
+          '全系統備份還原使用 kensaeye-system.zip，並以 SHA-256 驗證。Engine v2.6.0 還原後不必重新啟動，且可在背景服務執行期間安全完成。一鍵匯出的 kensaeye-support.zip 會遮蔽權杖與密碼。離線更新先做 SHA-256 預檢。首次啟動提供約 5 分鐘上手精靈。',
+        ja: 'システム全体のバックアップ／復元は kensaeye-system.zip を使い、SHA-256 で検証します。Engine v2.6.0 の復元は再起動不要で、バックグラウンドサービス稼働中でも安全です。ワンクリックの kensaeye-support.zip はトークンとパスワードをマスクします。オフライン更新は SHA-256 事前確認を行い、初回起動は約 5 分のオンボーディングウィザードです。',
+        en: 'Full-system backup and restore uses kensaeye-system.zip with SHA-256 verification. In Engine v2.6.0, restore does not require a restart and is safe while background services are running. One click exports kensaeye-support.zip, which masks tokens and passwords. Offline updates run a SHA-256 pre-flight check, and first run opens a 5-minute onboarding wizard.',
       },
     },
     {
@@ -163,9 +163,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          'KensaEye Pro 可設定 OPC-UA 端點，對外提供即時工業節點：系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率、停線／連續 NG，以及 SPC 狀態 spcStatus。內建即時節點檢視器，方便電控與 MES 對點。',
-        ja: 'KensaEye Pro は OPC-UA エンドポイントを設定でき、リアルタイム産業ノードを公開します。システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG、および SPC 状態 spcStatus。内蔵のライブノードビューアで電装と MES の照合ができます。',
-        en: 'KensaEye Pro exposes a configurable OPC-UA endpoint with real-time industrial nodes covering System Ready/Busy/Heartbeat/Camera, Active Recipe/Lot/Serial, Last Result/Score, Counts/Yield, Stop-Line/Consecutive NG, and SPC status spcStatus, plus a built-in live node viewer for controls and MES checkout.',
+          'KensaEye Pro／試用提供標準 OPC-UA 伺服器（IEC 62541），端點為 opc.tcp://<host>:4840/kensaeye。支援 Security None 與 Basic256Sha256 SignAndEncrypt、匿名或使用者名稱登入，並自動產生自簽憑證。可與 UaExpert、SCADA 或 asyncua 搭配。即時節點涵蓋 Ready／Busy／Heartbeat／相機、品種／批號／序號、結果／分數、計數／良率、停線／連續 NG 與 spcStatus。',
+        ja: 'KensaEye Pro／試用は標準 OPC-UA サーバー（IEC 62541）を提供し、エンドポイントは opc.tcp://<host>:4840/kensaeye です。Security None と Basic256Sha256 SignAndEncrypt、匿名またはユーザー名ログインに対応し、自己署名証明書を自動生成します。UaExpert、SCADA、asyncua と組み合わせできます。ノードは Ready／Busy／Heartbeat／カメラ、品種／ロット／シリアル、結果／スコア、カウント／歩留まり、停止／連続 NG、spcStatus をカバーします。',
+        en: 'KensaEye Pro / trial provides a standard OPC-UA server (IEC 62541) at opc.tcp://<host>:4840/kensaeye. It supports Security None and Basic256Sha256 SignAndEncrypt, anonymous or username login, and an auto-generated self-signed certificate, and works with UaExpert, SCADA, and asyncua. Live nodes cover Ready/Busy/Heartbeat/Camera, recipe/lot/serial, result/score, counts/yield, stop-line/consecutive NG, and spcStatus.',
       },
     },
     {
@@ -228,9 +228,9 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          '每次建立品種、調整門檻／ROI／嚴格度，或重新執行 AI 學習，都會自動留下不可竄改的版本快照與欄位級差異。可標記 Verified Golden，工程師與管理員可一鍵回滾，ISO 9001／IATF 16949 稽核會記錄 recipe_rollback。',
-        ja: '品種作成、しきい値／ROI／厳格度の変更、AI 再学習のたびに、改ざんできないバージョンスナップショットと項目単位の差分を自動保存します。Verified Golden を付けられ、エンジニアと管理者はワンクリックでロールバックでき、ISO 9001／IATF 16949 監査は recipe_rollback を記録します。',
-        en: 'Every recipe creation, threshold / ROI / strictness edit, or AI retrain automatically stores an immutable version snapshot with a field-level diff. Teams can tag a Verified Golden, Engineers and Admins can one-click rollback, and ISO 9001 / IATF 16949 audit logging records recipe_rollback.',
+          '每次建立或編輯品種（含名稱等基本欄位）、調整門檻／ROI／嚴格度，或重新執行 AI 學習，都會自動留下不可竄改的版本快照與欄位級差異。可標記 Verified Golden，工程師與管理員可一鍵回滾，ISO 9001／IATF 16949 稽核會記錄 recipe_rollback。',
+        ja: '品種の作成または編集（名称などの基本項目を含む）、しきい値／ROI／厳格度の変更、AI 再学習のたびに、改ざんできないバージョンスナップショットと項目単位の差分を自動保存します。Verified Golden を付けられ、エンジニアと管理者はワンクリックでロールバックでき、ISO 9001／IATF 16949 監査は recipe_rollback を記録します。',
+        en: 'Every recipe creation or edit, including basic fields such as the name, plus threshold / ROI / strictness changes or AI retrain, automatically stores an immutable version snapshot with a field-level diff. Teams can tag a Verified Golden, Engineers and Admins can one-click rollback, and ISO 9001 / IATF 16949 audit logging records recipe_rollback.',
       },
     },
     {
@@ -287,6 +287,19 @@ export const productCopy = {
     },
     {
       title: {
+        'zh-TW': 'Preview：固定相機自動工件定位',
+        ja: 'Preview：固定カメラの自動ワーク位置合わせ',
+        en: 'Preview: fixed-camera automatic part localization',
+      },
+      body: {
+        'zh-TW':
+          'Preview 功能，預設關閉。開啟後可在固定相機畫面中找出工件，並正規化位置、旋轉與縮放（預設縮放容許 ±5%，最高 ±15%）。缺件或裁切不完整時採安全側處理；失焦時提示失焦，而不是誤判為缺陷 NG。尺寸改變時會警告毫米／像素校正無效。旋轉良品、對稱或反光工件目前仍有已知限制，詳見支援頁已知問題。',
+        ja: 'Preview 機能で、初期値はオフです。オンにすると固定カメラの画面内でワークを見つけ、位置・回転・スケールを正規化します（既定のスケール許容は ±5%、最大 ±15%）。欠品や欠けたワークは安全側で扱い、ピンぼけは欠陥 NG ではなくピンぼけとして知らせます。サイズが変わると mm/pixel 校正が無効になることを警告します。回転した良品や対称・光沢ワークには既知の制限があり、詳細はサポートページの既知の問題を参照してください。',
+        en: 'Preview feature, off by default. When enabled, it finds the part anywhere in a fixed camera frame and normalizes position, rotation, and scale (default scale tolerance ±5%, up to ±15%). Missing or cut-off parts fail safe; out-of-focus frames are reported as out of focus instead of a false defect NG; a warning notes that mm-per-pixel calibration is invalid when size changes. Rotated OK parts and symmetric or shiny parts still have known limits; see the Support known issues.',
+      },
+    },
+    {
+      title: {
         'zh-TW': '商用現場交付：Pilot SOP 與 FAT／SAT',
         ja: '商用現場納入：Pilot SOP と FAT／SAT',
         en: 'Commercial field delivery: Pilot SOP and FAT / SAT',
@@ -301,11 +314,11 @@ export const productCopy = {
   ],
   stats: [
     {
-      value: { 'zh-TW': '92.5–100.0 ms', ja: '92.5–100.0 ms', en: '92.5–100.0 ms' },
+      value: { 'zh-TW': '約 70–93 ms', ja: '約 70–93 ms', en: '~70–93 ms' },
       label: {
-        'zh-TW': 'CPU P50（Powered by BSeq™）',
-        ja: 'CPU P50（Powered by BSeq™）',
-        en: 'CPU P50 (Powered by BSeq™)',
+        'zh-TW': 'CPU 中位延遲（Powered by BSeq™）',
+        ja: 'CPU 中央値レイテンシ（Powered by BSeq™）',
+        en: 'CPU median latency (Powered by BSeq™)',
       },
     },
     {
@@ -336,15 +349,15 @@ export const productCopy = {
   advantages: [
     {
       title: {
-        'zh-TW': 'Engine v2.5：OpenVINO ResNet18 CPU 檢查',
-        ja: 'Engine v2.5：OpenVINO ResNet18 CPU 検査',
-        en: 'Engine v2.5: OpenVINO ResNet18 CPU inspection',
+        'zh-TW': 'Engine v2.6.0：OpenVINO ResNet18 CPU 檢查',
+        ja: 'Engine v2.6.0：OpenVINO ResNet18 CPU 検査',
+        en: 'Engine v2.6.0: OpenVINO ResNet18 CPU inspection',
       },
       body: {
         'zh-TW':
-          'KensaEye Engine v2.5 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。公開 MVTec AD 實機基準顯示，Powered by BSeq™ 的 P50 為 92.5–100.0 ms，三組測試皆快於 Standard 前處理。無需 NVIDIA 獨立顯卡。',
-        ja: 'KensaEye Engine v2.5 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。公開 MVTec AD 実機ベンチマークでは、Powered by BSeq™ の P50 は 92.5–100.0 ms で、3 セットすべて Standard 前処理より高速です。NVIDIA 専用 GPU は不要です。',
-        en: 'KensaEye Engine v2.5 inspects on CPU with an OpenVINO ResNet18 single backbone. Public MVTec AD real-hardware benchmarks show Powered by BSeq™ P50 of 92.5–100.0 ms, faster than Standard pre-processing on all three test sets. No NVIDIA discrete GPU is required.',
+          'KensaEye Engine v2.6.0 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。公開 MVTec AD 實機基準顯示，嚴格度 50 的準確率與 v2.5 相同，Powered by BSeq™ 的中位延遲約 70–93 ms，相同或更快。無需 NVIDIA 獨立顯卡。',
+        ja: 'KensaEye Engine v2.6.0 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。公開 MVTec AD 実機ベンチマークでは、厳格度 50 の精度は v2.5 と同じで、Powered by BSeq™ の中央値レイテンシは約 70–93 ms、同等またはより高速です。NVIDIA 専用 GPU は不要です。',
+        en: 'KensaEye Engine v2.6.0 inspects on CPU with an OpenVINO ResNet18 single backbone. Public MVTec AD real-hardware benchmarks show accuracy at strictness 50 unchanged versus v2.5, and Powered by BSeq™ median latency of about 70–93 ms, equal or faster. No NVIDIA discrete GPU is required.',
       },
     },
     {
@@ -452,15 +465,15 @@ export const productCopy = {
     },
   ],
   engineTitle: {
-    'zh-TW': 'KensaEye Engine v2.5',
-    ja: 'KensaEye Engine v2.5',
-    en: 'KensaEye Engine v2.5',
+    'zh-TW': 'KensaEye Engine v2.6.0',
+    ja: 'KensaEye Engine v2.6.0',
+    en: 'KensaEye Engine v2.6.0',
   } satisfies Localized,
   engineLead: {
     'zh-TW':
-      'Engine v2.5 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。Powered by BSeq™ 加快 CPU 前處理並提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態，無需獨立顯示卡。',
-    ja: 'Engine v2.5 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。Powered by BSeq™ が CPU 前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻り、専用 GPU は不要です。',
-    en: 'Engine v2.5 inspects on CPU with an OpenVINO ResNet18 single backbone. Powered by BSeq™ speeds CPU pre-processing and keeps fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose, without a discrete GPU.',
+      'Engine v2.6.0 以 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。Powered by BSeq™ 加快 CPU 前處理並提升細微缺陷敏感度。自由旋轉工件會自動轉回標準姿態，無需獨立顯示卡。',
+    ja: 'Engine v2.6.0 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。Powered by BSeq™ が CPU 前処理を高速化し、微細欠陥の感度を高めます。自由回転したワークは自動で基準姿勢へ戻り、専用 GPU は不要です。',
+    en: 'Engine v2.6.0 inspects on CPU with an OpenVINO ResNet18 single backbone. Powered by BSeq™ speeds CPU pre-processing and keeps fine-defect sensitivity. Freely rotated parts are automatically aligned to a canonical pose, without a discrete GPU.',
   } satisfies Localized,
   enginePoints: [
     {
@@ -484,34 +497,34 @@ export const productCopy = {
       },
       body: {
         'zh-TW':
-          'Powered by BSeq™ 的公開實機 P50 為 92.5–100.0 ms，三組測試皆快於 Standard 前處理。推論走 Intel OpenVINO ResNet18，公開基準使用 Intel Core Ultra 9 185H、僅 CPU。',
-        ja: 'Powered by BSeq™ の公開実機 P50 は 92.5–100.0 ms で、3 セットすべて Standard 前処理より高速です。推論は Intel OpenVINO ResNet18 で、公開ベンチマークは Intel Core Ultra 9 185H の CPU のみです。',
-        en: 'Public real-hardware P50 with Powered by BSeq™ is 92.5–100.0 ms, faster than Standard pre-processing on all three test sets. Inference runs on Intel OpenVINO ResNet18; the public benchmarks used an Intel Core Ultra 9 185H, CPU-only.',
+          'Powered by BSeq™ 的公開實機中位延遲約 70–93 ms，準確率與 v2.5 相同，中位延遲相同或更快。推論走 Intel OpenVINO ResNet18，公開基準使用 Intel Core Ultra 9 185H、僅 CPU。',
+        ja: 'Powered by BSeq™ の公開実機の中央値レイテンシは約 70–93 ms で、精度は v2.5 と同じで、中央値レイテンシは同等またはより高速です。推論は Intel OpenVINO ResNet18 で、公開ベンチマークは Intel Core Ultra 9 185H の CPU のみです。',
+        en: 'Public real-hardware median latency with Powered by BSeq™ is about 70–93 ms, equal to or faster than Engine v2.5. Inference runs on Intel OpenVINO ResNet18; the public benchmarks used an Intel Core Ultra 9 185H, CPU-only.',
       },
     },
   ],
   benchTitle: {
-    'zh-TW': 'Engine v2.5 已驗證 CPU 基準',
-    ja: 'Engine v2.5 検証済み CPU ベンチマーク',
-    en: 'Engine v2.5 verified CPU benchmark',
+    'zh-TW': 'Engine v2.6.0 已驗證 CPU 基準',
+    ja: 'Engine v2.6.0 検証済み CPU ベンチマーク',
+    en: 'Engine v2.6.0 verified CPU benchmark',
   } satisfies Localized,
   benchLead: {
     'zh-TW':
-      '以下為公開 MVTec AD 工業資料集實機參考基準，不是客戶產線保證值。測試條件：Engine v2.5、Intel Core Ultra 9 185H、僅 CPU、OpenVINO ResNet18 單一骨幹、kensaeye-bench -compare-bseq、每類 30 張良品訓練。',
-    ja: '以下は公開 MVTec AD 産業データセットの実機参照ベンチマークであり、顧客ラインの保証値ではありません。条件：Engine v2.5、Intel Core Ultra 9 185H、CPU のみ、OpenVINO ResNet18 単一バックボーン、kensaeye-bench -compare-bseq、カテゴリあたり良品 30 枚で学習。',
-    en: 'These are public MVTec AD industrial dataset real-hardware reference benchmarks, not a guarantee for a customer line. Conditions: Engine v2.5, Intel Core Ultra 9 185H, CPU-only, OpenVINO ResNet18 single backbone, kensaeye-bench -compare-bseq, 30 OK training samples per category.',
+      '以下為公開 MVTec AD 工業資料集實機參考基準，不是客戶產線保證值。測試條件：Engine v2.6.0、Intel Core Ultra 9 185H、僅 CPU、OpenVINO ResNet18 單一骨幹、kensaeye-bench -compare-bseq、每類 30 張良品訓練。',
+    ja: '以下は公開 MVTec AD 産業データセットの実機参照ベンチマークであり、顧客ラインの保証値ではありません。条件：Engine v2.6.0、Intel Core Ultra 9 185H、CPU のみ、OpenVINO ResNet18 単一バックボーン、kensaeye-bench -compare-bseq、カテゴリあたり良品 30 枚で学習。',
+    en: 'These are public MVTec AD industrial dataset real-hardware reference benchmarks, not a guarantee for a customer line. Conditions: Engine v2.6.0, Intel Core Ultra 9 185H, CPU-only, OpenVINO ResNet18 single backbone, kensaeye-bench -compare-bseq, 30 OK training samples per category.',
   } satisfies Localized,
   benchProgress: {
     'zh-TW':
-      'Powered by BSeq™ 的 P50：bottle 92.5 ms（Standard 101.0 ms）、transistor 94.0 ms（Standard 101.5 ms）、metal_nut 100.0 ms（Standard 115.5 ms）。',
-    ja: 'Powered by BSeq™ の P50：bottle 92.5 ms（Standard 101.0 ms）、transistor 94.0 ms（Standard 101.5 ms）、metal_nut 100.0 ms（Standard 115.5 ms）。',
-    en: 'Powered by BSeq™ P50: bottle 92.5 ms (Standard 101.0 ms), transistor 94.0 ms (Standard 101.5 ms), metal_nut 100.0 ms (Standard 115.5 ms).',
+      '嚴格度 50 的準確率與 v2.5 相同：bottle 96.0%、transistor 89.58%、metal_nut 88.0%。Powered by BSeq™ 的中位延遲相同或更快，約 70–93 ms。',
+    ja: '厳格度 50 の精度は v2.5 と同じです：bottle 96.0%、transistor 89.58%、metal_nut 88.0%。Powered by BSeq™ の中央値レイテンシは同等またはより高速で、約 70–93 ms です。',
+    en: 'Accuracy at strictness 50 is unchanged versus v2.5: bottle 96.0%, transistor 89.58%, metal_nut 88.0%. Powered by BSeq™ median latency is equal or faster, about 70–93 ms.',
   } satisfies Localized,
   benchHeaders: {
     dataset: { 'zh-TW': '資料集', ja: 'データセット', en: 'Dataset' },
     resolution: { 'zh-TW': '解析度', ja: '解像度', en: 'Resolution' },
     accuracy: { 'zh-TW': '準確率／漏檢', ja: '精度／見逃し', en: 'Accuracy / miss rate' },
-    p50: { 'zh-TW': 'P50', ja: 'P50', en: 'P50' },
+    p50: { 'zh-TW': '中位延遲', ja: '中央値レイテンシ', en: 'Median latency' },
     train: { 'zh-TW': '學習時間', ja: '学習時間', en: 'Train time' },
   },
   benchRows: [
@@ -523,7 +536,7 @@ export const productCopy = {
         ja: '初期厳格度 50：96.0%（見逃し 0%、過検出 10%）',
         en: 'Default strictness 50: 96.0% (0% miss, 10% FRR)',
       },
-      p50: '92.5 ms',
+      p50: '~70–93 ms',
       train: { 'zh-TW': '7.9 秒', ja: '7.9 秒', en: '7.9 s' },
     },
     {
@@ -534,7 +547,7 @@ export const productCopy = {
         ja: '初期厳格度 50：89.58%（見逃し 10.71%、過検出 10%）',
         en: 'Default strictness 50: 89.58% (10.71% miss, 10% FRR)',
       },
-      p50: '94.0 ms',
+      p50: '~70–93 ms',
       train: { 'zh-TW': '7.9 秒', ja: '7.9 秒', en: '7.9 s' },
     },
     {
@@ -545,7 +558,7 @@ export const productCopy = {
         ja: '初期厳格度 50、自由回転：88.0%（見逃し 13.33%、過検出 10%）',
         en: 'Default strictness 50, freely rotated: 88.0% (13.33% miss, 10% FRR)',
       },
-      p50: '100.0 ms',
+      p50: '~70–93 ms',
       train: { 'zh-TW': '10.7 秒', ja: '10.7 秒', en: '10.7 s' },
     },
   ],

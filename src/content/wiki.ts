@@ -28,9 +28,9 @@ export const wikiIntro = {
   title: { 'zh-TW': '工業外觀檢查知識庫', ja: '産業外観検査ナレッジ', en: 'Industrial visual inspection wiki' },
   lead: {
     'zh-TW':
-      '給現場導入與日常維運使用的實務筆記，涵蓋光學、Engine v2.5 嚴格度校正、免獨立 GPU 的 OpenVINO 檢查、驗收、Fail-Safe、離線維運、ISO 追溯、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。可用關鍵字搜尋，並以分類標籤篩選。',
-    ja: '導入と日常運用のための実務メモです。光学、Engine v2.5 の厳格度校正、専用 GPU 不要の OpenVINO 検査、受入、Fail-Safe、オフライン保守、ISO トレーサビリティ、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を扱い、キーワード検索と分類タグで絞り込めます。',
-    en: 'Practical notes for rollout and daily operation, including optics, Engine v2.5 strictness calibration, GPU-free OpenVINO inspection, acceptance, Fail-Safe, air-gapped maintenance, ISO traceability, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial tracing, SPC drift early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT. Search by keyword and filter by category tags.',
+      '給現場導入與日常維運使用的實務筆記，涵蓋光學、Engine v2.6.0 嚴格度校正、免獨立 GPU 的 OpenVINO 檢查、驗收、Fail-Safe、離線維運、ISO 追溯、PLC / Modbus TCP、OPC-UA、MES 暫存轉送、條碼序號追溯、SPC 漂移預警、品種版本回滾、三班交接，以及多工位同步檢查、缺陷 Pareto、熱力圖疊加與 Pilot SOP／FAT-SAT。可用關鍵字搜尋，並以分類標籤篩選。',
+    ja: '導入と日常運用のための実務メモです。光学、Engine v2.6.0 の厳格度校正、専用 GPU 不要の OpenVINO 検査、受入、Fail-Safe、オフライン保守、ISO トレーサビリティ、PLC / Modbus TCP、OPC-UA、MES 蓄積転送、バーコード／シリアル追跡、SPC ドリフト早期警報、品種バージョンのロールバック、3 交代引き継ぎに加え、複数ステーション同期検査、欠陥 Pareto、ヒートマップ重ね表示、Pilot SOP／FAT-SAT を扱い、キーワード検索と分類タグで絞り込めます。',
+    en: 'Practical notes for rollout and daily operation, including optics, Engine v2.6.0 strictness calibration, GPU-free OpenVINO inspection, acceptance, Fail-Safe, air-gapped maintenance, ISO traceability, PLC / Modbus TCP, OPC-UA, MES store-and-forward, barcode / serial tracing, SPC drift early warning, recipe rollback, 3-shift handover, plus multi-station synchronized inspection, defect Pareto, heatmap overlay, and Pilot SOP / FAT-SAT. Search by keyword and filter by category tags.',
   },
 }
 
@@ -234,9 +234,9 @@ export const wikiArticles: WikiArticle[] = [
       en: 'Default 50 is a starting point; for 0% miss, the public sweep points are bottle 40, metal_nut 70, and transistor 80.',
     },
     tags: {
-      'zh-TW': ['嚴格度', 'kensaeye-bench', 'Engine v2.5', '驗收', 'MVTec AD'],
-      ja: ['厳格度', 'kensaeye-bench', 'Engine v2.5', '受入', 'MVTec AD'],
-      en: ['strictness', 'kensaeye-bench', 'Engine v2.5', 'acceptance', 'MVTec AD'],
+      'zh-TW': ['嚴格度', 'kensaeye-bench', 'Engine v2.6.0', '驗收', 'MVTec AD'],
+      ja: ['厳格度', 'kensaeye-bench', 'Engine v2.6.0', '受入', 'MVTec AD'],
+      en: ['strictness', 'kensaeye-bench', 'Engine v2.6.0', 'acceptance', 'MVTec AD'],
     },
     body: {
       'zh-TW': [
@@ -271,35 +271,35 @@ export const wikiArticles: WikiArticle[] = [
       en: 'Why KensaEye runs fast without a discrete GPU',
     },
     summary: {
-      'zh-TW': 'Engine v2.5 以 OpenVINO ResNet18 在 CPU 上檢查，並以 Powered by BSeq™ 加快前處理、提升細微缺陷敏感度。',
-      ja: 'Engine v2.5 は OpenVINO ResNet18 で CPU 検査し、Powered by BSeq™ が前処理を高速化して微細欠陥の感度を高めます。',
-      en: 'Engine v2.5 inspects on CPU with OpenVINO ResNet18, and Powered by BSeq™ speeds pre-processing while keeping fine-defect sensitivity.',
+      'zh-TW': 'Engine v2.6.0 以 OpenVINO ResNet18 在 CPU 上檢查，並以 Powered by BSeq™ 加快前處理、提升細微缺陷敏感度。',
+      ja: 'Engine v2.6.0 は OpenVINO ResNet18 で CPU 検査し、Powered by BSeq™ が前処理を高速化して微細欠陥の感度を高めます。',
+      en: 'Engine v2.6.0 inspects on CPU with OpenVINO ResNet18, and Powered by BSeq™ speeds pre-processing while keeping fine-defect sensitivity.',
     },
     tags: {
-      'zh-TW': ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.5', '免 GPU'],
-      ja: ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.5', 'GPU 不要'],
-      en: ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.5', 'no GPU'],
+      'zh-TW': ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.6.0', '免 GPU'],
+      ja: ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.6.0', 'GPU 不要'],
+      en: ['OpenVINO', 'CPU', 'BSeq™', 'Engine v2.6.0', 'no GPU'],
     },
     body: {
       'zh-TW': [
-        'KensaEye Engine v2.5 使用 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。推論可在現代 x64／Intel Core Ultra CPU 上完成，不必加裝 NVIDIA 獨立顯示卡。自由旋轉 0°–360° 的工件會先轉回標準姿態再檢查，且不做鏡像翻轉。',
+        'KensaEye Engine v2.6.0 使用 OpenVINO ResNet18 單一骨幹在 CPU 上檢查。推論可在現代 x64／Intel Core Ultra CPU 上完成，不必加裝 NVIDIA 獨立顯示卡。自由旋轉 0°–360° 的工件會先轉回標準姿態再檢查，且不做鏡像翻轉。',
         '安裝包內建 models\\kensaeye_backbone.onnx（約 11 MB）。系統會自動使用 CPU 或 Intel GPU 加速；若 OpenVINO 無法啟用，則改走純 Go 備援。',
         'Powered by BSeq™ 加快 CPU 前處理並提升細微缺陷敏感度。公開說明只描述這項商業價值，不含內部實作。',
-        '公開 MVTec AD 實機基準（Intel Core Ultra 9 185H、僅 CPU、OpenVINO ResNet18 單一骨幹、kensaeye-bench -compare-bseq、每類 30 張良品）顯示：僅良品學習約 7.9–10.7 秒；Powered by BSeq™ 的 P50 為 92.5–100.0 ms，三組測試皆快於 Standard 前處理。',
+        '公開 MVTec AD 實機基準（Intel Core Ultra 9 185H、僅 CPU、OpenVINO ResNet18 單一骨幹、kensaeye-bench -compare-bseq、每類 30 張良品）顯示：僅良品學習約 7.9–10.7 秒；Powered by BSeq™ 的中位延遲約 70–93 ms，準確率與 v2.5 相同，中位延遲相同或更快。',
         '若現場覺得變慢，先確認光學健康、相機解析度與是否誤開過多工位，再用 kensaeye-bench 查看該品種的 CPU P50／P95／P99。公開基準不能取代現場量測。',
       ],
       ja: [
-        'KensaEye Engine v2.5 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。推論は現行の x64／Intel Core Ultra CPU で完結し、NVIDIA 専用 GPU は不要です。0°–360° で自由回転したワークは、鏡像反転せずに基準姿勢へ戻してから検査します。',
+        'KensaEye Engine v2.6.0 は OpenVINO ResNet18 単一バックボーンで CPU 検査します。推論は現行の x64／Intel Core Ultra CPU で完結し、NVIDIA 専用 GPU は不要です。0°–360° で自由回転したワークは、鏡像反転せずに基準姿勢へ戻してから検査します。',
         'インストール一式に models\\kensaeye_backbone.onnx（約 11 MB）が含まれます。CPU または Intel GPU 加速を自動選択し、OpenVINO を使えない場合は純 Go のフォールバックへ切り替わります。',
         'Powered by BSeq™ は CPU 前処理を高速化し、微細欠陥の感度を高めます。公開説明はこの商業価値に留め、内部実装は含みません。',
-        '公開 MVTec AD 実機ベンチマーク（Intel Core Ultra 9 185H、CPU のみ、OpenVINO ResNet18 単一バックボーン、kensaeye-bench -compare-bseq、カテゴリあたり良品 30 枚）では、良品のみ学習は約 7.9–10.7 秒、Powered by BSeq™ の P50 は 92.5–100.0 ms で、3 セットすべて Standard 前処理より高速です。',
+        '公開 MVTec AD 実機ベンチマーク（Intel Core Ultra 9 185H、CPU のみ、OpenVINO ResNet18 単一バックボーン、kensaeye-bench -compare-bseq、カテゴリあたり良品 30 枚）では、良品のみ学習は約 7.9–10.7 秒、Powered by BSeq™ の中央値レイテンシは約 70–93 ms で、精度は v2.5 と同じで、中央値レイテンシは同等またはより高速です。',
         '現場で遅く感じる場合は、まず光学ヘルス、カメラ解像度、ステーションの開き過ぎを確認し、kensaeye-bench でその品種の CPU P50／P95／P99 を見ます。公開ベンチマークは現場測定の代わりにはなりません。',
       ],
       en: [
-        'KensaEye Engine v2.5 inspects on CPU with an OpenVINO ResNet18 single backbone. Inference completes on modern x64 / Intel Core Ultra CPUs, with no NVIDIA discrete GPU required. Freely rotated 0°–360° parts are derotated to a canonical pose before inspection, without mirror-flipping.',
+        'KensaEye Engine v2.6.0 inspects on CPU with an OpenVINO ResNet18 single backbone. Inference completes on modern x64 / Intel Core Ultra CPUs, with no NVIDIA discrete GPU required. Freely rotated 0°–360° parts are derotated to a canonical pose before inspection, without mirror-flipping.',
         'The package bundles models\\kensaeye_backbone.onnx (about 11 MB). The runtime automatically uses CPU or Intel GPU acceleration, and falls back to the pure-Go path if OpenVINO cannot start.',
         'Powered by BSeq™ speeds CPU pre-processing and keeps fine-defect sensitivity. Public notes describe this commercial value only and omit internal implementation.',
-        'Public MVTec AD real-hardware benchmarks (Intel Core Ultra 9 185H, CPU-only, OpenVINO ResNet18 single backbone, kensaeye-bench -compare-bseq, 30 OK training samples per category) show OK-only learning in about 7.9–10.7 seconds and Powered by BSeq™ P50 of 92.5–100.0 ms, faster than Standard pre-processing on all three test sets.',
+        'Public MVTec AD real-hardware benchmarks (Intel Core Ultra 9 185H, CPU-only, OpenVINO ResNet18 single backbone, kensaeye-bench -compare-bseq, 30 OK training samples per category) show OK-only learning in about 7.9–10.7 seconds and Powered by BSeq™ median latency of about 70–93 ms, with accuracy unchanged versus v2.5 and median latency equal or faster.',
         'If the line feels slow, first check optical health, camera resolution, and whether too many stations are open, then use kensaeye-bench to read that recipe’s CPU P50 / P95 / P99. Public benchmarks do not replace a shop-floor measurement.',
       ],
     },
@@ -565,23 +565,23 @@ export const wikiArticles: WikiArticle[] = [
     body: {
       'zh-TW': [
         '建議至少每週由管理員匯出 kensaeye-system.zip，重大品種變更或軟體更新前再加做一次。備份後核對 SHA-256，並把雜湊值與檔案分開存放。',
-        '單一品種移機用 .kensaeye.zip；整機重建或換工控機用 kensaeye-system.zip。還原前先在備援機驗證，再切換正式站。',
+        '單一品種移機用 .kensaeye.zip；整機重建或換工控機用 kensaeye-system.zip。還原前先在備援機驗證，再切換正式站。Engine v2.6.0 的全系統還原不必重新啟動，且可在背景服務執行期間安全完成。',
         '離線更新時，在管制電腦下載安裝程式或免安裝包，用公布的 SHA-256 做預檢。雜湊不符就停止安裝，重新取得套件。',
-        '需要原廠協助時，由管理員一鍵匯出 kensaeye-support.zip。此支援包會自動排除密碼、金鑰、MES 權杖與客戶產品影像，仍請透過受控管道傳送。',
+        '需要原廠協助時，由管理員一鍵匯出 kensaeye-support.zip。此支援包會自動遮蔽權杖與密碼，並排除金鑰與客戶產品影像，仍請透過受控管道傳送。',
         '檢查影像與紀錄依保存政策清理。清理前確認 ISO 或客戶要求的最短保存天數，並保留對應的成績書與稽核 CSV。',
       ],
       ja: [
         '少なくとも週 1 回、管理者が kensaeye-system.zip を書き出し、大きな品種変更やソフト更新の前にも追加取得します。取得後に SHA-256 を照合し、ハッシュ値とファイルは分けて保管します。',
-        '単一品種の移設は .kensaeye.zip、装置再構築や産業 PC 交換は kensaeye-system.zip を使います。復元前に予備機で検証してから本番へ切り替えます。',
+        '単一品種の移設は .kensaeye.zip、装置再構築や産業 PC 交換は kensaeye-system.zip を使います。復元前に予備機で検証してから本番へ切り替えます。Engine v2.6.0 のシステム全体復元は再起動不要で、バックグラウンドサービス稼働中でも安全です。',
         'オフライン更新では管理 PC でインストーラまたはポータブルを取得し、公開 SHA-256 で事前確認します。不一致なら導入を止め、パッケージを取り直します。',
-        'メーカー支援が必要なときは、管理者がワンクリックで kensaeye-support.zip を書き出します。パスワード、キー、MES トークン、顧客製品画像は自動除外されますが、受け渡しは管理された経路で行います。',
+        'メーカー支援が必要なときは、管理者がワンクリックで kensaeye-support.zip を書き出します。トークンとパスワードは自動でマスクされ、キーと顧客製品画像は除外されますが、受け渡しは管理された経路で行います。',
         '検査画像と履歴は保存方針に従って削除します。削除前に ISO や顧客が求める最短保存日数を確認し、対応する成績書と監査 CSV を残します。',
       ],
       en: [
         'Have an admin export kensaeye-system.zip at least weekly, and again before a major recipe change or software update. After export, verify SHA-256 and store the hash separately from the file.',
-        'Use .kensaeye.zip to move one recipe; use kensaeye-system.zip to rebuild a station or replace an industrial PC. Validate restore on a spare machine before switching production.',
+        'Use .kensaeye.zip to move one recipe; use kensaeye-system.zip to rebuild a station or replace an industrial PC. Validate restore on a spare machine before switching production. In Engine v2.6.0, full-system restore does not require a restart and is safe while background services are running.',
         'For an offline update, download the package on a controlled PC and pre-flight the published SHA-256. If the hash does not match, stop and obtain the package again.',
-        'When vendor help is needed, an admin can one-click export kensaeye-support.zip. The bundle automatically excludes passwords, keys, MES tokens, and customer product images; still send it through a controlled channel.',
+        'When vendor help is needed, an admin can one-click export kensaeye-support.zip. The bundle automatically masks tokens and passwords, and excludes keys and customer product images; still send it through a controlled channel.',
         'Purge inspection images and history on the retention schedule. Before purge, confirm the minimum days required by ISO or the customer, and keep the matching certificates and audit CSV files.',
       ],
     },
@@ -606,21 +606,21 @@ export const wikiArticles: WikiArticle[] = [
     },
     body: {
       'zh-TW': [
-        '為操作員、工程師、管理員建立具名帳號，禁止共用密碼。權限變更本身也應出現在稽核軌跡中。',
+        '為操作員、工程師、檢視者、管理員建立具名帳號，禁止共用密碼。權限變更本身也應出現在稽核軌跡中。',
         '每次換班或客訴追溯時，匯出 ISO 作業稽核 CSV，核對誰改過品種、嚴格度、授權、停線設定、PLC / OPC-UA / MES 整合參數，以及是否執行過 recipe_rollback。',
         '批號結束後產出 A4 檢驗成績書，確認 NG 縮圖、條碼／序號與擔當／確認／承認欄已簽核，再歸入該批品質紀錄。換班時另存三班 A4 交接單。',
         '每日保存良率與 Top-NG CSV，對連續 NG 停線與 SPC 預警事件留下原因與處置。警報通知紀錄可作為矯正措施附件。',
         '對外提供資料時只給必要的成績書、CSV 與去識別支援包，不要交出完整系統備份或產品原圖，除非合約與客戶同意。',
       ],
       ja: [
-        'オペレータ、エンジニア、管理者に記名アカウントを作り、パスワード共用を禁止します。権限変更そのものも監査証跡に残します。',
+        'オペレーター、エンジニア、閲覧者、管理者に記名アカウントを作り、パスワード共用を禁止します。権限変更そのものも監査証跡に残します。',
         '交代時やクレーム追跡では ISO 運用の監査 CSV を書き出し、誰が品種、厳格度、ライセンス、停止設定、PLC / OPC-UA / MES 連携パラメータを変えたか、recipe_rollback を実行したかを確認します。',
         'ロット終了後に A4 検査成績書を出し、NG サムネイル、バーコード／シリアル、担当／確認／承認欄の押印を確認してから、そのロットの品質記録へ綴じます。交代時は 3 交代の A4 引き継ぎ票も残します。',
         '毎日、歩留まりと Top-NG の CSV を保存し、連続 NG 停止と SPC 警報には原因と処置を残します。アラーム通知記録は是正処置の添付に使えます。',
         '外部へ出す資料は必要な成績書、CSV、秘匿化サポートバンドルに限定します。契約と顧客同意がない限り、システム全体バックアップや製品原画像は渡しません。',
       ],
       en: [
-        'Create named accounts for Operator, Engineer, and Admin, and forbid shared passwords. Role changes themselves should appear in the audit trail.',
+        'Create named accounts for Operator, Engineer, Viewer, and Admin, and forbid shared passwords. Role changes themselves should appear in the audit trail.',
         'At shift change or complaint review, export the ISO operational audit CSV and check who changed recipe, strictness, license, stop-line settings, or PLC / OPC-UA / MES integration parameters, and whether recipe_rollback ran.',
         'At lot close, generate the A4 certificate of inspection, confirm NG thumbnails, barcode / serial values, and 擔當／確認／承認 stamps, then file it with that lot’s quality records. At shift change, also keep the 3-shift A4 handover sheet.',
         'Keep daily yield and Top-NG CSV files, and record the cause and action for each consecutive-NG stop and SPC warning. Alert logs can attach to the corrective-action record.',
@@ -690,19 +690,19 @@ export const wikiArticles: WikiArticle[] = [
     },
     body: {
       'zh-TW': [
-        'KensaEye Pro 的 OPC-UA 端點可設定。對外提供即時工業節點，涵蓋系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率、停線／連續 NG，以及 SPC 狀態 spcStatus。',
+        'KensaEye Pro／試用提供標準 OPC-UA 伺服器（IEC 62541），端點為 opc.tcp://<host>:4840/kensaeye。支援 Security None 與 Basic256Sha256 SignAndEncrypt、匿名或使用者名稱登入，並自動產生自簽憑證。可與 UaExpert、SCADA 或 asyncua 搭配。即時工業節點涵蓋系統 Ready／Busy／Heartbeat／相機、目前品種／批號／序號、最近結果／分數、計數／良率、停線／連續 NG，以及 SPC 狀態 spcStatus。',
         '上線前用內建即時節點檢視器對點：開始檢查時 Busy 應升起，完成後 Ready 恢復，Heartbeat 應持續更新。相機異常時應能在相機節點看到；SPC 預警時 spcStatus 應跟著變化。',
         'MES 或看板若要顯示目前工件，請讀取批號與序號節點，並與條碼掃描結果核對。不要把 OPC-UA 當成唯一剔除依據；剔除仍以 PLC 安全回路為準。',
         '端點只放在工廠內網。寫入設定僅限管理員；工程師可用檢視器與連線測試。通訊中斷時，產線仍依 Fail-Safe 處理未完成工件。',
       ],
       ja: [
-        'KensaEye Pro の OPC-UA エンドポイントは設定できます。リアルタイム産業ノードがあり、システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG、および SPC 状態 spcStatus をカバーします。',
+        'KensaEye Pro／試用は標準 OPC-UA サーバー（IEC 62541）を提供し、エンドポイントは opc.tcp://<host>:4840/kensaeye です。Security None と Basic256Sha256 SignAndEncrypt、匿名またはユーザー名ログインに対応し、自己署名証明書を自動生成します。UaExpert、SCADA、asyncua と組み合わせできます。リアルタイム産業ノードは、システム Ready／Busy／Heartbeat／カメラ、現行品種／ロット／シリアル、直近結果／スコア、カウント／歩留まり、停止／連続 NG、および SPC 状態 spcStatus をカバーします。',
         '本番前に内蔵ライブノードビューアで照合します。検査開始で Busy が立ち、完了後に Ready が戻り、Heartbeat が更新され続けることを確認します。カメラ異常はカメラノードで見える必要があり、SPC 警報時は spcStatus が変わる必要があります。',
         'MES や看板で現行ワークを出すなら、ロットとシリアルのノードを読み、バーコード読取結果と照合します。OPC-UA だけを排出根拠にせず、排出は PLC の安全回路に従います。',
         'エンドポイントは工場 LAN に限定します。書き込み設定は管理者のみ。エンジニアはビューアと接続試験を使えます。通信断でも、未完了ワークは Fail-Safe で処理します。',
       ],
       en: [
-        'The KensaEye Pro OPC-UA endpoint is configurable. It publishes real-time industrial nodes covering System Ready/Busy/Heartbeat/Camera, Active Recipe/Lot/Serial, Last Result/Score, Counts/Yield, Stop-Line/Consecutive NG, and SPC status spcStatus.',
+        'KensaEye Pro / trial provides a standard OPC-UA server (IEC 62541) at opc.tcp://<host>:4840/kensaeye. It supports Security None and Basic256Sha256 SignAndEncrypt, anonymous or username login, and an auto-generated self-signed certificate, and works with UaExpert, SCADA, and asyncua. Real-time industrial nodes cover System Ready/Busy/Heartbeat/Camera, Active Recipe/Lot/Serial, Last Result/Score, Counts/Yield, Stop-Line/Consecutive NG, and SPC status spcStatus.',
         'Before go-live, check out the built-in live node viewer: Busy should rise when inspection starts, Ready should return when it finishes, and Heartbeat should keep updating. A camera fault should be visible on the camera node, and an SPC warning should change spcStatus.',
         'If MES or a board needs the current part, read the lot and serial nodes and reconcile them with the barcode scan. Do not use OPC-UA as the only reject authority; reject still follows the PLC safety circuit.',
         'Keep the endpoint on the factory LAN. Write settings are Admin-only; Engineers can use the viewer and connection test. If communications drop, unfinished parts still follow Fail-Safe handling.',

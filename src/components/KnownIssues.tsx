@@ -42,6 +42,11 @@ function IssueCard({ issue }: { issue: KnownIssue }) {
         <code className="known-issue-id">{issue.id}</code>
         <SeverityBadge severity={issue.severity} />
         <StatusBadge status={issue.status} />
+        {issue.fixedIn ? (
+          <span className="mini-tag">
+            {locale === 'en' ? `Fixed in ${issue.fixedIn}` : locale === 'ja' ? `${issue.fixedIn} で修正` : `已於 ${issue.fixedIn} 修正`}
+          </span>
+        ) : null}
         <span className="mini-tag">{t(issue.area)}</span>
         <span className="mini-tag">
           {t(knownIssuesCopy.affectedLabel)}: {t(affectedLabels[issue.affected])}
