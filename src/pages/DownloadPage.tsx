@@ -130,6 +130,27 @@ export function DownloadPage() {
         </div>
       </section>
 
+      <section className="section">
+        <details className="card previous-release">
+          <summary>{t(downloadCopy.previousTitle)}</summary>
+          <p>{t(downloadCopy.previousLead)}</p>
+          <div className="grid-2">
+            <PackageCard
+              title={t(downloadCopy.previousInstaller)}
+              body={t(downloadCopy.previousLead)}
+              asset={downloads.previous.windowsInstaller}
+              showAccessNotes
+            />
+            <PackageCard
+              title={t(downloadCopy.previousPortable)}
+              body={t(downloadCopy.previousLead)}
+              asset={downloads.previous.windowsPortable}
+              showAccessNotes
+            />
+          </div>
+        </details>
+      </section>
+
       <KnownIssuesDownloadBox />
 
       <section className="section">

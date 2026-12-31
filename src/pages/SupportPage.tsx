@@ -1,5 +1,5 @@
 import { KnownIssuesSection } from '../components/KnownIssues'
-import { hasContactEmail, siteConfig } from '../config/site'
+import { hasContactEmail, hasContactValue, siteConfig } from '../config/site'
 import { supportCopy } from '../content/support'
 import { useLocale } from '../i18n/LocaleContext'
 import { ui } from '../i18n/ui'
@@ -88,25 +88,30 @@ export function SupportPage() {
       <section className="section">
         <h2>{t(supportCopy.contactTitle)}</h2>
         <article className="card">
-          {!hasContactEmail() && !contact.phone ? <p className="note">{t(ui.contactUnset)}</p> : null}
+          {!hasContactEmail() && !hasContactValue(contact.phone) ? (
+            <p className="note">{t(ui.contactUnset)}</p>
+          ) : null}
           <ul>
-            {contact.email ? (
+            {hasContactValue(contact.email) ? (
               <li>
                 {t(supportCopy.emailLabel)}:{' '}
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </li>
             ) : null}
-            {contact.phone ? (
+            {hasContactValue(contact.phone) ? (
               <li>
                 {t(supportCopy.phoneLabel)}: {contact.phone}
               </li>
             ) : null}
-            {contact.hours ? (
+            {hasContactValue(contact.hours) ? (
               <li>
                 {t(supportCopy.hoursLabel)}: {contact.hours}
               </li>
             ) : null}
-            {contact.inquiryUrl ? (
+            {hasContactValue(contact.address) ? (
+              <li>{contact.address}</li>
+            ) : null}
+            {hasContactValue(contact.inquiryUrl) ? (
               <li>
                 {t(supportCopy.inquiryLabel)}:{' '}
                 <a href={contact.inquiryUrl} target="_blank" rel="noreferrer">
